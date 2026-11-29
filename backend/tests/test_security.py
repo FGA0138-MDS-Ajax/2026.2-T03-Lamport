@@ -4,8 +4,11 @@ import re
 import uuid
 
 import pytest
+from fastapi import APIRouter, FastAPI
+from fastapi.routing import APIRoute, iter_route_contexts
+from fastapi.testclient import TestClient
 
-from app.main import app
+from app.main import app, create_app
 from tests.conftest import find_sensitive_keys
 
 # Única fonte de verdade das rotas públicas (Arquitetura, Quadro 6; Visão, Quadro 8).
@@ -16,27 +19,39 @@ PUBLIC_ROUTES = {
     ("GET", "/api/terms"),
 }
 
-# Operações HTTP do contrato OpenAPI, sem depender de estruturas internas do router.
-HTTP_METHODS = {"get", "post", "put", "patch", "delete", "head", "options", "trace"}
-
 CHECKIN = {"p1": 2, "p2": 3, "p3": 1, "p4": 0, "p5": False}
 
 
-def _api_routes() -> set[tuple[str, str]]:
+def _api_routes(target_app: FastAPI = app) -> set[tuple[str, str]]:
+    """Coleta (MÉTODO, caminho) de todas as APIRoute registradas em app.routes."""
     return {
-        (method.upper(), path)
-        for path, operations in app.openapi()["paths"].items()
-        for method in operations
-        if method in HTTP_METHODS
+        (method.upper(), route_context.path)
+        for route_context in iter_route_contexts(target_app.routes)
+        if isinstance(route_context.original_route, APIRoute) and route_context.path is not None
+        for method in (route_context.methods or ())
     }
 
 
-def _protected_routes() -> list[tuple[str, str]]:
-    return sorted(_api_routes() - PUBLIC_ROUTES)
+def _protected_routes(target_app: FastAPI = app) -> list[tuple[str, str]]:
+    return sorted(_api_routes(target_app) - PUBLIC_ROUTES)
 
 
 def _concrete(path: str) -> str:
     return re.sub(r"\{[^}]+\}", str(uuid.uuid4()), path)
+
+
+def _assert_route_requires_authentication(client: TestClient, method: str, path: str) -> None:
+    # Sem corpo e sem token: a autenticação deve vir antes da validação (401, não 422).
+    response = client.request(method, _concrete(path))
+    assert response.status_code == 401, f"{method} {path} respondeu {response.status_code}"
+    assert response.json() == {"detail": "Not authenticated"}
+
+
+def _assert_all_protected_routes_require_authentication(
+    client: TestClient, target_app: FastAPI
+) -> None:
+    for method, path in _protected_routes(target_app):
+        _assert_route_requires_authentication(client, method, path)
 
 
 def test_ts01_public_list_matches_existing_routes():
@@ -50,10 +65,7 @@ def test_ts01_there_are_protected_routes_to_check():
 
 @pytest.mark.parametrize(("method", "path"), _protected_routes())
 def test_ts01_protected_routes_require_authentication(client, method, path):
-    # Sem corpo e sem token: a autenticação deve vir antes da validação (401, não 422).
-    response = client.request(method, _concrete(path))
-    assert response.status_code == 401, f"{method} {path} respondeu {response.status_code}"
-    assert response.json() == {"detail": "Not authenticated"}
+    _assert_route_requires_authentication(client, method, path)
 
 
 @pytest.mark.parametrize(("method", "path"), _protected_routes())
@@ -62,6 +74,26 @@ def test_ts01_protected_routes_reject_malformed_token(client, method, path):
         method, _concrete(path), headers={"Authorization": "Bearer nao-e-um-jwt"}
     )
     assert response.status_code == 401
+
+
+def test_ts01_control_unprotected_hidden_route_fails_verification():
+    probe_app = create_app()
+    hidden_router = APIRouter(prefix="/api")
+
+    @hidden_router.get("/_rota-oculta-sem-auth", include_in_schema=False)
+    def hidden_unprotected_route() -> dict[str, bool]:
+        return {"ok": True}
+
+    probe_app.include_router(hidden_router)
+
+    assert "/api/_rota-oculta-sem-auth" not in probe_app.openapi()["paths"]
+    assert ("GET", "/api/_rota-oculta-sem-auth") in _protected_routes(probe_app)
+
+    with (
+        TestClient(probe_app) as probe_client,
+        pytest.raises(AssertionError, match=r"GET /api/_rota-oculta-sem-auth respondeu 200"),
+    ):
+        _assert_all_protected_routes_require_authentication(probe_client, probe_app)
 
 
 def test_ts04_helper_detects_sensitive_keys_at_any_level():
