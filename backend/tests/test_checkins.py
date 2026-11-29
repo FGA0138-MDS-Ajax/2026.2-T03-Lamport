@@ -272,10 +272,11 @@ def test_today_returns_checkin_of_the_day_with_same_recomendacoes_as_post(client
     assert len(response.json()["recomendacoes"]) == 2
 
 
-def test_today_returns_404_without_checkin(client, auth_headers):
+def test_today_returns_204_without_checkin(client, auth_headers):
     response = client.get(TODAY_URL, headers=auth_headers)
 
-    assert response.status_code == 404
+    assert response.status_code == 204
+    assert response.content == b""
 
 
 def test_today_does_not_return_another_users_checkin(client, auth_headers):
@@ -286,7 +287,8 @@ def test_today_does_not_return_another_users_checkin(client, auth_headers):
 
     response = client.get(TODAY_URL, headers={"Authorization": f"Bearer {token}"})
 
-    assert response.status_code == 404
+    assert response.status_code == 204
+    assert response.content == b""
 
 
 @pytest.mark.parametrize(("method", "path"), [("post", URL), ("get", TODAY_URL)])
@@ -342,5 +344,5 @@ def test_endpoints_are_documented_in_openapi(client):
     assert {"201", "401", "409", "422"} <= set(create["responses"])
     assert create["security"]
     today = paths["/api/checkins/hoje"]["get"]
-    assert {"200", "401", "404"} <= set(today["responses"])
+    assert {"200", "204", "401"} <= set(today["responses"])
     assert today["security"]

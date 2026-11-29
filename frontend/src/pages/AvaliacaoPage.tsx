@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
 import { avaliacoesApi } from '../api/avaliacoes'
@@ -30,12 +30,21 @@ export function AvaliacaoPage() {
   const [tentouConcluir, setTentouConcluir] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const titleRef = useRef<HTMLHeadingElement>(null)
+
+  // O título recebe o foco ao abrir a tela (vocabulário da avaliação, Quadro 11).
+  useEffect(() => {
+    titleRef.current?.focus()
+  }, [])
 
   const pendentes = INSTRUMENTOS.flatMap((instrumento) =>
     instrumento.items
       .map((_, index) => ({ instrumento, index }))
       .filter(({ index }) => respostas[instrumento.id][index] === undefined),
   )
+
+  const totalItens = INSTRUMENTOS.reduce((soma, instrumento) => soma + instrumento.items.length, 0)
+  const respondidas = totalItens - pendentes.length
 
   function responder(instrumento: Instrumento, index: number, valor: number) {
     setRespostas((prev) => {
@@ -74,26 +83,51 @@ export function AvaliacaoPage() {
   }
 
   return (
-    <section className="card" aria-labelledby="avaliacao-title">
-      <h1 id="avaliacao-title">Avaliação quinzenal</h1>
+    <section className="avaliacao-pagina" aria-labelledby="avaliacao-title">
+      <h1 id="avaliacao-title" ref={titleRef} tabIndex={-1}>
+        Avaliação quinzenal
+      </h1>
       <p>São 16 perguntas sobre as últimas duas semanas. Todas são obrigatórias.</p>
       <p className="muted">
         Você pode responder quando quiser, mas o recomendado é responder a cada duas semanas, o
         período a que as perguntas se referem.
       </p>
 
+      {/* Progresso visual: a tela tem 16 perguntas e rola no celular. */}
+      <div className="progress-sticky">
+        <div className="progress-info">
+          <span>Seu progresso</span>
+          <span>
+            {respondidas} de {totalItens} respondidas
+          </span>
+        </div>
+        <div
+          className="progress-track"
+          role="progressbar"
+          aria-label="Perguntas respondidas"
+          aria-valuemin={0}
+          aria-valuemax={totalItens}
+          aria-valuenow={respondidas}
+        >
+          <div
+            className="progress-fill"
+            style={{ width: `${(respondidas / totalItens) * 100}%` }}
+          />
+        </div>
+      </div>
+
       <form onSubmit={handleSubmit} noValidate>
         {INSTRUMENTOS.map((instrumento, parte) => (
           <section
             key={instrumento.id}
-            className="avaliacao-parte"
+            className="card avaliacao-parte"
             aria-labelledby={`${instrumento.id}-title`}
           >
-            <p className="muted">
+            <p className="avaliacao-parte-indicador">
               Parte {parte + 1} de {INSTRUMENTOS.length} · {instrumento.items.length} perguntas
             </p>
             <h2 id={`${instrumento.id}-title`}>{instrumento.title}</h2>
-            <p>{instrumento.stem}</p>
+            <p className="avaliacao-stem">{instrumento.stem}</p>
 
             {instrumento.items.map((texto, index) => {
               const id = itemId(instrumento, index)
@@ -103,25 +137,27 @@ export function AvaliacaoPage() {
                 <fieldset
                   key={id}
                   id={id}
-                  className="avaliacao-item"
+                  className={`avaliacao-item pergunta ${valor !== undefined ? 'is-answered' : ''}`}
                   aria-invalid={invalido || undefined}
                   aria-describedby={invalido ? `${id}-erro` : undefined}
                 >
                   <legend>
                     {index + 1}. {texto}
                   </legend>
-                  {OPCOES_FREQUENCIA.map((opcao) => (
-                    <label key={opcao.value} className="checkbox">
-                      <input
-                        type="radio"
-                        name={id}
-                        value={opcao.value}
-                        checked={valor === opcao.value}
-                        onChange={() => responder(instrumento, index, opcao.value)}
-                      />
-                      {opcao.label}
-                    </label>
-                  ))}
+                  <div className="opcoes">
+                    {OPCOES_FREQUENCIA.map((opcao) => (
+                      <label key={opcao.value} className="opcao">
+                        <input
+                          type="radio"
+                          name={id}
+                          value={opcao.value}
+                          checked={valor === opcao.value}
+                          onChange={() => responder(instrumento, index, opcao.value)}
+                        />
+                        <span>{opcao.label}</span>
+                      </label>
+                    ))}
+                  </div>
                   {invalido && (
                     <p id={`${id}-erro`} className="field-error">
                       <span aria-hidden="true">⚠ </span>
@@ -134,7 +170,7 @@ export function AvaliacaoPage() {
           </section>
         ))}
 
-        <p className="muted">
+        <p className="checkin-aviso">
           O Sintoniza não acompanha suas respostas em tempo real e não avisa ninguém.
         </p>
 
@@ -159,7 +195,9 @@ export function AvaliacaoPage() {
           <button type="submit" className="button button-primary" disabled={submitting}>
             {submitting ? 'Enviando…' : 'Concluir avaliação'}
           </button>
-          <Link to="/">Cancelar</Link>
+          <Link to="/" className="checkin-cancelar">
+            Cancelar
+          </Link>
         </div>
       </form>
     </section>

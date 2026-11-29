@@ -61,8 +61,11 @@ export const checkinsApi = {
       }),
     ),
 
-  getTodayCheckin: async (token: string) =>
-    normalizeResultado(await request<CheckinHoje>('/checkins/hoje', { token })),
+  /** `null` quando o usuário ainda não fez o check-in de hoje (a API responde 204). */
+  getTodayCheckin: async (token: string): Promise<CheckinHoje | null> => {
+    const hoje = await request<CheckinHoje | undefined>('/checkins/hoje', { token })
+    return hoje ? normalizeResultado(hoje) : null
+  },
 
   listCheckins: async (token: string, limite = 30) =>
     (await request<Checkin[]>(`/checkins?limite=${limite}`, { token })).map(normalizeCheckin),

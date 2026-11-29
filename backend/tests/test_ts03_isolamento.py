@@ -86,4 +86,7 @@ def test_ts03_each_user_reads_only_own_checkin_by_id(client, user_a, user_b):
 def test_ts03_today_of_user_b_is_not_the_checkin_of_user_a(client, user_a, user_b):
     _create(client, user_a, CHECKIN_A)
 
-    assert client.get(f"{CHECKINS}/hoje", headers=user_b).status_code == 404
+    response = client.get(f"{CHECKINS}/hoje", headers=user_b)
+
+    assert response.status_code == 204
+    assert response.content == b""

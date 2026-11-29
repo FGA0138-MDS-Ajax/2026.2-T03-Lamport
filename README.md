@@ -54,20 +54,19 @@ docker compose up --build --detach --wait
 
 O comando termina quando os três serviços estão prontos. O site fica em `http://localhost:8080` (a porta pode ser trocada por `WEB_PORT` no `.env`).
 
-**3. Rode o seed:**
+**3. Carregue o catálogo de materiais e os usuários fictícios:**
 
 ```bash
+docker compose exec api python -m app.seed_materiais
 docker compose exec api python -m app.seed_demo
 ```
 
-O comando cria os usuários fictícios abaixo, todos com a senha `sintoniza-demo`. Pode ser executado de novo sem duplicar dados.
+O primeiro comando carrega no banco os materiais oficiais de [`catalog/materiais.yaml`](catalog/materiais.yaml). Sem ele, nenhum check-in ou avaliação recebe recomendações. O segundo cria os usuários fictícios abaixo, todos com a senha `sintoniza-demo`. Os dois podem ser executados de novo sem duplicar dados; ao rodar o do catálogo outra vez, um material retirado do arquivo fica inativo no banco.
 
 | E-mail                  | Situação                                                      |
 | ----------------------- | ------------------------------------------------------------- |
 | `demo@example.com`      | Sem check-ins                                                 |
 | `historico@example.com` | Com check-ins nos 5 dias anteriores; o de hoje fica em aberto |
-
-O catálogo de materiais oficiais será carregado pelo comando seed da issue #19, que ainda não foi integrado. Quando for, este passo passa a incluir esse comando.
 
 **Comandos úteis:**
 
@@ -122,7 +121,7 @@ alembic upgrade head
 uvicorn app.main:app --reload
 ```
 
-A API fica em `http://localhost:8000` e a documentação OpenAPI em `http://localhost:8000/docs`. Para criar os usuários fictícios nesse banco local, rode `python -m app.seed_demo`.
+A API fica em `http://localhost:8000` e a documentação OpenAPI em `http://localhost:8000/docs`. Para carregar o catálogo e criar os usuários fictícios nesse banco local, rode `python -m app.seed_materiais` e `python -m app.seed_demo`.
 
 ### Frontend
 
@@ -174,7 +173,7 @@ O workflow [`.github/workflows/tests.yml`](.github/workflows/tests.yml) roda em 
 | ---------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `backend`  | ruff; migrações Alembic em banco vazio (upgrade, downgrade e upgrade); pytest com PostgreSQL 16 de teste                |
 | `frontend` | eslint, prettier, testes (vitest) e build                                                                               |
-| `demo`     | sobe `web`, `api` e `db` com Docker Compose seguindo este README, roda o seed e acessa o site e a API pelo Nginx        |
+| `demo`     | sobe `web`, `api` e `db` com Docker Compose seguindo este README, carrega o catálogo e os usuários, acessa o site e a API pelo Nginx e confere que um check-in recebe material do catálogo |
 
 As branches `main` e `developer` são protegidas: o merge só é liberado quando os três jobs passam. Para configurar a proteção (é preciso ser administrador do repositório), vá em **Settings → Branches → Add branch protection rule** e, para cada uma das branches:
 
