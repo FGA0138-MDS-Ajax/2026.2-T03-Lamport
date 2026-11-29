@@ -832,22 +832,6 @@ a {
 
 /* Navegação inferior */
 
-.resultado-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.9rem;
-}
-
-.resultado-actions .button {
-  font-size: 0.875rem;
-}
-
-.resultado-home-link {
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-
 @media (max-width: 30rem) {
   .resultado-page {
     gap: 0.85rem;
