@@ -9,7 +9,7 @@ import { useNavigate } from 'react-router'
 function CheckinButton() {
   const navigate = useNavigate()
   const handleCheckin = () => {
-    navigate('/DailyCheckin')
+    navigate('/dailycheckin')
   }
 
   return (
