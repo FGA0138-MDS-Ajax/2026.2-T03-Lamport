@@ -99,7 +99,8 @@ Esta página registra todas as versões dos documentos do projeto. **A versão m
 | 29/10/2026 | 2.2 | Alinhamento à Visão v2.2: P1 a P4 opcionais; retirada do convite para avaliação; respostas do check-in na API com `p1` a `p5` na entrada e na saída; prefixo `/api` corrigido na Figura 3. | Grupo Lamport |
 | 11/11/2026 | 2.3 | Decisões do PO sobre as divergências entre documento e código levantadas na issue #22: inclusão de `POST /api/auth/logout`, `GET /api/terms` e `GET /api/health` no Quadro 6; entidade Consentimento na Figura 6, no lugar dos campos de termos e maioridade em Usuario; limite de tentativas de login na seção 2.4; Quadro 4 e Figura 5 com os pacotes reais do backend (`application`, `core`, `infrastructure`); campos da API em português, exceto os do token (seção 2.4, item 6). | Grupo Lamport |
 | 12/11/2026 | 2.4 | Alinhamento à Visão v2.6 (planejamento da Sprint 5): prefixo `/api` corrigido na rota de envio da avaliação na Figura 4, como no Quadro 6. A decisão do PO sobre o DEF-02 mantém o contrato de `selecionar_materiais` do Quadro 5. | Grupo Lamport |
-| 15/11/2026 | **2.5** (vigente) | Decisões do PO no planejamento da Sprint 5 (DP-2 e DP-3): recomendações em `GET /api/checkins/hoje`; `GET /api/avaliacoes/{id}` com os campos de `POST /api/avaliacoes`; campos de cada recomendação nas respostas. | Grupo Lamport |
+| 15/11/2026 | 2.5 | Decisões do PO no planejamento da Sprint 5 (DP-2 e DP-3): recomendações em `GET /api/checkins/hoje`; `GET /api/avaliacoes/{id}` com os campos de `POST /api/avaliacoes`; campos de cada recomendação nas respostas. | Grupo Lamport |
+| 29/11/2026 | **2.6** (vigente) | Decisão do PO sobre a divergência do PR #95: `GET /api/checkins/hoje` responde 204, sem corpo, quando ainda não há check-in no dia, em vez de 404. | Grupo Lamport |
 
 ### Principais mudanças entre versões
 
@@ -141,3 +142,10 @@ Esta página registra todas as versões dos documentos do projeto. **A versão m
     - **Quadro 6 e Figura 3 (DP-2):** `GET /api/checkins/hoje` devolve também as recomendações gravadas, para que o check-in reaberto mostre os materiais do dia, como a Figura 3 já previa.
     - **Quadro 6 (DP-3):** `GET /api/avaliacoes` e `GET /api/avaliacoes/{id}` passam a ter linhas próprias. A listagem devolve data, escores, faixas e nível (R12); o detalhe devolve os mesmos campos da resposta de `POST /api/avaliacoes` (escores, faixas, nível, orientação e recomendações).
     - **Seção 2.5.2:** cada recomendação nas respostas traz `titulo`, `fonte`, `resumo`, `url`, `regra` e `motivo`, com os nomes da Figura 6.
+
+??? abstract "2.5 → 2.6"
+    - **Origem:** decisão do PO, em 29/11/2026, sobre a divergência entre documento e código criada pelo PR #95 (frontend com navegação interativa), mergeado na `developer`.
+    - **Quadro 6:** quando o usuário ainda não fez o check-in do dia, `GET /api/checkins/hoje` responde 204, sem corpo, em vez de 404. Não ter feito o check-in é um estado normal, e não um erro: com o 404, o navegador registrava um erro no console a cada abertura da página inicial e da tela do check-in.
+    - **Figura 3:** as saídas da decisão "Já existe check-in hoje?" indicam os códigos de resposta (200 e 204).
+    - **Seção 2.4, item 4:** sem mudança. Os recursos de outro usuário continuam respondendo 404; `GET /api/checkins/hoje` consulta apenas o check-in do próprio usuário. No TS-03, o usuário B recebe 204, sem dados do usuário A.
+    - Visão, requisitos e regras não mudaram.
