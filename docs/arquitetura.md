@@ -1,11 +1,11 @@
 # Documento de Arquitetura
 
-**Versão 2.5 – 15/11/2026**
+**Versão 2.6 – 29/11/2026**
 
 !!! info "Versão vigente"
-    Esta página reproduz a versão 2.5, que substitui as anteriores. O que mudou em cada versão está no [Histórico de versões](historico-versoes.md). Este documento está alinhado à [Visão do Produto e do Projeto v2.7](visao-produto-projeto.md).
+    Esta página reproduz a versão 2.6, que substitui as anteriores. O que mudou em cada versão está no [Histórico de versões](historico-versoes.md). Este documento está alinhado à [Visão do Produto e do Projeto v2.7](visao-produto-projeto.md).
 
-    Baixar em PDF (formatado nas normas ABNT): [Documento de Arquitetura v2.5](pdf/arquitetura-v2.5.pdf).
+    Baixar em PDF (formatado nas normas ABNT): [Documento de Arquitetura v2.5](pdf/arquitetura-v2.5.pdf). O PDF da versão 2.6 ainda não foi gerado.
 
 ## Integrantes do grupo
 
@@ -32,6 +32,7 @@
 | 11/11/2026 | 2.3 | Decisões do PO sobre as divergências entre documento e código levantadas na issue #22: inclusão de `POST /api/auth/logout`, `GET /api/terms` e `GET /api/health` no Quadro 6; entidade Consentimento na Figura 6, no lugar dos campos de termos e maioridade em Usuario; limite de tentativas de login na seção 2.4; Quadro 4 e Figura 5 com os pacotes reais do backend (`application`, `core`, `infrastructure`); campos da API em português, exceto os do token (seção 2.4, item 6). | Grupo Lamport |
 | 12/11/2026 | 2.4 | Alinhamento à Visão v2.6 (planejamento da Sprint 5): prefixo `/api` corrigido na rota de envio da avaliação na Figura 4, como no Quadro 6. A decisão do PO sobre o defeito DEF-02 mantém o contrato de `selecionar_materiais` do Quadro 5. | Grupo Lamport |
 | 15/11/2026 | 2.5 | Decisões do PO no planejamento da Sprint 5 (DP-2 e DP-3): `GET /api/checkins/hoje` devolve também as recomendações gravadas (Quadro 6 e Figura 3); `GET /api/avaliacoes/{id}` devolve os mesmos campos da resposta de `POST /api/avaliacoes`; campos de cada recomendação nas respostas, com os nomes da Figura 6. | Grupo Lamport |
+| 29/11/2026 | 2.6 | Decisão do PO sobre a divergência entre documento e código do PR #95: `GET /api/checkins/hoje` responde 204, sem corpo, quando o usuário ainda não fez o check-in do dia, em vez de 404 (Quadro 6 e Figura 3). | Grupo Lamport |
 
 ---
 
@@ -157,8 +158,8 @@ As funcionalidades mais complexas são o check-in diário e a avaliação quinze
 flowchart TB
     I((" ")) --> A1["[Front] Abrir check-in<br/>GET /api/checkins/hoje"]
     A1 --> D1{"Já existe<br/>check-in hoje?"}
-    D1 -- sim --> A2["[Front] Exibir resultado já registrado<br/>do dia (nível, tags e materiais)"]
-    D1 -- não --> A3["[Front] Responder P1–P5<br/>(P1–P4 opcionais, P5 obrigatória)"]
+    D1 -- "sim (200)" --> A2["[Front] Exibir resultado já registrado<br/>do dia (nível, tags e materiais)"]
+    D1 -- "não (204)" --> A3["[Front] Responder P1–P5<br/>(P1–P4 opcionais, P5 obrigatória)"]
     A3 --> A4["[API] POST /api/checkins<br/>validar schema (faixas de valores)"]
     A4 --> D2{"Válido?"}
     D2 -- não --> A5["[API] 422 + mensagens<br/>de validação"]
@@ -287,7 +288,7 @@ O Quadro 6 apresenta o contrato da API. Todas as rotas, exceto as marcadas como 
 | `GET /api/health` | Público | — | 200 API e banco disponíveis / 503 banco indisponível | — |
 | `GET /api/me` | Usuário | — | 200 id, email, criado_em | R02 |
 | `DELETE /api/me` | Usuário | — | 204 (apaga tudo) | R04 |
-| `GET /api/checkins/hoje` | Usuário | — | 200 check-in do dia (p1 a p5, nível, tags, recomendações) ou 404 | R05, R06 |
+| `GET /api/checkins/hoje` | Usuário | — | 200 check-in do dia (p1 a p5, nível, tags, recomendações) ou 204 sem corpo se ainda não houver check-in no dia | R05, R06 |
 | `POST /api/checkins` | Usuário | p1, p2, p3, p4 (inteiro ou nulo), p5 (booleano, obrigatório) | 201 nível, tags, recomendações / 409 já existe; 422 | R05, R06, R10 |
 | `GET /api/checkins` | Usuário | limite (≤ 30) | 200 lista do próprio usuário (data, p1 a p5, tags) | R12 |
 | `GET /api/checkins/{id}` | Usuário (dono) | — | 200 / 404 se não for do usuário | R12 |
