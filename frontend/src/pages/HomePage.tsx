@@ -7,7 +7,7 @@ const dateFormatter = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long' })
 function CheckinButton() {
   const navigate = useNavigate()
   const handleCheckin = () => {
-    navigate('/DailyCheckin')
+    navigate('/dailycheckin')
   }
 
   return (

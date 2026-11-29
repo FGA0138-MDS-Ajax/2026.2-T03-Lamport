@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router'
 import { vi } from 'vitest'
 import { App } from '../App'
 import { AuthProvider } from '../auth/AuthProvider'
+import { LocationDisplay } from './LocationDisplay'
 
 interface MockResponse {
   status: number
@@ -28,12 +29,13 @@ export function mockApi(routes: Record<string, MockResponse | MockResponse[]>) {
   return fetchMock
 }
 
-export function renderApp(path = '/') {
+export function renderApp(path = '/', { showLocation = false } = {}) {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <AuthProvider>
         <App />
       </AuthProvider>
+      {showLocation && <LocationDisplay />}
     </MemoryRouter>,
   )
 }
