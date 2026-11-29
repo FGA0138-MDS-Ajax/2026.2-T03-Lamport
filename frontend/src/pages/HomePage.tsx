@@ -1,10 +1,10 @@
-import { useId, type ComponentType } from 'react'
-import { useNavigate } from 'react-router'
+import { useEffect, useState } from 'react'
+import { Link, useNavigate } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
+import { checkinsApi } from '../api/checkins'
 import { ExcluirConta } from '../components/ExcluirConta'
 import { IconArrowRight, IconAvaliacao, IconCheckin, IconHistorico } from '../components/Icons'
 
-const dateFormatter = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long' })
 const todayFormatter = new Intl.DateTimeFormat('pt-BR', {
   weekday: 'long',
   day: 'numeric',
@@ -18,49 +18,90 @@ function saudacao(date: Date) {
   return 'Boa noite'
 }
 
-interface ActionCardProps {
-  to: string
-  title: string
-  description: string
-  meta: string
-  Icon: ComponentType
-  tone: 'primary' | 'violet' | 'amber'
-}
+type EstadoCheckin = 'carregando' | 'pendente' | 'feito'
 
-/** Cartão clicável de atalho. O nome acessível é só o título; a descrição vem à parte. */
-function ActionCard({ to, title, description, meta, Icon, tone }: ActionCardProps) {
+/** Cartão "Check-in de hoje" (vocabulário do check-in, Quadro 7; protótipo M-01a e M-01b). */
+function CheckinDeHoje() {
+  const { token } = useAuth()
   const navigate = useNavigate()
-  const id = useId()
+  const [estado, setEstado] = useState<EstadoCheckin>('carregando')
+
+  useEffect(() => {
+    if (!token) return
+    let cancelled = false
+    checkinsApi
+      .getTodayCheckin(token)
+      .then(() => {
+        if (!cancelled) setEstado('feito')
+      })
+      .catch(() => {
+        // 404 (sem check-in no dia) ou falha: o botão "Fazer check-in" continua disponível;
+        // se o check-in já existir, a tela do check-in mostra o resultado do dia.
+        if (!cancelled) setEstado('pendente')
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [token])
 
   return (
-    <button
-      type="button"
-      className={`action-card action-card-${tone}`}
-      onClick={() => navigate(to)}
-      aria-labelledby={`${id}-title`}
-      aria-describedby={`${id}-desc`}
+    <section
+      className="card home-card home-card-destaque"
+      aria-labelledby="home-checkin-title"
+      aria-busy={estado === 'carregando'}
     >
-      <span className="action-card-icon">
-        <Icon />
-      </span>
-      <span className="action-card-body">
-        <span id={`${id}-title`} className="action-card-title">
-          {title}
+      <div className="home-card-header">
+        <span className="home-card-icon">
+          <IconCheckin />
         </span>
-        <span id={`${id}-desc`} className="action-card-desc">
-          {description}
-        </span>
-        <span className="action-card-meta">{meta}</span>
-      </span>
-      <span className="action-card-arrow">
-        <IconArrowRight width={18} height={18} />
-      </span>
-    </button>
+        <h2 id="home-checkin-title">Check-in de hoje</h2>
+        {estado === 'feito' && <span className="home-selo">Feito</span>}
+      </div>
+
+      {estado === 'carregando' && (
+        <p className="home-carregando" role="status">
+          <span className="spinner" aria-hidden="true" />
+          Carregando…
+        </p>
+      )}
+
+      {estado === 'pendente' && (
+        <>
+          <p className="muted">
+            Conte como você está hoje. Leva menos de um minuto e ajuda a escolher conteúdos de
+            autocuidado para você.
+          </p>
+          <button
+            type="button"
+            className="button button-primary home-botao"
+            onClick={() => navigate('/dailycheckin')}
+          >
+            Fazer check-in
+          </button>
+        </>
+      )}
+
+      {estado === 'feito' && (
+        <>
+          <p className="alert alert-success home-feito">
+            Você já fez o check-in de hoje. Um novo check-in fica disponível amanhã.
+          </p>
+          <button
+            type="button"
+            className="button button-outline home-botao"
+            onClick={() => navigate('/dailycheckin')}
+          >
+            Ver check-in de hoje
+          </button>
+        </>
+      )}
+    </section>
   )
 }
 
 export function HomePage() {
   const { user } = useAuth()
+  const navigate = useNavigate()
 
   if (!user) return null
 
@@ -71,45 +112,48 @@ export function HomePage() {
       <section className="home-hero" aria-labelledby="home-title">
         <p className="home-date">{todayFormatter.format(now)}</p>
         <h1 id="home-title">Olá!</h1>
-        <p className="home-greeting">{saudacao(now)}. Como você quer cuidar de si hoje?</p>
-        <p className="home-account">
-          Conectado como <strong>{user.email}</strong> · conta criada em{' '}
-          {dateFormatter.format(new Date(user.criado_em))}.
-        </p>
+        <p className="home-greeting">{saudacao(now)}. Que bom ter você aqui.</p>
       </section>
 
-      <section className="home-acoes" aria-label="Atalhos">
-        <ActionCard
-          to="/dailycheckin"
-          title="Check-in Diário"
-          description="Cinco perguntas rápidas sobre humor, ansiedade e sono."
-          meta="Cerca de 1 minuto"
-          Icon={IconCheckin}
-          tone="primary"
-        />
-        <ActionCard
-          to="/avaliacoes/nova"
-          title="Avaliação quinzenal"
-          description="Questionários PHQ-9 e GAD-7 sobre as últimas duas semanas."
-          meta="16 perguntas · a cada 2 semanas"
-          Icon={IconAvaliacao}
-          tone="violet"
-        />
-        <ActionCard
-          to="/historico"
-          title="Ver meu histórico"
-          description="Seus check-ins e avaliações anteriores, em ordem."
-          meta="Acompanhe sua evolução"
-          Icon={IconHistorico}
-          tone="amber"
-        />
-      </section>
+      <CheckinDeHoje />
 
-      <section className="card home-account-card" aria-labelledby="home-account-title">
-        <div>
-          <h2 id="home-account-title">Sua conta</h2>
-          <p className="muted">Você pode apagar a conta e todos os seus dados quando quiser.</p>
+      <section className="card home-card home-card-violet" aria-labelledby="home-avaliacao-title">
+        <div className="home-card-header">
+          <span className="home-card-icon">
+            <IconAvaliacao />
+          </span>
+          <h2 id="home-avaliacao-title">Avaliação quinzenal</h2>
         </div>
+        <p className="muted">
+          São 16 perguntas sobre as últimas duas semanas. Todas são obrigatórias.
+        </p>
+        <button
+          type="button"
+          className="button button-outline home-botao"
+          onClick={() => navigate('/avaliacoes/nova')}
+        >
+          Abrir avaliação quinzenal
+        </button>
+      </section>
+
+      <section className="card home-card home-card-amber" aria-labelledby="home-historico-title">
+        <div className="home-card-header">
+          <span className="home-card-icon">
+            <IconHistorico />
+          </span>
+          <h2 id="home-historico-title">Histórico</h2>
+        </div>
+        <p className="muted">Seus últimos 30 check-ins.</p>
+        <Link to="/historico" className="home-link">
+          Ver histórico
+          <IconArrowRight width={16} height={16} />
+        </Link>
+      </section>
+
+      <section className="card home-card home-card-conta">
+        <p className="muted home-conta">
+          Conectado como <strong>{user.email}</strong>.
+        </p>
         <ExcluirConta />
       </section>
     </div>

@@ -19,27 +19,20 @@ const resultadoPerfilB = {
 
 const LABELS = ['Nenhuma vez', 'Vários dias', 'Mais da metade dos dias', 'Quase todos os dias']
 
-// A avaliação mostra uma pergunta por cartão. `null` pula a pergunta sem responder.
-async function responder(respostas: { phq9: (number | null)[]; gad7: (number | null)[] }) {
+async function responder(respostas: { phq9: number[]; gad7: number[] }) {
   const user = userEvent.setup()
   for (const [instrumento, valores] of [
     [PHQ9, respostas.phq9],
     [GAD7, respostas.gad7],
   ] as const) {
-    for (let index = 0; index < instrumento.items.length; index++) {
-      const parte = await screen.findByRole('region', { name: instrumento.title })
+    const parte = await screen.findByRole('region', { name: instrumento.title })
+    for (const [index, valor] of valores.entries()) {
       const item = within(parte).getByRole('group', {
         name: `${index + 1}. ${instrumento.items[index]}`,
       })
-      const valor = valores[index]
-      if (valor !== null && valor !== undefined) {
-        await user.click(within(item).getByRole('radio', { name: LABELS[valor] }))
-      }
-      // Avança na hora, sem esperar o avanço automático.
-      await user.click(screen.getByRole('button', { name: /^(Próxima|Revisar respostas)/ }))
+      await user.click(within(item).getByRole('radio', { name: LABELS[valor] }))
     }
   }
-  await screen.findByRole('heading', { name: 'Revise suas respostas' })
   return user
 }
 
@@ -52,7 +45,7 @@ describe('AvaliacaoPage (R08, R10)', () => {
     sessionStorage.setItem('sintoniza.token', 'header.payload.signature')
   })
 
-  it('mostra uma pergunta por cartão, o aviso de periodicidade e o botão "Preciso de ajuda agora"', async () => {
+  it('mostra os 16 itens, o aviso de periodicidade e o botão "Preciso de ajuda agora"', async () => {
     mockApi({ 'GET /api/me': { status: 200, body: testUser } })
     renderApp('/avaliacoes/nova')
 
@@ -60,43 +53,12 @@ describe('AvaliacaoPage (R08, R10)', () => {
       await screen.findByRole('heading', { name: 'Avaliação quinzenal', level: 1 }),
     ).toBeInTheDocument()
     expect(screen.getByText(/o recomendado é responder a cada duas semanas/)).toBeInTheDocument()
-    expect(screen.getByText('Pergunta 1 de 16')).toBeInTheDocument()
     expect(screen.getByText(PHQ9.stem)).toBeInTheDocument()
-    expect(screen.getAllByRole('group')).toHaveLength(1)
-    expect(screen.getByRole('group', { name: `1. ${PHQ9.items[0]}` })).toBeInTheDocument()
-    expect(screen.getAllByRole('radio')).toHaveLength(4)
+    expect(screen.getByText(GAD7.stem)).toBeInTheDocument()
+    expect(screen.getAllByRole('group')).toHaveLength(16)
+    expect(screen.getAllByRole('radio')).toHaveLength(64)
     expect(screen.queryAllByRole('radio', { checked: true })).toHaveLength(0)
-    expect(screen.getByRole('button', { name: '← Voltar' })).toBeDisabled()
     expect(screen.getByRole('link', { name: 'Preciso de ajuda agora' })).toBeInTheDocument()
-  })
-
-  it('avança sozinho ao escolher uma opção e permite voltar sem perder a resposta', async () => {
-    mockApi({ 'GET /api/me': { status: 200, body: testUser } })
-    renderApp('/avaliacoes/nova')
-    const user = userEvent.setup()
-
-    await user.click(await screen.findByRole('radio', { name: 'Vários dias' }))
-
-    expect(await screen.findByRole('group', { name: `2. ${PHQ9.items[1]}` })).toBeInTheDocument()
-    expect(screen.getByText('1 de 16 respondidas')).toBeInTheDocument()
-
-    await user.click(screen.getByRole('button', { name: '← Voltar' }))
-
-    expect(screen.getByRole('group', { name: `1. ${PHQ9.items[0]}` })).toBeInTheDocument()
-    expect(screen.getByRole('radio', { name: 'Vários dias' })).toBeChecked()
-  })
-
-  it('o GAD-7 começa depois da última pergunta do PHQ-9', async () => {
-    mockApi({ 'GET /api/me': { status: 200, body: testUser } })
-    renderApp('/avaliacoes/nova')
-    const user = userEvent.setup()
-
-    await user.click(await screen.findByRole('button', { name: 'Ir para PHQ-9, pergunta 9' }))
-    await user.click(screen.getByRole('button', { name: 'Próxima →' }))
-
-    const parte = screen.getByRole('region', { name: GAD7.title })
-    expect(within(parte).getByText(GAD7.stem)).toBeInTheDocument()
-    expect(within(parte).getByRole('group', { name: `1. ${GAD7.items[0]}` })).toBeInTheDocument()
   })
 
   it('bloqueia o envio com item sem resposta e lista as pendências', async () => {
@@ -104,15 +66,12 @@ describe('AvaliacaoPage (R08, R10)', () => {
     renderApp('/avaliacoes/nova')
 
     // Responde só os itens 1 a 3 do PHQ-9 e 1 a 6 do GAD-7.
-    const user = await responder({
-      phq9: [0, 0, 0, null, null, null, null, null, null],
-      gad7: [0, 0, 0, 0, 0, 0, null],
-    })
+    const user = await responder({ phq9: [0, 0, 0], gad7: [0, 0, 0, 0, 0, 0] })
     await user.click(screen.getByRole('button', { name: 'Concluir avaliação' }))
 
     const alerta = screen.getByRole('alert')
     expect(alerta).toHaveTextContent('Responda a todas as perguntas para concluir a avaliação.')
-    const pendencias = within(alerta).getAllByRole('button')
+    const pendencias = within(alerta).getAllByRole('link')
     expect(pendencias.map((link) => link.textContent)).toEqual([
       'PHQ-9, pergunta 4',
       'PHQ-9, pergunta 5',
@@ -122,13 +81,8 @@ describe('AvaliacaoPage (R08, R10)', () => {
       'PHQ-9, pergunta 9',
       'GAD-7, pergunta 7',
     ])
-    expect(screen.getAllByText('Sem resposta')).toHaveLength(7)
+    expect(screen.getAllByText('Responda esta pergunta.')).toHaveLength(7)
     expect(postCalls(fetchMock)).toHaveLength(0)
-
-    // A pendência leva direto ao cartão da pergunta, já marcado como sem resposta.
-    await user.click(within(alerta).getByRole('button', { name: 'PHQ-9, pergunta 4' }))
-    expect(screen.getByRole('group', { name: `4. ${PHQ9.items[3]}` })).toBeInTheDocument()
-    expect(screen.getByText('Responda esta pergunta.')).toBeInTheDocument()
   })
 
   it('envio válido leva à tela de resultado (TSI-03, perfil B)', async () => {
@@ -195,8 +149,7 @@ describe('AvaliacaoPage (R08, R10)', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'O serviço está indisponível no momento. Tente novamente em instantes.',
     )
-    expect(screen.getByText('16 de 16 respondidas')).toBeInTheDocument()
-    expect(screen.queryByText('Sem resposta')).not.toBeInTheDocument()
+    expect(screen.getAllByRole('radio', { checked: true })).toHaveLength(16)
     expect(screen.getByRole('button', { name: 'Concluir avaliação' })).toBeEnabled()
   })
 })

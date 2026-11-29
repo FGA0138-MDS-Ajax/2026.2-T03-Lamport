@@ -12,8 +12,9 @@ const checkinRoutes = {
 }
 
 async function expectCheckinOpened() {
+  // A etapa 1 do check-in (vocabulário do check-in, Quadro 8).
   expect(
-    await screen.findByRole('heading', { name: 'Check-in diário', level: 1 }),
+    await screen.findByRole('heading', { name: 'Como você está hoje?', level: 1 }),
   ).toBeInTheDocument()
   expect(screen.getByTestId('location')).toHaveTextContent(/^\/dailycheckin$/)
 }
@@ -36,11 +37,11 @@ describe('navegação para o check-in diário', () => {
     await expectCheckinOpened()
   })
 
-  it('"Check-in Diário", na página inicial, abre a tela do check-in', async () => {
+  it('"Fazer check-in", na página inicial, abre a tela do check-in', async () => {
     mockApi(checkinRoutes)
     renderApp('/', { showLocation: true })
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Check-in Diário' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Fazer check-in' }))
 
     await expectCheckinOpened()
   })

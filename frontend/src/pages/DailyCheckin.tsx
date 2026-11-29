@@ -1,30 +1,31 @@
-import { useEffect, useState, type FormEvent } from 'react'
-import { useAuth } from '../auth/AuthContext'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
+import { useAuth } from '../auth/AuthContext'
 import { CHECKIN_QUESTIONS, type CheckinQuestion } from '../constants/checkin'
-import { checkinsApi, type CheckinResultado } from '../api/checkins'
-import { ApiError } from '../api/client'
+import { checkinsApi, type CheckinResultado, type CreateCheckinData } from '../api/checkins'
+import { ApiError, describeError } from '../api/client'
 import type { Recomendacao } from '../api/recomendacoes'
 import { AJUDA_PATH } from '../constants/ajuda'
 import { ConteudosDoDia } from '../components/ConteudosDoDia'
 import { LoadingState } from '../components/LoadingState'
-import { PerguntaOpcoes, WizardCard, WizardProgress } from '../components/Wizard'
-import { useWizard } from '../components/useWizard'
 
-type AnswerValue = number | boolean
-type Option = { readonly value: AnswerValue; readonly label: string }
+/** `null` é "Prefiro não responder" (decisão D3); ausente é nenhuma opção marcada. */
+type AnswerValue = number | boolean | null
+type Option = { readonly value: number | boolean; readonly label: string }
 
 const getOptions = (q: CheckinQuestion) => q.options as readonly Option[]
 
-const TOTAL = CHECKIN_QUESTIONS.length
-const ULTIMO_PASSO = TOTAL - 1
+const PREFIRO_NAO_RESPONDER = 'Prefiro não responder'
 
-export interface CreateCheckinData {
-  p1: number | null
-  p2: number | null
-  p3: number | null
-  p4: number | null
-  p5: boolean
+// Etapa 1: P1 a P4, opcionais. Etapa 2: P5, obrigatória (vocabulário do check-in, seção 6).
+const PERGUNTAS_ETAPA_1 = CHECKIN_QUESTIONS.filter((q) => !q.required)
+const P5 = CHECKIN_QUESTIONS.find((q) => q.required)!
+
+// Textos do Quadro 13 do vocabulário do check-in.
+const ERROS_POR_STATUS: Record<number, string> = {
+  0: 'Não foi possível enviar seu check-in. Suas respostas foram mantidas: verifique sua conexão e tente novamente.',
+  401: 'Sua sessão expirou. Entre novamente para fazer o check-in.',
+  422: 'Não foi possível registrar suas respostas. Revise-as e tente novamente.',
 }
 
 interface Resultado {
@@ -32,16 +33,38 @@ interface Resultado {
   acabouDeRegistrar: boolean
 }
 
+interface IndicadorEtapaProps {
+  etapa: 1 | 2
+}
+
+function IndicadorEtapa({ etapa }: IndicadorEtapaProps) {
+  return (
+    <div className="etapa-indicador">
+      <p>Etapa {etapa} de 2</p>
+      <div className="etapa-barras" aria-hidden="true">
+        <span className="is-done" />
+        <span className={etapa === 2 ? 'is-done' : ''} />
+      </div>
+    </div>
+  )
+}
+
 export function DailyCheckin() {
   const { user, token } = useAuth()
   const navigate = useNavigate()
   const [answers, setAnswers] = useState<Record<string, AnswerValue>>({})
+  const [etapa, setEtapa] = useState<1 | 2>(1)
+  const [tentouConcluir, setTentouConcluir] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [checkingToday, setCheckingToday] = useState(true)
   const [resultado, setResultado] = useState<Resultado | null>(null)
-  const { passo, direcao, cartaoRef, irPara, marcarPonteiro, aposResponder } =
-    useWizard(ULTIMO_PASSO)
+  const titleRef = useRef<HTMLHeadingElement>(null)
+
+  // Ao abrir a tela e ao mudar de etapa, o foco vai para o título da etapa (seção 6.8).
+  useEffect(() => {
+    titleRef.current?.focus()
+  }, [etapa, checkingToday])
 
   // Resultado já registrado do dia (Arquitetura, Figura 3; vocabulário, Quadro 7):
   // nível crise abre a Tela de Ajuda; os demais mostram os materiais gravados.
@@ -88,54 +111,40 @@ export function DailyCheckin() {
     )
   }
 
-  const canSubmit = CHECKIN_QUESTIONS.every((q) => !q.required || answers[q.id] !== undefined)
-
   function responder(q: CheckinQuestion, value: AnswerValue) {
     setAnswers((prev) => ({ ...prev, [q.id]: value }))
-    aposResponder()
   }
 
-  function limpar(q: CheckinQuestion) {
-    setAnswers((prev) => {
-      const next = { ...prev }
-      delete next[q.id]
-      return next
-    })
-  }
-
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  function continuar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    // Enter num cartão antes do último avança em vez de enviar.
-    if (passo < ULTIMO_PASSO) {
-      irPara(passo + 1)
-      return
-    }
-    if (!canSubmit || submitting) return
+    setEtapa(2)
+  }
 
-    const payload = CHECKIN_QUESTIONS.filter((q) => answers[q.id] !== undefined).map((q) => ({
-      question_id: q.id,
-      code: q.code,
-      answer: answers[q.id],
-    }))
+  async function concluir(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (submitting) return
+    setTentouConcluir(true)
+    // P5 é obrigatória: sem ela, o check-in não é enviado (Visão, Quadro 15).
+    if (typeof answers[P5.id] !== 'boolean') return
 
-    setSubmitting(true)
-    setError(null)
-
+    const valor = (id: string) => (answers[id] ?? null) as number | null
     const checkinData: CreateCheckinData = {
-      p1: (payload.find((p) => p.question_id === 'p1')?.answer as number | null) ?? null,
-      p2: (payload.find((p) => p.question_id === 'p2')?.answer as number | null) ?? null,
-      p3: (payload.find((p) => p.question_id === 'p3')?.answer as number | null) ?? null,
-      p4: (payload.find((p) => p.question_id === 'p4')?.answer as number | null) ?? null,
-      p5: payload.find((p) => p.question_id === 'p5')?.answer as boolean,
+      p1: valor('p1'),
+      p2: valor('p2'),
+      p3: valor('p3'),
+      p4: valor('p4'),
+      p5: answers[P5.id] as boolean,
     }
 
     const hasRisk = checkinData.p5 === true
+    setSubmitting(true)
+    setError(null)
     try {
       const created = await checkinsApi.createCheckin(token as string, checkinData)
       if (hasRisk) navigate(AJUDA_PATH)
       else showResult(created, true)
     } catch (err) {
-      // Por segurança, sinal de risco leva à página de ajuda mesmo se o envio falhar.
+      // Por segurança, sinal de risco leva à página de ajuda mesmo se o envio falhar (D9).
       if (hasRisk) {
         navigate(AJUDA_PATH)
         return
@@ -149,95 +158,143 @@ export function DailyCheckin() {
           // Segue para a mensagem de erro abaixo.
         }
       }
-      setError('Não foi possível enviar o check-in. Tente novamente.')
+      setError(describeError(err, ERROS_POR_STATUS))
       setSubmitting(false)
     }
   }
 
-  const atual = CHECKIN_QUESTIONS[passo]
-  const valorAtual = answers[atual.id]
-  const respondidas = CHECKIN_QUESTIONS.filter((q) => answers[q.id] !== undefined).length
+  if (etapa === 1) {
+    return (
+      <section key="etapa-1" className="checkin etapa-volta" aria-labelledby="checkin-title">
+        <IndicadorEtapa etapa={1} />
+        <h1 id="checkin-title" ref={titleRef} tabIndex={-1}>
+          Como você está hoje?
+        </h1>
+        <p className="muted">
+          Escolha a opção que mais combina com o seu dia. As perguntas desta etapa não são
+          obrigatórias.
+        </p>
+
+        <form onSubmit={continuar} noValidate>
+          <div className="checkin-perguntas">
+            {PERGUNTAS_ETAPA_1.map((q, index) => (
+              <fieldset
+                key={q.id}
+                className={`card pergunta pergunta-card ${answers[q.id] !== undefined ? 'is-answered' : ''}`}
+              >
+                <legend className="pergunta-legend">
+                  <span className="pergunta-numero" aria-hidden="true">
+                    {index + 1}
+                  </span>
+                  <span>{q.question}</span>
+                </legend>
+                <div className="opcoes">
+                  {getOptions(q).map((opt) => (
+                    <label key={String(opt.value)} className="opcao">
+                      <input
+                        type="radio"
+                        name={q.id}
+                        checked={answers[q.id] === opt.value}
+                        onChange={() => responder(q, opt.value)}
+                      />
+                      <span>{opt.label}</span>
+                    </label>
+                  ))}
+                  <label className="opcao opcao-neutra">
+                    <input
+                      type="radio"
+                      name={q.id}
+                      checked={answers[q.id] === null}
+                      onChange={() => responder(q, null)}
+                    />
+                    <span>{PREFIRO_NAO_RESPONDER}</span>
+                  </label>
+                </div>
+              </fieldset>
+            ))}
+          </div>
+
+          <div className="checkin-acoes">
+            <button type="submit" className="button button-primary">
+              Continuar
+            </button>
+            <Link to="/" className="checkin-cancelar">
+              Cancelar
+            </Link>
+          </div>
+        </form>
+      </section>
+    )
+  }
+
+  const p5Invalida = tentouConcluir && typeof answers[P5.id] !== 'boolean'
 
   return (
-    <section className="card avaliacao" aria-labelledby="checkin-title">
-      <header className="avaliacao-header">
-        <div>
-          <h1 id="checkin-title">Check-in diário</h1>
-          <p className="muted avaliacao-intro">
-            {TOTAL} perguntas rápidas sobre o seu dia. Só a última é obrigatória.
+    <section key="etapa-2" className="checkin etapa-avanco" aria-labelledby="checkin-title">
+      <IndicadorEtapa etapa={2} />
+      <h1 id="checkin-title" ref={titleRef} tabIndex={-1}>
+        Uma última pergunta
+      </h1>
+      <p className="muted">
+        Fazemos esta pergunta em todo check-in. Se a resposta for “Sim”, mostramos na hora contatos
+        de ajuda gratuitos, que funcionam 24 horas.
+      </p>
+
+      <form onSubmit={concluir} noValidate>
+        <div className="card checkin-card checkin-card-seguranca">
+          <fieldset
+            className="pergunta"
+            aria-invalid={p5Invalida || undefined}
+            aria-describedby={p5Invalida ? 'p5-obrigatoria p5-erro' : 'p5-obrigatoria'}
+          >
+            <legend>{P5.question}</legend>
+            <p id="p5-obrigatoria" className="pergunta-obrigatoria">
+              Resposta obrigatória.
+            </p>
+            <div className="opcoes">
+              {getOptions(P5).map((opt) => (
+                <label key={String(opt.value)} className="opcao">
+                  <input
+                    type="radio"
+                    name={P5.id}
+                    checked={answers[P5.id] === opt.value}
+                    onChange={() => responder(P5, opt.value)}
+                  />
+                  <span>{opt.label}</span>
+                </label>
+              ))}
+            </div>
+            {p5Invalida && (
+              <p id="p5-erro" className="field-error">
+                <span aria-hidden="true">⚠ </span>
+                Responda esta pergunta para concluir o check-in.
+              </p>
+            )}
+          </fieldset>
+
+          <p className="checkin-aviso">
+            O Sintoniza não acompanha suas respostas em tempo real e não avisa ninguém.
           </p>
         </div>
-        <Link to="/" className="avaliacao-sair">
-          Cancelar
-        </Link>
-      </header>
 
-      <WizardProgress
-        titulo={`Pergunta ${passo + 1} de ${TOTAL}`}
-        respondidas={respondidas}
-        total={TOTAL}
-        atual={passo}
-        onIr={irPara}
-        dots={CHECKIN_QUESTIONS.map((q, i) => ({
-          key: q.id,
-          label: `Ir para a pergunta ${i + 1}`,
-          done: answers[q.id] !== undefined,
-        }))}
-      />
-
-      <form onSubmit={handleSubmit} noValidate className="wizard-form">
-        <WizardCard passo={passo} direcao={direcao} cartaoRef={cartaoRef}>
-          <p className="wizard-parte">
-            Pergunta {passo + 1}
-            <span className={`wizard-tag ${atual.required ? 'is-required' : ''}`}>
-              {atual.required ? 'Obrigatória' : 'Opcional'}
-            </span>
+        {error && (
+          <p role="alert" className="alert alert-error">
+            {error}
           </p>
-          <PerguntaOpcoes
-            id={`q-${atual.id}`}
-            legenda={atual.question}
-            opcoes={getOptions(atual)}
-            valor={valorAtual}
-            onPonteiro={marcarPonteiro}
-            onResponder={(value) => responder(atual, value)}
-          >
-            {!atual.required && valorAtual !== undefined && (
-              <button
-                type="button"
-                className="link-button wizard-limpar"
-                onClick={() => limpar(atual)}
-              >
-                Limpar resposta
-              </button>
-            )}
-          </PerguntaOpcoes>
-        </WizardCard>
+        )}
 
-        {error && <p role="alert">{error}</p>}
-
-        <div className="wizard-actions">
+        <div className="checkin-acoes">
+          <button type="submit" className="button button-primary" disabled={submitting}>
+            {submitting ? 'Enviando…' : 'Concluir check-in'}
+          </button>
           <button
             type="button"
-            className="button button-secondary"
-            onClick={() => irPara(passo - 1)}
-            disabled={passo === 0 || submitting}
+            className="button button-outline"
+            onClick={() => setEtapa(1)}
+            disabled={submitting}
           >
-            ← Voltar
+            Voltar
           </button>
-
-          {passo < ULTIMO_PASSO ? (
-            <button type="button" className="button button-next" onClick={() => irPara(passo + 1)}>
-              {valorAtual === undefined ? 'Pular' : 'Próxima'} →
-            </button>
-          ) : (
-            <button
-              type="submit"
-              className="button button-next"
-              disabled={!canSubmit || submitting}
-            >
-              {submitting ? 'Enviando...' : 'Enviar check-in'}
-            </button>
-          )}
         </div>
       </form>
     </section>
