@@ -31,11 +31,11 @@ function CheckinDeHoje() {
     let cancelled = false
     checkinsApi
       .getTodayCheckin(token)
-      .then(() => {
-        if (!cancelled) setEstado('feito')
+      .then((hoje) => {
+        if (!cancelled) setEstado(hoje ? 'feito' : 'pendente')
       })
       .catch(() => {
-        // 404 (sem check-in no dia) ou falha: o botão "Fazer check-in" continua disponível;
+        // Em caso de falha, o botão "Fazer check-in" continua disponível;
         // se o check-in já existir, a tela do check-in mostra o resultado do dia.
         if (!cancelled) setEstado('pendente')
       })

@@ -1,9 +1,10 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 import { mockApi, renderApp, testUser } from '../test/utils'
 
-const notFound = { status: 404, body: { detail: 'Check-in not found' } }
+// GET /api/checkins/hoje responde 204 quando ainda não há check-in.
+const semCheckinHoje = { status: 204 }
 
 // TI-03: P1 = 4, P2 = 3, P3 = 1, P4 = 0, P5 = Não → tags ANSIEDADE e SONO, regras R-D3 e R-D4.
 const recomendacoes = [
@@ -78,7 +79,7 @@ describe('DailyCheckin sem risco (R06, R-S5)', () => {
   it('mostra os materiais e os motivos após o envio', async () => {
     const fetchMock = mockApi({
       'GET /api/me': { status: 200, body: testUser },
-      'GET /api/checkins/hoje': notFound,
+      'GET /api/checkins/hoje': semCheckinHoje,
       'POST /api/checkins': { status: 201, body: criado },
     })
     renderApp('/dailycheckin')
@@ -100,7 +101,7 @@ describe('DailyCheckin sem risco (R06, R-S5)', () => {
   it('mostra a etapa 1 com P1 a P4 opcionais e "Prefiro não responder"', async () => {
     mockApi({
       'GET /api/me': { status: 200, body: testUser },
-      'GET /api/checkins/hoje': notFound,
+      'GET /api/checkins/hoje': semCheckinHoje,
     })
     renderApp('/dailycheckin')
 
@@ -117,7 +118,7 @@ describe('DailyCheckin sem risco (R06, R-S5)', () => {
   it('envia P1 a P4 como nulas quando não respondidas ou com "Prefiro não responder"', async () => {
     const fetchMock = mockApi({
       'GET /api/me': { status: 200, body: testUser },
-      'GET /api/checkins/hoje': notFound,
+      'GET /api/checkins/hoje': semCheckinHoje,
       'POST /api/checkins': { status: 201, body: criado },
     })
     renderApp('/dailycheckin')
@@ -144,7 +145,7 @@ describe('DailyCheckin sem risco (R06, R-S5)', () => {
   it('a etapa 2 exige a P5 e "Voltar" mantém as respostas da etapa 1', async () => {
     const fetchMock = mockApi({
       'GET /api/me': { status: 200, body: testUser },
-      'GET /api/checkins/hoje': notFound,
+      'GET /api/checkins/hoje': semCheckinHoje,
     })
     renderApp('/dailycheckin')
     const user = userEvent.setup()
@@ -199,7 +200,7 @@ describe('DailyCheckin sem risco (R06, R-S5)', () => {
   it('mostra o resultado do dia quando o envio responde 409', async () => {
     mockApi({
       'GET /api/me': { status: 200, body: testUser },
-      'GET /api/checkins/hoje': [notFound, { status: 200, body: hoje }],
+      'GET /api/checkins/hoje': [semCheckinHoje, { status: 200, body: hoje }],
       'POST /api/checkins': { status: 409, body: { detail: 'Check-in already done today' } },
     })
     renderApp('/dailycheckin')
@@ -228,7 +229,7 @@ describe('DailyCheckin sem risco (R06, R-S5)', () => {
   it('mantém o formulário e mostra o erro quando o envio falha', async () => {
     mockApi({
       'GET /api/me': { status: 200, body: testUser },
-      'GET /api/checkins/hoje': notFound,
+      'GET /api/checkins/hoje': semCheckinHoje,
       'POST /api/checkins': { status: 503, body: { detail: 'Unavailable' } },
     })
     renderApp('/dailycheckin')
@@ -258,14 +259,12 @@ async function answerP5WithYesAndSubmit() {
 describe('DailyCheckin with P5 = Sim (R-D1)', () => {
   beforeEach(() => {
     sessionStorage.setItem('sintoniza.token', 'header.payload.signature')
-    // GET /api/checkins/hoje responde 404 quando ainda não há check-in; a página registra no console.
-    vi.spyOn(console, 'error').mockImplementation(() => {})
   })
 
   it('opens the help screen after saving the check-in', async () => {
     const fetchMock = mockApi({
       'GET /api/me': { status: 200, body: testUser },
-      'GET /api/checkins/hoje': { status: 404, body: { detail: 'Not found' } },
+      'GET /api/checkins/hoje': semCheckinHoje,
       'POST /api/checkins': { status: 201, body: crise },
     })
     renderApp('/dailycheckin')
@@ -298,7 +297,7 @@ describe('DailyCheckin with P5 = Sim (R-D1)', () => {
   it('still opens the help screen when saving fails', async () => {
     mockApi({
       'GET /api/me': { status: 200, body: testUser },
-      'GET /api/checkins/hoje': { status: 404, body: { detail: 'Not found' } },
+      'GET /api/checkins/hoje': semCheckinHoje,
       'POST /api/checkins': { status: 503, body: { detail: 'Unavailable' } },
     })
     renderApp('/dailycheckin')

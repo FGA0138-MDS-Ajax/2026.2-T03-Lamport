@@ -8,7 +8,7 @@ import { mockApi, renderApp, testUser } from '../test/utils'
 
 const checkinRoutes = {
   'GET /api/me': { status: 200, body: testUser },
-  'GET /api/checkins/hoje': { status: 404, body: { detail: 'Check-in not found' } },
+  'GET /api/checkins/hoje': { status: 204 },
 }
 
 async function expectCheckinOpened() {

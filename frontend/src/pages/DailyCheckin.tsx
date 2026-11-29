@@ -82,15 +82,13 @@ export function DailyCheckin() {
     checkinsApi
       .getTodayCheckin(token)
       .then((today) => {
-        if (cancelled) return
+        // null: ainda não há check-in hoje, então o formulário é exibido.
+        if (cancelled || !today) return
         if (today.nivel === 'crise') navigate(AJUDA_PATH, { replace: true })
         else setResultado({ recomendacoes: today.recomendacoes, acabouDeRegistrar: false })
       })
       .catch((err) => {
-        // 404: ainda não há check-in hoje, então o formulário é exibido.
-        if (err instanceof ApiError && err.status !== 404) {
-          console.error('Erro ao verificar o check-in de hoje:', err)
-        }
+        console.error('Erro ao verificar o check-in de hoje:', err)
       })
       .finally(() => {
         if (!cancelled) setCheckingToday(false)
@@ -152,8 +150,11 @@ export function DailyCheckin() {
       // 409: o check-in de hoje já existe; mostra o resultado do dia (vocabulário, Quadro 13).
       if (err instanceof ApiError && err.status === 409) {
         try {
-          showResult(await checkinsApi.getTodayCheckin(token as string), false)
-          return
+          const hoje = await checkinsApi.getTodayCheckin(token as string)
+          if (hoje) {
+            showResult(hoje, false)
+            return
+          }
         } catch {
           // Segue para a mensagem de erro abaixo.
         }
