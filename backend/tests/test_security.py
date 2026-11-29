@@ -23,12 +23,23 @@ CHECKIN = {"p1": 2, "p2": 3, "p3": 1, "p4": 0, "p5": False}
 
 
 def _api_routes(target_app: FastAPI = app) -> set[tuple[str, str]]:
-    """Coleta (MÉTODO, caminho) de todas as APIRoute registradas em app.routes."""
+    """Coleta (MÉTODO, caminho) de todas as APIRoute de `target_app.routes` (Quadro 26).
+
+    Inclui as rotas fora do OpenAPI (`include_in_schema=False`). Desde o FastAPI 0.143,
+    `app.routes` guarda cada router incluído sem achatar suas rotas, então um filtro
+    direto por `APIRoute` não acharia nenhuma; `iter_route_contexts` (o mesmo caminho
+    que o FastAPI usa para gerar o OpenAPI) as percorre já com o prefixo `/api`. Se uma
+    atualização mudar essa função, `test_ts01_there_are_protected_routes_to_check` e o
+    teste de controle falham, em vez de o TS-01 passar sem verificar nada.
+
+    Só `APIRoute` entra: as rotas da documentação (`/openapi.json`, `/docs`, `/redoc`)
+    são do Starlette e não fazem parte da API; a API não tem `Mount` nem WebSocket.
+    """
     return {
         (method.upper(), route_context.path)
         for route_context in iter_route_contexts(target_app.routes)
-        if isinstance(route_context.original_route, APIRoute) and route_context.path is not None
-        for method in (route_context.methods or ())
+        if isinstance(route_context.original_route, APIRoute)
+        for method in route_context.methods
     }
 
 
