@@ -91,8 +91,10 @@ jobs:
           sed -i "s|^SECRET_KEY=.*|SECRET_KEY=$(openssl rand -hex 32)|" .env
       - name: Sobe web, api e db
         run: docker compose up --build --detach --wait
-      - name: Carrega os usuários fictícios
-        run: docker compose exec -T api python -m app.seed_demo
+      - name: Carrega o catálogo de materiais e os usuários fictícios
+        run: |
+          docker compose exec -T api python -m app.seed_materiais
+          docker compose exec -T api python -m app.seed_demo
       - name: Verifica o ambiente pelo endereço do site
         run: |
           curl -fsS http://localhost:8080/ | grep -q 'id="root"'
@@ -102,6 +104,22 @@ jobs:
             -H 'Content-Type: application/json' \
             -d '{"email": "historico@example.com", "senha": "sintoniza-demo"}' \
             | grep -q access_token
+      - name: Verifica o catálogo pela API (pré-condição do TSI-01, DEF-08)
+        run: |
+          token=$(curl -fsS http://localhost:8080/api/auth/login \
+            -H 'Content-Type: application/json' \
+            -d '{"email": "demo@example.com", "senha": "sintoniza-demo"}' \
+            | jq -r .access_token)
+          # P1 = 2 e as demais respostas favoráveis: só a regra R-D2 (HUMOR) é acionada.
+          resposta=$(curl -fsS http://localhost:8080/api/checkins \
+            -H "Authorization: Bearer $token" \
+            -H 'Content-Type: application/json' \
+            -d '{"p1": 2, "p2": 0, "p3": 5, "p4": 0, "p5": false}')
+          echo "$resposta" | jq .
+          echo "$resposta" | jq -e '.tags == ["humor"]
+            and (.recomendacoes | length) == 1
+            and .recomendacoes[0].regra == "R-D2"
+            and (.recomendacoes[0].motivo | length) > 0'
       - name: Logs dos contêineres
         if: failure()
         run: docker compose logs
