@@ -100,7 +100,8 @@ Esta página registra todas as versões dos documentos do projeto. **A versão m
 | 11/11/2026 | 2.3 | Decisões do PO sobre as divergências entre documento e código levantadas na issue #22: inclusão de `POST /api/auth/logout`, `GET /api/terms` e `GET /api/health` no Quadro 6; entidade Consentimento na Figura 6, no lugar dos campos de termos e maioridade em Usuario; limite de tentativas de login na seção 2.4; Quadro 4 e Figura 5 com os pacotes reais do backend (`application`, `core`, `infrastructure`); campos da API em português, exceto os do token (seção 2.4, item 6). | Grupo Lamport |
 | 12/11/2026 | 2.4 | Alinhamento à Visão v2.6 (planejamento da Sprint 5): prefixo `/api` corrigido na rota de envio da avaliação na Figura 4, como no Quadro 6. A decisão do PO sobre o DEF-02 mantém o contrato de `selecionar_materiais` do Quadro 5. | Grupo Lamport |
 | 15/11/2026 | 2.5 | Decisões do PO no planejamento da Sprint 5 (DP-2 e DP-3): recomendações em `GET /api/checkins/hoje`; `GET /api/avaliacoes/{id}` com os campos de `POST /api/avaliacoes`; campos de cada recomendação nas respostas. | Grupo Lamport |
-| 29/11/2026 | **2.6** (vigente) | Decisão do PO sobre a divergência do PR #95: `GET /api/checkins/hoje` responde 204, sem corpo, quando ainda não há check-in no dia, em vez de 404. | Grupo Lamport |
+| 29/11/2026 | 2.6 | Decisão do PO sobre a divergência do PR #95: `GET /api/checkins/hoje` responde 204, sem corpo, quando ainda não há check-in no dia, em vez de 404. | Grupo Lamport |
+| 29/11/2026 | **2.7** (vigente) | Conferência final com o código da `main` (issue #87): `TokenRevogado` (`revoked_tokens`, com cascata a partir de `Usuario`) e `TentativaLogin` (`login_attempts`, removida pelo resumo SHA-256 do e-mail em `DELETE /api/me`, conforme o TI-07) na Figura 6 e na seção 2.5.3; `criado_em` em `CheckinDiario`; campos completos de saída no Quadro 6; módulos e componentes reais do frontend no Quadro 4 e na Figura 5. | Grupo Lamport |
 
 ### Principais mudanças entre versões
 
@@ -149,3 +150,9 @@ Esta página registra todas as versões dos documentos do projeto. **A versão m
     - **Figura 3:** as saídas da decisão "Já existe check-in hoje?" indicam os códigos de resposta (200 e 204).
     - **Seção 2.4, item 4:** sem mudança. Os recursos de outro usuário continuam respondendo 404; `GET /api/checkins/hoje` consulta apenas o check-in do próprio usuário. No TS-03, o usuário B recebe 204, sem dados do usuário A.
     - Visão, requisitos e regras não mudaram.
+
+??? abstract "2.6 → 2.7"
+    - **Origem:** conferência final do Documento de Arquitetura com o código entregue na `main` (issue #87).
+    - **Figura 6 e seção 2.5.3:** inclusão das estruturas de persistência de segurança verificadas pelo TI-07 na exclusão de conta (R04): `TokenRevogado` (`revoked_tokens`), com chave estrangeira para `Usuario` e `ON DELETE CASCADE` (migração `0007`), e `TentativaLogin` (`login_attempts`), que guarda apenas o resumo SHA-256 do e-mail (para também bloquear tentativas com e-mail não cadastrado) e é removida na mesma transação de `DELETE /api/me`. Inclusão do atributo `criado_em` em `CheckinDiario`.
+    - **Quadro 6:** explicitação dos campos de saída já retornados pelo código nas rotas de histórico: `id` e `nível` em `GET /api/checkins` e `GET /api/checkins/{id}`, e `id` em `GET /api/avaliacoes`.
+    - **Quadro 4 e Figura 5:** alinhamento do pacote do cliente HTTP do frontend para `frontend/api` (em vez de `frontend/services/api`) e dos componentes reutilizáveis entregues (`BotaoAjuda`, `TelaAjuda`, `CardMaterial`, `ConteudosDoDia`, `ResultadoAvaliacao`, `ExcluirConta`, `Layout`).
