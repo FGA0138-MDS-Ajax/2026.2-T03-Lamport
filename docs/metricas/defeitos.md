@@ -4,9 +4,11 @@ Defeitos encontrados pelo QA nas conferências das Sprints 4 e 5. Pela Visão (s
 
 **Situação em 25/11/2026, às 22h45 (fim da Sprint 5):** dos 10 defeitos registrados, **9 estão corrigidos** (DEF-01 a DEF-07, DEF-09 e DEF-10) e **1 segue aberto** (DEF-08, médio), que ainda não tem issue. Nenhuma issue `bug` está aberta.
 
+**Atualização em 29/11/2026 (Sprint 6):** o DEF-08 foi corrigido pelo PR #93 (issue #82), levado à `main` pelo PR #97 e confirmado no ciclo final do roteiro de sistema. **Os 10 defeitos registrados estão corrigidos**, nenhuma issue `bug` está aberta e o ciclo final não encontrou defeitos novos.
+
 | ID | Severidade | Título | Casos afetados | Sprint | Issue | Situação |
 | :-- | :--: | :-- | :-- | :--: | :--: | :--: |
-| [DEF-08](#def-08) | **Média** | Ambiente de demonstração sobe sem o catálogo de materiais | TSI-01, TSI-03 | 5 | a abrir | **Aberto** |
+| [DEF-08](#def-08) | Média | Ambiente de demonstração sobe sem o catálogo de materiais | TSI-01, TSI-03 | 5 | #82 | Corrigido (PR #93) |
 | [DEF-10](#def-10) | Média | Botão "Fazer o primeiro check-in" do histórico não faz nada | — (histórico vazio) | 5 | — (PR #78) | Corrigido (PR #78) |
 | [DEF-09](#def-09) | Baixa | `mkdocs.yml` com marcadores de conflito; site da documentação não publica | — | 5 | #52 | Corrigido (commit `eedab0a`) |
 | [DEF-07](#def-07) | Alta | Não há tela de avaliação nem de resultado | TSI-03 | 5 | #57, #58 | Corrigido (PRs #75 e #77) |
@@ -59,7 +61,7 @@ Defeitos encontrados pelo QA nas conferências das Sprints 4 e 5. Pela Visão (s
 <a id="def-08"></a>
 ## DEF-08: ambiente de demonstração sobe sem o catálogo de materiais
 
-**Severidade:** média. **Casos:** TSI-01 e TSI-03 (pré-condição do Quadro 25: "catálogo real"). **Issue:** a abrir. **Encontrado em:** 25/11/2026, ao preparar o ciclo 1.
+**Severidade:** média. **Casos:** TSI-01 e TSI-03 (pré-condição do Quadro 25: "catálogo real"). **Issue:** #82. **Corrigido** na `developer` pelo PR #93 (29/11/2026): o README e o job `demo` da CI passam a rodar `app.seed_materiais`, e o job confere pela API que um check-in recebe a recomendação da R-D2. Levado à `main` pelo PR #97 (`14a8536`) e **confirmado no [ciclo final](sprint-6.md#roteiro-de-sistema-ciclo-final)**: com o ambiente montado só pelos passos do README, em banco novo, o seed carregou 7 materiais e o check-in com P1 = Ruim mostrou o material de HUMOR com o motivo da R-D2. **Encontrado em:** 25/11/2026, ao preparar o ciclo 1.
 
 **Resultado esperado (Visão, Quadro 25):** o ambiente de demonstração roda "com catálogo real e usuários fictícios".
 
