@@ -188,14 +188,10 @@ export function ResultadoAvaliacao({
         </section>
       )}
 
-      <nav className="resultado-actions" aria-label="Ações do resultado">
-        <Link className="button button-secondary" to="/historico">
-          Ver histórico
-        </Link>
-
-        <Link className="resultado-home-link" to="/">
-          Voltar ao início
-        </Link>
+      {/* Mesmo par de botões do resultado do check-in (ConteudosDoDia). */}
+      <nav className="result-nav" aria-label="Ações do resultado">
+        <Link to="/historico">Ver histórico</Link>
+        <Link to="/">Voltar ao início</Link>
       </nav>
     </section>
   )

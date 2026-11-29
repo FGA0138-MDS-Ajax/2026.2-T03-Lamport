@@ -142,6 +142,12 @@ describe('checkinsApi', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 
+  it('devolve null quando ainda não há check-in hoje (204)', async () => {
+    mockApi({ 'GET /api/checkins/hoje': { status: 204 } })
+
+    await expect(checkinsApi.getTodayCheckin(token)).resolves.toBeNull()
+  })
+
   it('usa lista vazia quando a resposta não traz recomendações', async () => {
     mockApi({
       'POST /api/checkins': { status: 201, body: { nivel: 'crise', tags: [] } },

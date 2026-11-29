@@ -11,7 +11,7 @@ export const CHECKIN_QUESTIONS = [
   {
     id: 'p1',
     code: 'P1',
-    question: 'Como você está se sentindo hoje?',
+    question: 'Como você avalia seu humor hoje?',
     type: 'scale',
     min: 1,
     max: 5,
@@ -27,7 +27,7 @@ export const CHECKIN_QUESTIONS = [
   {
     id: 'p2',
     code: 'P2',
-    question: 'Quanto você se sentiu ansioso(a) hoje?',
+    question: 'Hoje, o quanto você se sentiu nervoso(a), ansioso(a) ou preocupado(a)?',
     type: 'scale',
     min: 0,
     max: 3,
@@ -42,7 +42,7 @@ export const CHECKIN_QUESTIONS = [
   {
     id: 'p3',
     code: 'P3',
-    question: 'Como foi a qualidade do seu sono?',
+    question: 'Como foi seu sono na última noite?',
     type: 'scale',
     min: 1,
     max: 5,
@@ -58,7 +58,8 @@ export const CHECKIN_QUESTIONS = [
   {
     id: 'p4',
     code: 'P4',
-    question: 'Quanto você se sentiu sobrecarregado(a) hoje?',
+    question:
+      'Hoje, o quanto você se sentiu sobrecarregado(a) com estudos, trabalho ou outras demandas?',
     type: 'scale',
     min: 0,
     max: 3,
@@ -73,7 +74,7 @@ export const CHECKIN_QUESTIONS = [
   {
     id: 'p5',
     code: 'P5',
-    question: 'Você teve pensamentos de se machucar ou de que seria melhor não estar vivo(a)?',
+    question: 'Hoje você teve pensamentos de se machucar ou de que seria melhor estar morto(a)?',
     type: 'boolean',
     options: [
       { value: false, label: 'Não' },

@@ -1,6 +1,6 @@
 import uuid
 
-from fastapi import APIRouter, Query, status
+from fastapi import APIRouter, Query, Response, status
 
 from app.api.deps import CheckinServiceDep, CurrentSession
 from app.api.schemas import (
@@ -10,6 +10,7 @@ from app.api.schemas import (
     CheckinTodayResponse,
 )
 from app.domain.checkin import Checkin
+from app.domain.errors import CheckinNotFoundError
 
 router = APIRouter(prefix="/checkins", tags=["checkins"])
 
@@ -63,11 +64,16 @@ def list_checkins(
     summary="Check-in de hoje do usuário",
     responses={
         status.HTTP_401_UNAUTHORIZED: {"description": "Token ausente, inválido ou revogado"},
-        status.HTTP_404_NOT_FOUND: {"description": "O usuário ainda não fez o check-in de hoje"},
+        # 204 e não 404: "ainda não fez o check-in hoje" é um estado normal, não um erro,
+        # e o navegador registraria um 404 no console a cada abertura da Home.
+        status.HTTP_204_NO_CONTENT: {"description": "O usuário ainda não fez o check-in de hoje"},
     },
 )
-def read_today_checkin(session: CurrentSession, service: CheckinServiceDep) -> Checkin:
-    return service.get_today(user_id=session.user.id)
+def read_today_checkin(session: CurrentSession, service: CheckinServiceDep) -> Checkin | Response:
+    try:
+        return service.get_today(user_id=session.user.id)
+    except CheckinNotFoundError:
+        return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.get(
