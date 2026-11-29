@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { useAuth } from '../auth/AuthContext'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { CHECKIN_QUESTIONS, type CheckinQuestion } from '../constants/checkin'
 import { checkinsApi, type CheckinResultado } from '../api/checkins'
 import { ApiError } from '../api/client'
@@ -8,11 +8,16 @@ import type { Recomendacao } from '../api/recomendacoes'
 import { AJUDA_PATH } from '../constants/ajuda'
 import { ConteudosDoDia } from '../components/ConteudosDoDia'
 import { LoadingState } from '../components/LoadingState'
+import { PerguntaOpcoes, WizardCard, WizardProgress } from '../components/Wizard'
+import { useWizard } from '../components/useWizard'
 
 type AnswerValue = number | boolean
 type Option = { readonly value: AnswerValue; readonly label: string }
 
 const getOptions = (q: CheckinQuestion) => q.options as readonly Option[]
+
+const TOTAL = CHECKIN_QUESTIONS.length
+const ULTIMO_PASSO = TOTAL - 1
 
 export interface CreateCheckinData {
   p1: number | null
@@ -35,6 +40,8 @@ export function DailyCheckin() {
   const [error, setError] = useState<string | null>(null)
   const [checkingToday, setCheckingToday] = useState(true)
   const [resultado, setResultado] = useState<Resultado | null>(null)
+  const { passo, direcao, cartaoRef, irPara, marcarPonteiro, aposResponder } =
+    useWizard(ULTIMO_PASSO)
 
   // Resultado já registrado do dia (Arquitetura, Figura 3; vocabulário, Quadro 7):
   // nível crise abre a Tela de Ajuda; os demais mostram os materiais gravados.
@@ -83,18 +90,26 @@ export function DailyCheckin() {
 
   const canSubmit = CHECKIN_QUESTIONS.every((q) => !q.required || answers[q.id] !== undefined)
 
-  function handleChange(q: CheckinQuestion, raw: string) {
+  function responder(q: CheckinQuestion, value: AnswerValue) {
+    setAnswers((prev) => ({ ...prev, [q.id]: value }))
+    aposResponder()
+  }
+
+  function limpar(q: CheckinQuestion) {
     setAnswers((prev) => {
       const next = { ...prev }
-      const option = getOptions(q).find((o) => String(o.value) === raw)
-      if (option) next[q.id] = option.value
-      else delete next[q.id]
+      delete next[q.id]
       return next
     })
   }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    // Enter num cartão antes do último avança em vez de enviar.
+    if (passo < ULTIMO_PASSO) {
+      irPara(passo + 1)
+      return
+    }
     if (!canSubmit || submitting) return
 
     const payload = CHECKIN_QUESTIONS.filter((q) => answers[q.id] !== undefined).map((q) => ({
@@ -139,48 +154,91 @@ export function DailyCheckin() {
     }
   }
 
-  return (
-    <section className="card" aria-labelledby="checkin-title">
-      <h1 id="checkin-title">Check-in diário</h1>
-      <p>
-        Você está conectado como <strong>{user.email}</strong>.
-      </p>
+  const atual = CHECKIN_QUESTIONS[passo]
+  const valorAtual = answers[atual.id]
+  const respondidas = CHECKIN_QUESTIONS.filter((q) => answers[q.id] !== undefined).length
 
-      <form onSubmit={handleSubmit}>
-        {CHECKIN_QUESTIONS.map((q) => {
-          const current = answers[q.id]
-          return (
-            <div key={q.id} className="field">
-              <label htmlFor={`q-${q.id}`}>
-                {q.question}
-                {q.required && ' *'}
-              </label>
-              <select
-                id={`q-${q.id}`}
-                name={q.code}
-                value={current === undefined ? '' : String(current)}
-                onChange={(e) => handleChange(q, e.target.value)}
-                required={q.required}
-                aria-required={q.required}
+  return (
+    <section className="card avaliacao" aria-labelledby="checkin-title">
+      <header className="avaliacao-header">
+        <div>
+          <h1 id="checkin-title">Check-in diário</h1>
+          <p className="muted avaliacao-intro">
+            {TOTAL} perguntas rápidas sobre o seu dia. Só a última é obrigatória.
+          </p>
+        </div>
+        <Link to="/" className="avaliacao-sair">
+          Cancelar
+        </Link>
+      </header>
+
+      <WizardProgress
+        titulo={`Pergunta ${passo + 1} de ${TOTAL}`}
+        respondidas={respondidas}
+        total={TOTAL}
+        atual={passo}
+        onIr={irPara}
+        dots={CHECKIN_QUESTIONS.map((q, i) => ({
+          key: q.id,
+          label: `Ir para a pergunta ${i + 1}`,
+          done: answers[q.id] !== undefined,
+        }))}
+      />
+
+      <form onSubmit={handleSubmit} noValidate className="wizard-form">
+        <WizardCard passo={passo} direcao={direcao} cartaoRef={cartaoRef}>
+          <p className="wizard-parte">
+            Pergunta {passo + 1}
+            <span className={`wizard-tag ${atual.required ? 'is-required' : ''}`}>
+              {atual.required ? 'Obrigatória' : 'Opcional'}
+            </span>
+          </p>
+          <PerguntaOpcoes
+            id={`q-${atual.id}`}
+            legenda={atual.question}
+            opcoes={getOptions(atual)}
+            valor={valorAtual}
+            onPonteiro={marcarPonteiro}
+            onResponder={(value) => responder(atual, value)}
+          >
+            {!atual.required && valorAtual !== undefined && (
+              <button
+                type="button"
+                className="link-button wizard-limpar"
+                onClick={() => limpar(atual)}
               >
-                <option value="" disabled={q.required}>
-                  {q.required ? 'Selecione...' : 'Selecione (opcional)'}
-                </option>
-                {getOptions(q).map((opt) => (
-                  <option key={String(opt.value)} value={String(opt.value)}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )
-        })}
+                Limpar resposta
+              </button>
+            )}
+          </PerguntaOpcoes>
+        </WizardCard>
 
         {error && <p role="alert">{error}</p>}
 
-        <button type="submit" className="button button-primary" disabled={!canSubmit || submitting}>
-          {submitting ? 'Enviando...' : 'Enviar check-in'}
-        </button>
+        <div className="wizard-actions">
+          <button
+            type="button"
+            className="button button-secondary"
+            onClick={() => irPara(passo - 1)}
+            disabled={passo === 0 || submitting}
+          >
+            ← Voltar
+          </button>
+
+          {passo < ULTIMO_PASSO ? (
+            <button type="button" className="button button-next" onClick={() => irPara(passo + 1)}>
+              {valorAtual === undefined ? 'Pular' : 'Próxima'} →
+            </button>
+          ) : (
+            <button
+              type="submit"
+              className="button button-next"
+              disabled={!canSubmit || submitting}
+            >
+              {submitting ? 'Enviando...' : 'Enviar check-in'}
+            </button>
+          )}
+        </div>
       </form>
     </section>
   )

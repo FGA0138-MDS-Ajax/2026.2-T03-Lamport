@@ -28,13 +28,31 @@ const recomendacoes = [
 const criado = { nivel: 'autocuidado', tags: ['ansiedade', 'sono'], recomendacoes }
 const hoje = { p1: 4, p2: 3, p3: 1, p4: 0, p5: false, ...criado }
 
+// O check-in mostra uma pergunta por cartão; responde e avança sem esperar o avanço automático.
+async function answerCard(
+  user: ReturnType<typeof userEvent.setup>,
+  question: RegExp,
+  option: string | null,
+) {
+  const card = await screen.findByRole('group', { name: question })
+  if (option) await user.click(within(card).getByRole('radio', { name: option }))
+}
+
+async function next(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(screen.getByRole('button', { name: /^(Próxima|Pular)/ }))
+}
+
 async function answerTi03AndSubmit() {
   const user = userEvent.setup()
-  await user.selectOptions(await screen.findByLabelText(/Como você está se sentindo/), '4')
-  await user.selectOptions(screen.getByLabelText(/ansioso/), '3')
-  await user.selectOptions(screen.getByLabelText(/qualidade do seu sono/), '1')
-  await user.selectOptions(screen.getByLabelText(/sobrecarregado/), '0')
-  await user.selectOptions(screen.getByLabelText(/pensamentos de se machucar/), 'false')
+  await answerCard(user, /Como você está se sentindo/, 'Bom')
+  await next(user)
+  await answerCard(user, /ansioso/, 'Extremamente')
+  await next(user)
+  await answerCard(user, /qualidade do seu sono/, 'Muito ruim')
+  await next(user)
+  await answerCard(user, /sobrecarregado/, 'Nada')
+  await next(user)
+  await answerCard(user, /pensamentos de se machucar/, 'Não')
   await user.click(screen.getByRole('button', { name: 'Enviar check-in' }))
 }
 
@@ -86,6 +104,50 @@ describe('DailyCheckin sem risco (R06, R-S5)', () => {
     expect(screen.getByRole('link', { name: 'Voltar ao início' })).toHaveAttribute('href', '/')
     const post = fetchMock.mock.calls.find(([, init]) => init?.method === 'POST')
     expect(JSON.parse(post![1]!.body as string)).toEqual({ p1: 4, p2: 3, p3: 1, p4: 0, p5: false })
+  })
+
+  it('mostra uma pergunta por cartão e só libera o envio com a P5 respondida', async () => {
+    mockApi({
+      'GET /api/me': { status: 200, body: testUser },
+      'GET /api/checkins/hoje': notFound,
+    })
+    renderApp('/dailycheckin')
+    const user = userEvent.setup()
+
+    expect(
+      await screen.findByRole('group', { name: 'Como você está se sentindo hoje?' }),
+    ).toBeInTheDocument()
+    expect(screen.getAllByRole('group')).toHaveLength(1)
+    expect(screen.getByText('Pergunta 1 de 5')).toBeInTheDocument()
+    expect(screen.getByText('Opcional')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Ir para a pergunta 5' }))
+
+    expect(screen.getByText('Obrigatória')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Enviar check-in' })).toBeDisabled()
+    await user.click(screen.getByRole('radio', { name: 'Não' }))
+    expect(screen.getByRole('button', { name: 'Enviar check-in' })).toBeEnabled()
+  })
+
+  it('avança sozinho ao escolher uma opção e permite limpar uma resposta opcional', async () => {
+    mockApi({
+      'GET /api/me': { status: 200, body: testUser },
+      'GET /api/checkins/hoje': notFound,
+    })
+    renderApp('/dailycheckin')
+    const user = userEvent.setup()
+
+    await user.click(await screen.findByRole('radio', { name: 'Regular' }))
+    expect(
+      await screen.findByRole('group', { name: 'Quanto você se sentiu ansioso(a) hoje?' }),
+    ).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: '← Voltar' }))
+    expect(screen.getByRole('radio', { name: 'Regular' })).toBeChecked()
+
+    await user.click(screen.getByRole('button', { name: 'Limpar resposta' }))
+    expect(screen.queryAllByRole('radio', { checked: true })).toHaveLength(0)
+    expect(screen.getByText('0 de 5 respondidas')).toBeInTheDocument()
   })
 
   it('mostra o resultado gravado do dia ao reabrir o check-in', async () => {
@@ -154,8 +216,12 @@ const crise = { nivel: 'crise', tags: [], recomendacoes: [] }
 
 async function answerP5WithYesAndSubmit() {
   const user = userEvent.setup()
-  const p5 = await screen.findByLabelText(/pensamentos de se machucar/)
-  await user.selectOptions(p5, 'true')
+  // P1 a P4 são opcionais: pula direto para a P5.
+  for (let i = 0; i < 4; i++) {
+    await screen.findByRole('button', { name: 'Pular →' })
+    await next(user)
+  }
+  await answerCard(user, /pensamentos de se machucar/, 'Sim')
   await user.click(screen.getByRole('button', { name: 'Enviar check-in' }))
 }
 
