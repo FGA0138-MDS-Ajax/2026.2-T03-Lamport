@@ -187,24 +187,24 @@ flowchart LR
 
 ## 8 Revisão da Sprint 5
 
-**Aguarda o QA.** O PO aceita ou rejeita cada issue pelos critérios de aceite depois que a #62 registrar o ciclo 1 do roteiro de sistema (TSI-01 a TSI-04), o Quadro 26 e as métricas M1 a M5. O percentual da Sprint 5 no Quadro 8 entra em nova versão da Visão depois desta revisão.
+**Registrada pelo PO em 28/11/2026**, depois do ciclo 1 do roteiro de sistema e das métricas da #62 ([Métricas da Sprint 5](../metricas/sprint-5.md)): 15 de 16 itens aceitos, e 90% no Quadro 8 (Visão v3.0). Os motivos estão na [seção 1 do Planejamento da Sprint 6](sprint-6.md#1-revisao-da-sprint-5). A tabela abaixo mantém a posição de 25/11/2026 nas colunas de revisão e de critérios.
 
 Situação em 25/11/2026: o código da sprint está na `developer` (46 commits à frente da `main`), e a `main` continua em `886e00b`. O roteiro de sistema roda sobre a `main` (seção 3, passo 4), então o merge da `developer` na `main` vem antes do ciclo 1.
 
 | Issue | PR | Revisão aprovada no PR | Critérios marcados na issue | Decisão do PO |
 | :--: | :--: | :-- | :--: | :--: |
-| #45 | #67 | Não (só comentário) | 0 de 5 | Aguarda QA |
-| #46 + #47 | #66 | Não (mudanças pedidas) | 0 de 3 e 0 de 3 | Aguarda QA |
-| #51 | #68 | Sim | 0 de 3 | Aguarda QA |
-| #52 | #65 | Não | 0 de 3 | Aguarda QA |
-| #53 | #72 | Não | 0 de 2 | Aguarda QA |
-| #54 | #69 | Sim | 0 de 4 | Aguarda QA |
-| #55 | #70 | Não | 0 de 3 | Aguarda QA |
-| #56 | #71 | Não | 0 de 2 | Aguarda QA |
-| #57 | #77 | Sim | 0 de 3 | Aguarda QA |
-| #58 | #75 | Sim | 0 de 3 | Aguarda QA |
-| #59 | #76 | Não | 0 de 3 | Aguarda QA |
-| #60 | #73 | Sim | 0 de 3 | Aguarda QA |
-| #61 | #74 | Não | 0 de 3 | Aguarda QA |
-| #62 | — | — | — | Em andamento (QA) |
-| #63 | este registro | — | — | Em andamento (PO) |
+| #45 | #67 | Não (só comentário) | 0 de 5 | Aceito, com revisão posterior (#85) |
+| #46 + #47 | #66 | Não (mudanças pedidas) | 0 de 3 e 0 de 3 | Aceito, com revisão posterior (#85) |
+| #51 | #68 | Sim | 0 de 3 | Aceito |
+| #52 | #65 | Não | 0 de 3 | Aceito |
+| #53 | #72 | Não | 0 de 2 | Aceito, com revisão posterior (#85) |
+| #54 | #69 | Sim | 0 de 4 | Aceito |
+| #55 | #70 | Não | 0 de 3 | Aceito, com revisão posterior (#85) |
+| #56 | #71 | Não | 0 de 2 | Aceito, com revisão posterior (#85) |
+| #57 | #77 | Sim | 0 de 3 | Aceito |
+| #58 | #75 | Sim | 0 de 3 | Aceito |
+| #59 | #76 | Não | 0 de 3 | Aceito, com revisão posterior (#85) |
+| #60 | #73 | Sim | 0 de 3 | Aceito |
+| #61 | #74 | Não | 0 de 3 | Aceito, com revisão posterior (#85) |
+| #62 | — | — | — | Aceito |
+| #63 | este registro | — | — | Não concluído (sem o quadro no GitHub Projects) |

@@ -11,10 +11,10 @@ O Sintoniza é uma aplicação web de apoio à saúde mental. Ela combina um **c
 
 | Documento | Versão vigente | Data | PDF (ABNT) |
 | :-- | :--: | :--: | :--: |
-| [Visão do Produto e do Projeto](visao-produto-projeto.md) | 2.10 | 29/11/2026 | [Baixar v2.7](pdf/visao-produto-projeto-v2.7.pdf) (PDFs da v2.8 a v2.10 a gerar) |
+| [Visão do Produto e do Projeto](visao-produto-projeto.md) | 3.0 | 30/11/2026 | [Baixar v2.7](pdf/visao-produto-projeto-v2.7.pdf) (PDFs da v2.8 a v3.0 a gerar) |
 | [Documento de Arquitetura](arquitetura.md) | 2.7 | 29/11/2026 | [Baixar v2.5](pdf/arquitetura-v2.5.pdf) (PDFs da v2.6 e da v2.7 a gerar) |
 
-O estado atual do produto, as pendências e o backlog da sprint em andamento estão em [Planejamento da Sprint 5](sprints/sprint-5.md). As métricas de qualidade de cada sprint (GQM), o status do roteiro de testes e os defeitos estão em [Métricas e qualidade](metricas/index.md).
+O estado atual do produto, as pendências e o backlog da sprint em andamento estão em [Planejamento da Sprint 6](sprints/sprint-6.md). As métricas de qualidade de cada sprint (GQM), o status do roteiro de testes e os defeitos estão em [Métricas e qualidade](metricas/index.md).
 
 Esta documentação publica sempre a versão mais recente de cada documento. As versões anteriores e o que mudou em cada uma estão no [Histórico de versões](historico-versoes.md).
 
