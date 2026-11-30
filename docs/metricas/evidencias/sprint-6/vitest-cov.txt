@@ -1,0 +1,46 @@
+
+ RUN  v5.0.4 frontend
+      Coverage enabled with v8
+
+
+ Test Files  14 passed (14)
+      Tests  95 passed (95)
+   Start at  17:48:10
+   Duration  3.61s (tests 46%, environment 33%, setup 6%, transform 6%, import 6%, worker 2%)
+
+    Isolate  14 workers spawned · ~491ms startup each (spawn + environment, per file)
+             at least ~273ms faster with isolate: false — reuses workers across files instead of one per file
+
+ % Coverage report from v8
+
+=============================== Coverage summary ===============================
+Statements   : 92.72% ( 535/577 )
+Branches     : 86.89% ( 305/351 )
+Functions    : 94.11% ( 160/170 )
+Lines        : 95.71% ( 491/513 )
+================================================================================
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   92.72 |    86.89 |   94.11 |   95.71 |                   
+ src               |   93.75 |      100 |     100 |    92.3 |                   
+  main.tsx         |       0 |      100 |     100 |       0 | 8                 
+ src/api           |    92.3 |    85.29 |     100 |   95.45 |                   
+  checkins.ts      |     100 |    85.71 |     100 |     100 | 47                
+  client.ts        |   87.09 |    85.18 |     100 |   91.66 | 51,57             
+ src/auth          |   92.98 |    78.57 |     100 |     100 |                   
+  AuthContext.ts   |      80 |       50 |     100 |     100 | 19                
+  AuthProvider.tsx |   94.59 |       75 |     100 |     100 | 29-63             
+  RouteGuards.tsx  |   93.33 |       90 |     100 |     100 | 26                
+ src/components    |   89.51 |    89.18 |   82.97 |   91.22 |                   
+  Icons.tsx        |   77.77 |      100 |   77.77 |   77.77 | 65,84             
+  Layout.tsx       |   81.96 |    71.42 |      70 |    84.9 | 73-83,159         
+ src/pages         |   93.67 |    86.82 |    97.7 |   96.78 |                   
+  ...iacaoPage.tsx |   98.07 |    96.29 |     100 |     100 | 59                
+  DailyCheckin.tsx |   93.25 |    88.46 |   95.83 |      96 | 73-74,91          
+  HistoryPage.tsx  |    91.3 |    76.66 |     100 |      95 | 74-75             
+  HomePage.tsx     |   83.87 |    72.72 |      90 |      92 | 18,133            
+  LoginPage.tsx    |   95.23 |    86.66 |     100 |     100 | 32-36             
+  PrivacyPage.tsx  |     100 |       75 |     100 |     100 | 16                
+  ...iacaoPage.tsx |   91.66 |    85.18 |     100 |   94.11 | 41,86             
+-------------------|---------|----------|---------|---------|-------------------

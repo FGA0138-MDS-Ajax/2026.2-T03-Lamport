@@ -16,7 +16,8 @@ Esta página registra todas as versões dos documentos do projeto. **A versão m
 | 15/11/2026 | 2.6 | Revisão da Sprint 4 pelo PO e planejamento da Sprint 5: percentuais de conclusão das Sprints 2 a 4 no Quadro 8; replanejamento pelo critério 1 da seção 2.6, com as recomendações do check-in (R06) passando à Sprint 5; decisão do PO sobre o DEF-02 (o Quadro 20 permanece); situação do catálogo e risco R6 atualizados. | Grupo Lamport |
 | 15/11/2026 | 2.7 | Decisão do PO no planejamento da Sprint 5 (DP-1): Quadro 18 com o motivo exibido para cada tag gerada pela avaliação, e regra gravada nas recomendações da avaliação (R-S5). | Grupo Lamport |
 | 25/11/2026 | 2.8 | Conferência do catálogo pelo PO: os 7 materiais aprovados pela regra 3 da seção 4.5.4; Quadro 21 com o catálogo completo. | Grupo Lamport |
-| 25/11/2026 | **2.9** (vigente) | Revisão da Sprint 5 pelo QA (issue #62): Quadro 26 com status, evidência, reparos e ciclos; TU-06, TI-03, TI-05, TI-06, TI-07 e TS-03 aprovados; ciclo 1 do roteiro de sistema com TSI-01 a TSI-05 aprovados; seção 6.1, item 5, atualizada. | Grupo Lamport |
+| 25/11/2026 | 2.9 | Revisão da Sprint 5 pelo QA (issue #62): Quadro 26 com status, evidência, reparos e ciclos; TU-06, TI-03, TI-05, TI-06, TI-07 e TS-03 aprovados; ciclo 1 do roteiro de sistema com TSI-01 a TSI-05 aprovados; seção 6.1, item 5, atualizada. | Grupo Lamport |
+| 29/11/2026 | **2.10** (vigente) | Acompanhamento da Sprint 6 pelo QA (issue #86): Quadro 26 com a evidência da CI na `main` (PR #97) e o ciclo final do roteiro de sistema (TSI-01 a TSI-05 aprovados); observação do TS-01 retirada (PR #92); seção 6.1, item 5, atualizada. | Grupo Lamport |
 
 ### Principais mudanças entre versões
 
@@ -87,6 +88,12 @@ Esta página registra todas as versões dos documentos do projeto. **A versão m
     - **Quadro 26:** TU-06, TI-03, TI-05 e TS-03 passam de parcial ou não atendido a aprovado (PRs #66, #67 e #70); TI-06 aprovado (PR #69); TI-07 aprovado (PR #73, `DELETE /api/me`); no ciclo 1, TSI-01 (após o PR #71, DEF-06), TSI-02, TSI-03 (após os PRs #75 e #77, DEF-07), TSI-04 e TSI-05 (antecipado da Sprint 6) aprovados. Os 24 casos do roteiro ficam aprovados. A evidência dos automatizados passa a ser a execução da CI na `main`, depois do PR #80 (`developer` → `main`).
     - **Seção 6.1, item 5:** resultados da Sprint 5.
     - Regras, limites, requisitos, Quadro 8 e Arquitetura não mudaram. O percentual da Sprint 5 no Quadro 8 é registrado pelo PO.
+
+??? abstract "2.9 → 2.10"
+    - **Origem:** acompanhamento da Sprint 6 pelo QA (issue #86); detalhes em [Métricas da Sprint 6](metricas/sprint-6.md).
+    - **Quadro 26:** a evidência dos 19 casos automatizados passa a ser a execução da CI na `main` depois do PR #97 (commit `14a8536`). TS-01 deixa de ter a observação sobre o contrato OpenAPI: o teste percorre `app.routes` e tem um teste de controle (PR #92, issue #83); ciclos 3 → 4. TSI-01 a TSI-05 aprovados no ciclo final, no ambiente de demonstração montado só pelos passos do README (confirma a correção do DEF-08); ciclos 5 → 6 (TSI-05: 3 → 4). Os 24 casos seguem aprovados.
+    - **Seção 6.1, item 5:** resultados do ciclo final.
+    - Regras, limites, requisitos, Quadro 8 e Arquitetura não mudaram. Os percentuais das Sprints 5 e 6 no Quadro 8 são registrados pelo PO.
 
 ## Documento de Arquitetura
 

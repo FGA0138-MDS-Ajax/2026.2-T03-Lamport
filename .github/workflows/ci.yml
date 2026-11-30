@@ -3,11 +3,29 @@ on:
   push:
     branches:
       - docs
+  # Ação da retrospectiva da Sprint 5 (DEF-09): todo PR para a docs gera o site em modo estrito,
+  # para que link quebrado ou marcador de conflito no mkdocs.yml reprove o PR antes do merge.
+  pull_request:
+    branches:
+      - docs
 permissions:
-  contents: write
+  contents: read
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: 3.x
+      - run: pip install mkdocs-material
+      - run: mkdocs build --strict
+  deploy:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4
@@ -17,5 +35,5 @@ jobs:
         with:
           key: ${{ github.ref }}
           path: .cache
-      - run: pip install mkdocs-material 
+      - run: pip install mkdocs-material
       - run: mkdocs gh-deploy --force
