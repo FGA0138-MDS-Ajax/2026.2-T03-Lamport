@@ -4,6 +4,8 @@ Página feita em resposta ao ponto de atenção do Ponto de Controle: "demonstra
 
 **Posição:** 29/11/2026, `main` no commit `14a8536` (PR #97), com todas as entregas da Sprint 6 até essa data. A execução foi feita pelo QA, localmente, com PostgreSQL 16 de teste, e confere com a [execução 46308234411](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport/actions/runs/46308234411) da CI no mesmo commit. Os logs completos estão em [pytest.txt](evidencias/sprint-6/pytest.txt) e [vitest-cov.txt](evidencias/sprint-6/vitest-cov.txt).
 
+**Commit final da `main`:** em 30/11, a `main` recebeu o PR #102 (`0b84248`), que só muda 3 arquivos do frontend (rótulos dos níveis N0 e N2, DEF-11). A [execução 46459596510](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport/actions/runs/46459596510) da CI nesse commit aprova 299 de 299 testes no backend e 99 de 99 no frontend (4 testes novos). O backend e as regras não mudaram, então a cobertura do backend e a rastreabilidade abaixo continuam valendo; o roteiro de sistema foi repetido no novo commit ([execução 2 do ciclo final](sprint-6.md#roteiro-de-sistema-ciclo-final)).
+
 ## 1. Resultado da execução
 
 | Nível | Ferramenta | Executados | Aprovados | Cobertura de código | Evidência |
@@ -21,7 +23,7 @@ Esta é a primeira vez que a cobertura de código é medida. Ela não faz parte 
 
 **Como foi feito.** Para cada caso, o resultado esperado foi escrito à mão a partir dos Quadros 15 a 19 da [Visão](../visao-produto-projeto.md), que são o oráculo. O resultado obtido vem da execução das funções reais do módulo de regras (`avaliar_checkin` e `decidir_avaliacao`). O script [`gerar_rastreabilidade.py`](evidencias/rastreabilidade/gerar_rastreabilidade.py) compara os dois e falha se houver divergência. A saída abaixo é a da execução de 29/11 sobre a `main` `14a8536` ([arquivo](evidencias/rastreabilidade/saida-main-14a8536.md)).
 
-**Privacidade.** Todos os casos são fictícios: os perfis A a E do Quadro 19 e casos nos valores-limite. Nenhuma resposta de usuário é lida ou guardada. Isso é coerente com a decisão de não armazenar as respostas brutas: a corretude da classificação é verificada pelo comportamento das regras, que é determinístico (as mesmas respostas sempre geram a mesma categoria), e não por inspeção de dados reais.
+**Privacidade.** Todos os casos são fictícios: os perfis A a E do Quadro 19 e casos nos valores-limite. Nenhum dado de usuário real é usado para verificar as regras: a corretude da classificação é verificada pelo comportamento delas, que é determinístico (as mesmas respostas sempre geram a mesma categoria). As respostas reais ficam só no banco, visíveis apenas para o próprio usuário (TS-03), sem aparecer nas listagens (TS-04) e apagadas por completo na exclusão da conta (R04, TI-07).
 
 **Escolha dos casos.** Os casos cobrem cada regra, os valores exatamente no limite e um passo antes dele (P1 = 2 aciona e P1 = 3 não aciona; escore 9 é leve e 10 é moderado; 19 e 20; 14 e 15), resposta em branco e a precedência da crise sobre todas as outras regras.
 
@@ -61,7 +63,7 @@ O escore é a soma dos itens (PHQ-9: 0 a 27; GAD-7: 0 a 21). Faixas do Quadro 17
 
 **Resultado: 22 de 22 casos iguais ao esperado; nenhuma divergência.**
 
-Como a classificação pode ser conferida depois do envio: cada recomendação gravada guarda a regra de origem (por exemplo, R-D4 ou R-A3) e o motivo exibido (regra R-S5, coberta por `test_tu06_rs5_*` e pelos TI-03 e TI-06). Na avaliação, os escores e as faixas também ficam gravados e aparecem no histórico (R12). Com a regra gravada e a tabela acima, é possível explicar qualquer categoria sem guardar as respostas do check-in.
+Como a classificação pode ser conferida depois do envio: o banco guarda a cadeia inteira. No check-in, as respostas P1 a P5, o nível e as tags (tabela `checkins`); na avaliação, os 16 itens, os escores, as faixas e o nível (tabela `avaliacoes`); em cada recomendação, a regra de origem (por exemplo, R-D4 ou R-A3) e o motivo exibido (tabela `recomendacoes`, regra R-S5, coberta por `test_tu06_rs5_*` e pelos TI-03 e TI-06). Com isso e a tabela acima, qualquer categoria gravada pode ser recalculada a partir das respostas gravadas. A listagem de avaliações não devolve as respostas brutas (`test_list_does_not_expose_raw_answers`).
 
 ## 3. Fluxo de encaminhamento para situação crítica
 
