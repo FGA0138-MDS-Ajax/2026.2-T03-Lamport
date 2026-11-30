@@ -35,6 +35,12 @@ const PERFIS = {
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
 const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage()
+// O cabeçalho do site é sticky: volta ao topo antes da captura de página inteira.
+const shot = async (nome) => {
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await page.waitForTimeout(150)
+  return page.screenshot({ path: `${OUT}/${nome}.png`, fullPage: true })
+}
 const texto = async () => {
   await page.waitForTimeout(600)
   return page.locator('body').innerText()
@@ -74,7 +80,7 @@ for (const [nome, perfil] of Object.entries(PERFIS)) {
 await page.goto(`${BASE}/historico`)
 await page.waitForLoadState('networkidle')
 const historico = await texto()
-await page.screenshot({ path: `${OUT}/def11-01-historico.png`, fullPage: true })
+await shot('def11-01-historico')
 for (const [nome, perfil] of Object.entries(PERFIS)) {
   check(`${nome}: histórico mostra "${perfil.rotulo}"`, historico.includes(perfil.rotulo))
 }
@@ -88,7 +94,7 @@ for (const [i, href] of ids.entries()) {
   await page.waitForLoadState('networkidle')
   const tela = await texto()
   const perfil = Object.values(PERFIS).find((p) => tela.includes(p.rotulo))
-  await page.screenshot({ path: `${OUT}/def11-0${i + 2}-resultado.png`, fullPage: true })
+  await shot(`def11-0${i + 2}-resultado`)
   check(`resultado ${href} mostra o rótulo ${perfil ? `"${perfil.rotulo}"` : 'esperado'}`, Boolean(perfil))
 }
 check('2 avaliações abertas pelo histórico', ids.length === 2)

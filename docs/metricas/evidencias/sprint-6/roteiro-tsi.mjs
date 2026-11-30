@@ -1,4 +1,4 @@
-// Ciclo final do roteiro de sistema (TSI-01 a TSI-05), Quadro 26 da Visão v2.9 (Sprint 6, issue #86).
+// Ciclo final do roteiro de sistema (TSI-01 a TSI-05), Quadro 26 da Visão (Sprint 6, issue #86).
 // Executa as jornadas no navegador, confere o resultado esperado e salva capturas de tela como evidência.
 // Interface da main depois do PR #95 (check-in em duas etapas com botões de opção).
 //
@@ -24,7 +24,13 @@ const check = (caso, descricao, ok) => {
 }
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
-const shot = (page, nome) => page.screenshot({ path: `${OUT}/${nome}.png`, fullPage: true })
+// O cabeçalho do site é sticky: com a página rolada, a captura de página inteira o desenha no meio.
+// Volta ao topo antes de cada captura.
+const shot = async (page, nome) => {
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await page.waitForTimeout(150)
+  return page.screenshot({ path: `${OUT}/${nome}.png`, fullPage: true })
+}
 // As páginas entram com animação curta: espera o fim dela antes de ler o texto.
 const textoMain = async (page) => {
   await page.waitForTimeout(600)
