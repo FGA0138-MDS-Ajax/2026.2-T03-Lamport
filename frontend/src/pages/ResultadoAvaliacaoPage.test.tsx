@@ -153,6 +153,18 @@ describe('ResultadoAvaliacaoPage', () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
+  // Rótulos do Quadro 10 do Vocabulário da avaliação v1.0 (D4) e da Visão v3.0, seção 1.1.
+  it.each([
+    ['autocuidado', 'Autocuidado'],
+    ['atencao', 'Procurar a UBS'],
+    ['prioritario', 'Procurar atendimento nos próximos dias'],
+    ['crise', 'Ajuda imediata'],
+  ] as const)('mostra o rótulo do nível %s conforme o vocabulário (R09)', (nivel, rotulo) => {
+    renderAt('/avaliacoes/resultado', { resultado: { ...perfilB, nivel } })
+
+    expect(screen.getByRole('heading', { name: rotulo })).toBeInTheDocument()
+  })
+
   it('no nível crise, esconde os materiais e leva à Tela de Ajuda Imediata', async () => {
     mockApi({
       [`GET /api/avaliacoes/${AVALIACAO_ID}`]: {

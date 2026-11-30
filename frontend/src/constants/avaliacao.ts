@@ -10,8 +10,8 @@ export const faixaLabels: Record<Faixa, string> = {
 }
 
 export const nivelLabels: Record<Nivel, string> = {
-  autocuidado: 'Orientação de autocuidado',
+  autocuidado: 'Autocuidado',
   atencao: 'Procurar a UBS',
-  prioritario: 'Atenção prioritária',
+  prioritario: 'Procurar atendimento nos próximos dias',
   crise: 'Ajuda imediata',
 }
