@@ -198,7 +198,7 @@ describe('HistoryPage', () => {
       expect(links[1]).toHaveTextContent('01 de nov')
       expect(links[1]).toHaveTextContent('PHQ-9: 16 · Moderadamente grave')
       expect(links[1]).toHaveTextContent('GAD-7: 15 · Grave')
-      expect(links[1]).toHaveTextContent('Nível: Atenção prioritária')
+      expect(links[1]).toHaveTextContent('Nível: Procurar atendimento nos próximos dias')
     })
 
     it('cada avaliação leva à tela de resultado', async () => {
