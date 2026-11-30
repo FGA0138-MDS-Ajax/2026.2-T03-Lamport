@@ -6,7 +6,7 @@ Defeitos encontrados nas conferências do QA das Sprints 4 a 6 e na revisão pos
 
 **Atualização em 29/11/2026 (Sprint 6):** o DEF-08 foi corrigido pelo PR #93 (issue #82), levado à `main` pelo PR #97 e confirmado no ciclo final do roteiro de sistema. **Os 10 defeitos registrados estão corrigidos**, nenhuma issue `bug` está aberta e o ciclo final não encontrou defeitos novos.
 
-**Situação final em 30/11/2026 (fim da Sprint 6):** a revisão posterior do PR #76 (#85) encontrou o [DEF-11](#def-11), médio, corrigido pelo PR #102 e confirmado na execução 2 do ciclo final, sobre a `main` `0b84248`. **Os 11 defeitos registrados estão corrigidos**, nenhum foi crítico e nenhuma issue `bug` está aberta.
+**Situação final em 30/11/2026 (fim da Sprint 6):** a revisão posterior do PR #76 (#85) encontrou o [DEF-11](#def-11), médio, corrigido pelo PR #102 e confirmado nas execuções 2 e 3 do ciclo final, sobre a `main` `0b84248` e o commit final `c4428b0`. **Os 11 defeitos registrados estão corrigidos**, nenhum foi crítico e nenhuma issue `bug` está aberta.
 
 | ID | Severidade | Título | Casos afetados | Sprint | Issue | Situação |
 | :-- | :--: | :-- | :-- | :--: | :--: | :--: |
@@ -47,7 +47,7 @@ Defeitos encontrados nas conferências do QA das Sprints 4 a 6 e na revisão pos
 | `prioritario` (N2) | Atenção prioritária | Procurar atendimento nos próximos dias |
 | `crise` (N3) | Ajuda imediata | Ajuda imediata |
 
-**Correção e verificação:** o PR #102 corrige `nivelLabels` e acrescenta um teste que confere os quatro rótulos na tela de resultado (99 de 99 no frontend, [execução 46459596510](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport/actions/runs/46459596510)). Na execução 2 do ciclo final, o TSI-03 foi repetido, e o script [`def11-rotulos.mjs`](evidencias/sprint-6/def11-rotulos.mjs) conferiu N0 e N2 na interface: o histórico e os dois resultados mostram os rótulos esperados e nenhum dos antigos ([histórico](evidencias/sprint-6/main-0b84248/def11-01-historico.png), [resultado N2](evidencias/sprint-6/main-0b84248/def11-02-resultado.png)).
+**Correção e verificação:** o PR #102 corrige `nivelLabels` e acrescenta um teste que confere os quatro rótulos na tela de resultado (99 de 99 no frontend, [execução 46459596510](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport/actions/runs/46459596510)). Nas execuções 2 e 3 do ciclo final, o TSI-03 foi repetido, e o script [`def11-rotulos.mjs`](evidencias/sprint-6/def11-rotulos.mjs) conferiu N0 e N2 na interface: o histórico e os dois resultados mostram os rótulos esperados e nenhum dos antigos ([histórico](evidencias/sprint-6/main-c4428b0/def11-01-historico.png), [resultado N2](evidencias/sprint-6/main-c4428b0/def11-02-resultado.png)).
 
 **Por que passou:** os testes de tela confirmavam o texto que estava no código, e não o do vocabulário, e o TSI-03 usa o perfil B (N1), cujo rótulo estava certo. Os rótulos N0 e N2 nunca foram exercitados pelo roteiro de sistema. A orientação completa do N2, vinda da API (Quadro 18), já estava correta.
 

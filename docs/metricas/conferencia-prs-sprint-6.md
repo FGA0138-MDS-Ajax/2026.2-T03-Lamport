@@ -1,6 +1,6 @@
 # Conferência dos PRs da Sprint 6
 
-Tarefa da issue #86: conferir cada PR da sprint contra o resultado esperado do Quadro 26 da Visão e os critérios de aceite da issue. Registro final em 30/11/2026, com os 12 PRs da sprint mesclados (#92 a #100 e #102 a #104). A `main` está no commit `0b84248` (PR #102). Evidência dos casos automatizados: [execução 46459596510](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport/actions/runs/46459596510) da CI na `main`. A primeira parte desta página (PRs #92 a #97) foi escrita em 29/11 sobre o commit `14a8536`.
+Tarefa da issue #86: conferir cada PR da sprint contra o resultado esperado do Quadro 26 da Visão e os critérios de aceite da issue. Registro final em 30/11/2026, com os 14 PRs da sprint mesclados (#92 a #100 e #102 a #106). A `main` está no commit `c4428b0` (PR #105), igual à `developer`. Evidência dos casos automatizados: [execução 46483831095](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport/actions/runs/46483831095) da CI na `main`. A primeira parte desta página (PRs #92 a #97) foi escrita em 29/11 sobre o commit `14a8536`.
 
 ## Resumo
 
@@ -18,6 +18,8 @@ Tarefa da issue #86: conferir cada PR da sprint contra o resultado esperado do Q
 | #101 | #102 (mesclado, `main`) | TSI-03 (R09, R12) | Sim (vitest) | Mesclado pelo PO | Nenhuma. Levado à `developer` pelo PR #103. |
 | — | #103 (mesclado, `developer`) | — | Sim | Aprovado pelo QA antes do merge | Nenhuma. Leva à `developer` o PR #102. |
 | #88 | #104 (mesclado, `developer`) | — | Sim | Aprovado pelo QA antes do merge | Nenhuma. |
+| — | #105 (mesclado, `main`) | Todos os automatizados; TSI-01 a TSI-05 | Sim | Mesclado pelo QA | Nenhuma. Leva o README final à `main`; roteiro repetido no commit `c4428b0`. |
+| #86 | #106 (mesclado, `docs`) | Todos (evidências) | n/a (`mkdocs build --strict`) | Mesclado pelo QA | Nenhuma. Métricas finais e execução 2 do ciclo final. |
 
 
 ## #83, PR #92: TS-01 percorre `app.routes`
@@ -79,9 +81,9 @@ Defeito encontrado na revisão posterior do PR #76 (#85). O resultado (R09) e o 
 | Critério da issue | Verificação | Resultado |
 | :-- | :-- | :--: |
 | O resultado e o histórico mostram os quatro rótulos do Quadro 10, com teste | `nivelLabels` corrigido; novo teste em `ResultadoAvaliacaoPage.test.tsx` confere os quatro rótulos, e `HistoryPage.test.tsx` espera o novo rótulo de N2. Na interface, o [`def11-rotulos.mjs`](evidencias/sprint-6/def11-rotulos.mjs) confirmou N0 e N2 no histórico e no resultado | Atendido |
-| ESLint e testes do frontend verdes na CI | Job `frontend` aprovado na execução 46459596510 (99 de 99) | Atendido |
-| TSI-03 repetido depois da correção | Execução 2 do ciclo final, sobre `0b84248`: aprovado | Atendido |
+| ESLint e testes do frontend verdes na CI | Job `frontend` aprovado na execução 46459596510 (99 de 99), e de novo na 46483831095 (`c4428b0`) | Atendido |
+| TSI-03 repetido depois da correção | Execuções 2 e 3 do ciclo final, sobre `0b84248` e `c4428b0`: aprovado | Atendido |
 
 ## #88, PRs #103 e #104: README final
 
-O #104 traz o README final e foi mesclado na `developer`, com aprovação do QA; o #103 sincroniza a `developer` com a `main` depois do #102. Os passos de montagem do ambiente de demonstração são os mesmos do README usado na execução 2 do ciclo final.
+O #104 traz o README final e foi mesclado na `developer`, com aprovação do QA; o #103 sincroniza a `developer` com a `main` depois do #102. O PR #105 leva o README final à `main` (`c4428b0`), e a execução 3 do ciclo final montou o ambiente seguindo esse README: o catálogo e os usuários fictícios foram carregados, e os 5 casos de sistema foram aprovados.

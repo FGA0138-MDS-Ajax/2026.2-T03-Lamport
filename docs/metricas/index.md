@@ -2,10 +2,10 @@
 
 Registro do acompanhamento de qualidade feito pelo QA (issues #10, #62 e #86), com as métricas M1 a M5 do GQM (Visão, seção 5, Quadro 23) de cada sprint, o status dos casos do roteiro de testes (Quadro 26) e os defeitos encontrados.
 
-**Última atualização:** 30/11/2026, às 15h30 (fim da Sprint 6), `main` no commit `0b84248` (PR #102). Todos os valores são os finais de cada sprint.
+**Última atualização:** 30/11/2026, às 15h30 (fim da Sprint 6), `main` no commit `c4428b0` (PR #105), igual à `developer`. Todos os valores são os finais de cada sprint.
 
 !!! tip "Situação para a entrega"
-    **24 de 24 casos do roteiro aprovados** no commit final da `main` (`0b84248`): os 19 automatizados na [CI](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport/actions/runs/46459596510) e os 5 de sistema na [execução 2 do ciclo final](sprint-6.md#roteiro-de-sistema-ciclo-final), com o ambiente montado só pelo README. M1, M2 e M3 em 100%, M4 em 100% e nenhum defeito aberto. Cobertura de código de 97% no backend e 92,7% no frontend, e 22 de 22 casos de rastreabilidade respostas → regra → categoria ([Evidências de testes](evidencias-testes.md)). Decisões de replanejamento em [Registro de replanejamentos](replanejamentos.md).
+    **24 de 24 casos do roteiro aprovados** no commit final da `main` (`c4428b0`): os 19 automatizados na [CI](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport/actions/runs/46483831095) e os 5 de sistema na [execução 3 do ciclo final](sprint-6.md#roteiro-de-sistema-ciclo-final), com o ambiente montado só pelo README. M1, M2 e M3 em 100%, M4 em 100% e nenhum defeito aberto. Cobertura de código de 97% no backend e 92,7% no frontend, e 22 de 22 casos de rastreabilidade respostas → regra → categoria ([Evidências de testes](evidencias-testes.md)). Decisões de replanejamento em [Registro de replanejamentos](replanejamentos.md).
 
 ## Painel das sprints
 
@@ -21,7 +21,7 @@ M1 e M3 de Sprints 2 e 3 não se aplicam porque o módulo de regras e o roteiro 
 
 ## Leitura rápida
 
-- **Sprint 6: ciclo final aprovado na `main` final.** TSI-01 a TSI-05 aprovados em 29/11 (`14a8536`) e de novo em 30/11 (`0b84248`), depois que a `main` recebeu o PR #102. O ambiente foi montado só pelos passos do README, o que confirma a correção do [DEF-08](defeitos.md#def-08). Os 19 automatizados passam na CI do commit final. O TS-01 passa a percorrer `app.routes` (PR #92).
+- **Sprint 6: ciclo final aprovado na `main` final.** TSI-01 a TSI-05 aprovados em 29/11 (`14a8536`) e repetidos em 30/11 a cada mudança da `main`: `0b84248` (PR #102) e o commit final `c4428b0` (PR #105, README final). O ambiente foi montado só pelos passos do README, o que confirma a correção do [DEF-08](defeitos.md#def-08). Os 19 automatizados passam na CI do commit final. O TS-01 passa a percorrer `app.routes` (PR #92).
 - **Evolução de M1 e M3:** 0% → 75% → 100% → 100%, e 80% → 100% → 100%. A ordem definida no replanejamento da Sprint 3 (regras antes das telas) levou a M1 a 100% na Sprint 5, e ela se manteve.
 - **M4:** depois da queda para 29% na Sprint 3, a conclusão ficou acima de 80% nas Sprints 4, 5 e 6, com as dez issues da Sprint 6 fechadas.
 - **Nenhum defeito aberto.** Os 11 defeitos registrados desde a Sprint 4 estão corrigidos e nenhum foi crítico. O último, [DEF-11](defeitos.md#def-11) (rótulos N0 e N2), veio da revisão posterior dos PRs da Sprint 5, e não do roteiro, que não passava por esses níveis.
@@ -36,13 +36,13 @@ M1 e M3 de Sprints 2 e 3 não se aplicam porque o módulo de regras e o roteiro 
 | [Sprint 3](sprint-3.md) | Métricas e itens da Sprint 3 (registro retroativo). |
 | [Sprint 4](sprint-4.md) | Métricas, status dos 15 casos do roteiro, conclusão e CI da Sprint 4. |
 | [Sprint 5](sprint-5.md) | Métricas, casos do roteiro, ciclo 1 do roteiro de sistema (TSI-01 a TSI-04) com capturas, conclusão e CI da Sprint 5. |
-| [Sprint 6](sprint-6.md) | Métricas finais, ciclo final do roteiro de sistema (TSI-01 a TSI-05, duas execuções) com capturas, conclusão, CI e pendências do encerramento. |
+| [Sprint 6](sprint-6.md) | Métricas finais, ciclo final do roteiro de sistema (TSI-01 a TSI-05, três execuções) com capturas, conclusão, CI e pendências do encerramento. |
 | [Registro de replanejamentos](replanejamentos.md) | Linha do tempo: medição → critério da seção 2.6 → decisão → versão do documento → efeito na sprint seguinte; decisões do PO. |
 | [Evidências de testes](evidencias-testes.md) | Execução na `main` com cobertura, rastreabilidade respostas → regra → categoria (22 casos fictícios) e o fluxo de situação crítica nos três níveis. |
 | [Matriz regra × teste](matriz-regras-testes.md) | M1: cada linha de R-D, R-A e R-S e o teste que a cobre. |
 | [Conferência dos PRs da Sprint 4](conferencia-prs-sprint-4.md) | Issues #5, #6, #17, #18, #19 e #22: casos existentes, rodando na CI e lacunas. |
 | [Conferência dos PRs da Sprint 5](conferencia-prs-sprint-5.md) | PRs #65 a #78 contra o Quadro 26 e os critérios de aceite; issues sem PR. |
-| [Conferência dos PRs da Sprint 6](conferencia-prs-sprint-6.md) | PRs #92 a #104 contra o Quadro 26 e os critérios de aceite das issues. |
+| [Conferência dos PRs da Sprint 6](conferencia-prs-sprint-6.md) | PRs #92 a #106 contra o Quadro 26 e os critérios de aceite das issues. |
 | [Defeitos](defeitos.md) | DEF-01 a DEF-11, com severidade, situação e issue de cada um. |
 | [Quadro 26 da Sprint 4](quadro-26-sprint-4.md) | Atualização do roteiro de testes aplicada na Visão v2.4 e corrigida na v2.5. |
 | [Quadro 26 da Sprint 5](quadro-26-sprint-5.md) | Atualização do roteiro de testes proposta na Visão v2.9. |
