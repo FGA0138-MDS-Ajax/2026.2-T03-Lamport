@@ -1,11 +1,11 @@
 # Documento de Arquitetura
 
-**Versão 2.6 – 29/11/2026**
+**Versão 2.7 – 29/11/2026**
 
 !!! info "Versão vigente"
-    Esta página reproduz a versão 2.6, que substitui as anteriores. O que mudou em cada versão está no [Histórico de versões](historico-versoes.md). Este documento está alinhado à [Visão do Produto e do Projeto v2.7](visao-produto-projeto.md).
+    Esta página reproduz a versão 2.7, que substitui as anteriores. O que mudou em cada versão está no [Histórico de versões](historico-versoes.md). Este documento está alinhado à [Visão do Produto e do Projeto v2.9](visao-produto-projeto.md).
 
-    Baixar em PDF (formatado nas normas ABNT): [Documento de Arquitetura v2.5](pdf/arquitetura-v2.5.pdf). O PDF da versão 2.6 ainda não foi gerado.
+    Baixar em PDF (formatado nas normas ABNT): [Documento de Arquitetura v2.5](pdf/arquitetura-v2.5.pdf). Os PDFs das versões 2.6 e 2.7 ainda não foram gerados.
 
 ## Integrantes do grupo
 
@@ -33,6 +33,7 @@
 | 12/11/2026 | 2.4 | Alinhamento à Visão v2.6 (planejamento da Sprint 5): prefixo `/api` corrigido na rota de envio da avaliação na Figura 4, como no Quadro 6. A decisão do PO sobre o defeito DEF-02 mantém o contrato de `selecionar_materiais` do Quadro 5. | Grupo Lamport |
 | 15/11/2026 | 2.5 | Decisões do PO no planejamento da Sprint 5 (DP-2 e DP-3): `GET /api/checkins/hoje` devolve também as recomendações gravadas (Quadro 6 e Figura 3); `GET /api/avaliacoes/{id}` devolve os mesmos campos da resposta de `POST /api/avaliacoes`; campos de cada recomendação nas respostas, com os nomes da Figura 6. | Grupo Lamport |
 | 29/11/2026 | 2.6 | Decisão do PO sobre a divergência entre documento e código do PR #95: `GET /api/checkins/hoje` responde 204, sem corpo, quando o usuário ainda não fez o check-in do dia, em vez de 404 (Quadro 6 e Figura 3). | Grupo Lamport |
+| 29/11/2026 | 2.7 | Conferência final com o código da `main` (issue #87): inclusão de `TokenRevogado` (`revoked_tokens`, com cascata a partir de `Usuario`) e `TentativaLogin` (`login_attempts`, removida pelo resumo SHA-256 do e-mail em `DELETE /api/me`, conforme o TI-07) na Figura 6 e na seção 2.5.3; inclusão de `criado_em` em `CheckinDiario` na Figura 6; explicitação de `id` e `nível` nas saídas das rotas de histórico do Quadro 6; alinhamento dos módulos e componentes do frontend (`frontend/api` e componentes entregues) no Quadro 4 e na Figura 5. | Grupo Lamport |
 
 ---
 
@@ -214,9 +215,9 @@ A experiência da equipe também orientou a escolha, como evidência complementa
 
 | Módulo | Razão lógica | Comunicação / interface |
 | :-- | :-- | :-- |
-| `frontend/pages` | Uma tela por caso de uso (login, cadastro, check-in, avaliação, resultado, histórico, termos, ajuda). | Usa `components` e `services/api`. |
-| `frontend/components` | Elementos reutilizáveis: BotaoAjuda, TelaAjuda, CardMaterial, PerguntaEscala. | Recebe dados por props; TelaAjuda não depende da API. |
-| `frontend/services/api` | Cliente HTTP tipado; injeta o token e trata 401 (volta ao login). | HTTP/JSON com o módulo `api` do backend. |
+| `frontend/pages` | Uma tela por caso de uso (login, cadastro, início, check-in, avaliação, resultado, histórico, termos, ajuda). | Usa `components` e `api`. |
+| `frontend/components` | Elementos reutilizáveis: BotaoAjuda, TelaAjuda, CardMaterial, ConteudosDoDia, ResultadoAvaliacao, ExcluirConta, Layout. | Recebe dados por props; TelaAjuda não depende da API. |
+| `frontend/api` | Cliente HTTP tipado; injeta o token e trata 401 (volta ao login). | HTTP/JSON com o módulo `api` do backend. |
 | `backend/api` | Rotas FastAPI, esquemas Pydantic, dependência de autenticação e montagem dos casos de uso com os repositórios concretos. | Recebe HTTP; chama `application`; usa `core` para validar o token e `infrastructure` para obter os repositórios. |
 | `backend/core` | Configuração lida de variáveis de ambiente e segurança: hash e verificação de senha (Argon2id), emissão e validação de JWT. | Funções chamadas por `api`, `application` e `infrastructure`; não importa nenhum outro módulo. |
 | `backend/application` | Casos de uso (contas, check-ins, avaliações, histórico); filtro por usuário em todas as consultas. | Chama `rules` (funções puras) e os repositórios pelas interfaces definidas em `domain`. |
@@ -225,7 +226,7 @@ A experiência da equipe também orientou a escolha, como evidência complementa
 | `backend/infrastructure` | Modelos SQLAlchemy, repositórios e conexão com o banco. As migrações Alembic ficam em `backend/alembic`. | Implementa as interfaces de repositório de `domain`; único a acessar o PostgreSQL. |
 | `catalog/materiais.yaml` e comando seed | Arquivo versionado dos materiais, validação e carga no banco. | O comando seed usa `infrastructure` para a carga. |
 
-As dependências de código seguem uma única direção (`pages` → `services/api` → `api` → `application` → `rules` → `domain`), como mostra a Figura 5. O módulo `application` não depende de `infrastructure`: usa as interfaces de repositório definidas em `domain`, que `infrastructure` implementa e que a `api` entrega aos casos de uso (inversão de dependência). O módulo `rules` não depende de `infrastructure` nem de `api`, o que garante que pode ser testado sem banco e sem servidor. Os módulos `domain` e `core` não dependem de nenhum outro.
+As dependências de código seguem uma única direção (`pages` → `frontend/api` → `backend/api` → `application` → `rules` → `domain`), como mostra a Figura 5. O módulo `application` não depende de `infrastructure`: usa as interfaces de repositório definidas em `domain`, que `infrastructure` implementa e que a `api` entrega aos casos de uso (inversão de dependência). O módulo `rules` não depende de `infrastructure` nem de `api`, o que garante que pode ser testado sem banco e sem servidor. Os módulos `domain` e `core` não dependem de nenhum outro.
 
 **Figura 5 – Diagrama de pacotes da organização lógica**
 
@@ -234,7 +235,7 @@ flowchart TB
     subgraph FE["frontend (React + TypeScript)"]
         pages["pages<br/><small>telas</small>"]
         components["components<br/><small>TelaAjuda, CardMaterial…</small>"]
-        sapi["services/api<br/><small>cliente HTTP tipado</small>"]
+        sapi["api<br/><small>cliente HTTP tipado</small>"]
         pages -.-> components
         pages -.-> sapi
     end
@@ -290,15 +291,15 @@ O Quadro 6 apresenta o contrato da API. Todas as rotas, exceto as marcadas como 
 | `DELETE /api/me` | Usuário | — | 204 (apaga tudo) | R04 |
 | `GET /api/checkins/hoje` | Usuário | — | 200 check-in do dia (p1 a p5, nível, tags, recomendações) ou 204 sem corpo se ainda não houver check-in no dia | R05, R06 |
 | `POST /api/checkins` | Usuário | p1, p2, p3, p4 (inteiro ou nulo), p5 (booleano, obrigatório) | 201 nível, tags, recomendações / 409 já existe; 422 | R05, R06, R10 |
-| `GET /api/checkins` | Usuário | limite (≤ 30) | 200 lista do próprio usuário (data, p1 a p5, tags) | R12 |
-| `GET /api/checkins/{id}` | Usuário (dono) | — | 200 / 404 se não for do usuário | R12 |
+| `GET /api/checkins` | Usuário | limite (≤ 30) | 200 lista do próprio usuário (id, data, p1 a p5, nível, tags) | R12 |
+| `GET /api/checkins/{id}` | Usuário (dono) | — | 200 com os mesmos campos de um item de `GET /api/checkins` / 404 se não for do usuário | R12 |
 | `POST /api/avaliacoes` | Usuário | phq9[9], gad7[7] | 201 escores, faixas, nível, orientação, recomendações / 422 | R08, R09, R10 |
-| `GET /api/avaliacoes` | Usuário | — | 200 lista do próprio usuário (data, escores, faixas, nível) | R12 |
+| `GET /api/avaliacoes` | Usuário | — | 200 lista do próprio usuário (id, data, escores, faixas, nível) | R12 |
 | `GET /api/avaliacoes/{id}` | Usuário (dono) | — | 200 com os mesmos campos da resposta de `POST /api/avaliacoes` / 404 se não for do usuário | R09, R12 |
 
 #### 2.5.3 Visão estrutural
 
-A estrutura do domínio está na Figura 6. Um Usuario possui, por composição, seus consentimentos, check-ins, avaliações e recomendações: ao excluir a conta, todos são removidos (`ON DELETE CASCADE`), atendendo ao requisito R04. Cada aceite dado no cadastro é um Consentimento com finalidade, versão e data: o aceite dos termos de uso, com a versão vigente, e a declaração de maioridade. Guardar os aceites em entidade própria preserva o histórico quando os termos mudam de versão e permite comprovar o consentimento, ônus que a LGPD atribui ao controlador (BRASIL, 2018, art. 8º, § 2º). Cada Recomendacao liga um Material a um CheckinDiario ou a uma Avaliacao e guarda a regra e o motivo. Material não pertence a usuário: é carregado do catálogo e, quando retirado, é apenas marcado como inativo, para preservar o histórico. O nível CRISE é registrado no próprio check-in ou avaliação, sem entidade separada e sem recomendações associadas.
+A estrutura do domínio e da persistência está na Figura 6. Um Usuario possui, por composição, seus consentimentos, check-ins, avaliações, recomendações e tokens revogados (`revoked_tokens`): ao excluir a conta, todos são removidos (`ON DELETE CASCADE`), e a mesma operação apaga também os registros de falhas de login (`TentativaLogin`, tabela `login_attempts`) associados ao resumo SHA-256 do e-mail do usuário, atendendo ao requisito R04 e ao teste TI-07 (`TentativaLogin` não tem chave estrangeira para `Usuario` porque também registra tentativas com e-mail não cadastrado, conforme a seção 2.4, item 5). Cada aceite dado no cadastro é um Consentimento com finalidade, versão e data: o aceite dos termos de uso, com a versão vigente, e a declaração de maioridade. Guardar os aceites em entidade própria preserva o histórico quando os termos mudam de versão e permite comprovar o consentimento, ônus que a LGPD atribui ao controlador (BRASIL, 2018, art. 8º, § 2º). Cada Recomendacao liga um Material a um CheckinDiario ou a uma Avaliacao e guarda a regra e o motivo. Material não pertence a usuário: é carregado do catálogo e, quando retirado, é apenas marcado como inativo, para preservar o histórico. O nível CRISE é registrado no próprio check-in ou avaliação, sem entidade separada e sem recomendações associadas.
 
 **Figura 6 – Diagrama de classes conceitual do Sintoniza**
 
@@ -316,6 +317,15 @@ classDiagram
         versao: str
         concedido_em: datetime
     }
+    class TokenRevogado {
+        jti: str
+        expira_em: datetime
+    }
+    class TentativaLogin {
+        id: UUID
+        chave: str (SHA-256 do email)
+        tentado_em: datetime
+    }
     class CheckinDiario {
         id: UUID
         data: date (único por usuário)
@@ -326,6 +336,7 @@ classDiagram
         pensamento_risco: bool
         tags: list~Tag~
         nivel: Nivel
+        criado_em: datetime
     }
     class Avaliacao {
         id: UUID
@@ -379,6 +390,7 @@ classDiagram
         GRAVE
     }
     Usuario "1" *-- "1..*" Consentimento
+    Usuario "1" *-- "0..*" TokenRevogado
     Usuario "1" *-- "0..*" CheckinDiario
     Usuario "1" *-- "0..*" Avaliacao
     Usuario "1" *-- "0..*" Recomendacao
