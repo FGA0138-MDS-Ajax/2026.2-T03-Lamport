@@ -12,7 +12,7 @@ A conferência do QA está em [Métricas da Sprint 5](../metricas/sprint-5.md) e
 | :-- | :-- | :-- |
 | Aceitos | #51, #52, #54, #57, #58, #60, #62 | Critérios de aceite atendidos, com revisão aprovada no PR (#68, #69, #73, #75 e #77). O #65 (#52) é de documentação e foi conferido pelo QA; o defeito do merge (DEF-09) foi corrigido. |
 | **Aceitos com revisão posterior** | #45, #46, #47, #53, #55, #56, #59, #61 | Critérios de aceite atendidos pela conferência do QA, mas os PRs #66, #67, #70, #71, #72, #74 e #76 foram mergeados sem revisão aprovada, o que a Definição de Pronto (Visão, seção 3) exige. Cada um recebe revisão registrada até 04/12/2026 (#85). Um defeito encontrado nessa revisão vira issue `bug` e é corrigido nesta sprint. |
-| Não concluído | #63 | O quadro da Sprint 5 no GitHub Projects não foi montado (critério de aceite). As demais tarefas foram feitas: retrospectiva da Sprint 4, conferência do catálogo (Visão v2.8) e decisões DP-1 a DP-3. O quadro passa à #91, para a Sprint 6. |
+| Não concluído | #63 | O quadro da Sprint 5 no GitHub Projects não foi montado (critério de aceite). As demais tarefas foram feitas: retrospectiva da Sprint 4, conferência do catálogo (Visão v2.8) e decisões DP-1 a DP-3. Por decisão do PO em 30/11/2026, o quadro não será montado (seção 2). |
 
 **Critérios de replanejamento (Visão, seção 2.6):** nenhum foi acionado. Todos os requisitos Must previstos para a Sprint 5 foram entregues (R04, R06, R08, R09, R10 e R12), e as Sprints 4 (85,7%) e 5 (93,8%) ficaram acima de 80%.
 
@@ -48,7 +48,7 @@ A conferência do QA está em [Métricas da Sprint 5](../metricas/sprint-5.md) e
 
 | Ação | Situação | Evidência |
 | :--: | :--: | :-- |
-| 1. Proteção das branches | Pendente | `main`, `developer` e `docs` sem proteção de branch. A `main` tem só o ruleset `proteger-main` (PR obrigatório, 0 aprovações). Mesmo assim, os 8 PRs da sprint (#92 a #99) tiveram revisão aprovada antes do merge. |
+| 1. Proteção das branches | Não será feita (decisão do PO em 30/11/2026) | Os 8 PRs da sprint (#92 a #99) tiveram revisão aprovada antes do merge sem a proteção, e a `main` mantém o ruleset `proteger-main` (PR obrigatório). A revisão aprovada continua exigida pela Definição de Pronto e é conferida na revisão final (seção 9). Pela mesma decisão, o quadro no GitHub Projects não será montado: o andamento fica nesta página e a M4 é medida pelas issues, como o QA já faz. |
 | 2. Critérios marcados na issue | Não seguida | #82, #83, #84 e #86 foram fechadas com 0 critérios marcados. Os critérios precisam ser marcados antes da revisão final (seção 9). |
 | 3. Código até 04/12 | Seguida até aqui | As correções do Bloco A chegaram à `main` em 29/11 (PR #97), no dia 4 de 14. |
 | 4. `mkdocs build --strict` em PR para a `docs` | Feita | Job incluído pelo PR #98 (#86). |
@@ -86,7 +86,7 @@ Posição na `main` (`14a8536`), conforme o ciclo final do roteiro de sistema e 
 | Quadro 8 | README final da `main` | #88 | A fazer |
 | Quadro 8 | PDFs finais da Visão e da Arquitetura | #89 | A fazer |
 | Quadro 8 | Demonstração | #90 | A fazer |
-| Revisão da Sprint 5 | Quadro no GitHub Projects, proteção das branches, revisão final e encerramento | #91 | Em andamento |
+| Revisão da Sprint 5 | Revisão final e encerramento | #91 | Em andamento |
 
 **Fora do backlog:** o PR #95 reformulou a navegação e as telas do frontend sem issue, seguindo os vocabulários do check-in e da avaliação, e trocou o 404 de `GET /api/checkins/hoje` por 204. O PO registrou a decisão sobre o 204 na Arquitetura v2.6 (PR #96) antes do merge na `main`, e o ciclo final do roteiro de sistema foi feito sobre a interface nova.
 
@@ -128,7 +128,7 @@ Responsáveis sugeridos conforme os papéis do Quadro 7 da Visão. As issues for
 
 | Data | Marco | Issues | Situação em 30/11 |
 | :--: | :-- | :--: | :-- |
-| até 01/12 | Planejamento mergeado (Visão v3.0); quadro da sprint no GitHub Projects; proteção das branches; retrospectiva da Sprint 5 registrada | #91 | Em andamento |
+| até 01/12 | Planejamento mergeado (Visão v3.0); retrospectiva da Sprint 5 registrada | #91 | Em andamento |
 | 02/12 | Correções mergeadas na `developer` | #82, #83, #84 | Feito em 29/11, já na `main` (PR #97) |
 | 04/12 | Fim do código: revisões posteriores, README e PR `developer` → `main` | #85, #88, #91 | Revisões em 3 de 7 |
 | 05 a 07/12 | Ciclo final do roteiro de sistema na `main`; Arquitetura final | #86, #87 | Antecipados: ciclo final em 29/11 (PR #98) e Arquitetura v2.7 em 30/11 (PR #99). Se a `main` mudar, o QA repete o roteiro com o `roteiro-tsi.mjs` e registra a nova CI |
@@ -141,7 +141,7 @@ Em verde, o que já está feito em 30/11/2026.
 
 ```mermaid
 flowchart LR
-    PO["#91<br/>Planejamento, Projects<br/>e proteção das branches"] --> A4["#85<br/>Revisão posterior"]
+    PO["#91<br/>Planejamento<br/>(Visão v3.0)"] --> A4["#85<br/>Revisão posterior"]
     A1["#82<br/>Catálogo no ambiente (DEF-08)"] --> C2["#88<br/>README final"]
     A1 & A2["#83<br/>TS-01 por app.routes"] & A3["#84<br/>Ajustes do frontend"] --> M0["29/11<br/>developer → main (PR #97)"]
     M0 --> B1["#86<br/>Ciclo final (PR #98)"]
@@ -170,7 +170,7 @@ flowchart LR
 | Risco (Visão, Quadro 10) | Por que importa nesta sprint | Ação |
 | :-- | :-- | :-- |
 | R6. Atraso em itens Must | É a última sprint: não há sprint seguinte para receber pendências. | Fim do código em 04/12; #82 e #86 primeiro, porque a demonstração depende delas (ambas feitas em 29/11). O que não estiver pronto até 04/12 sai da entrega e fica registrado na revisão final. |
-| R3. Erro nas regras | Qualquer mudança de código perto da entrega pode alterar o encaminhamento. | A sprint não muda regras; todo PR passa pela CI e por revisão aprovada (proteção das branches); roteiro repetido na `main` se ela mudar depois do ciclo final. |
+| R3. Erro nas regras | Qualquer mudança de código perto da entrega pode alterar o encaminhamento. | A sprint não muda regras; todo PR passa pela CI e por revisão aprovada (Definição de Pronto); roteiro repetido na `main` se ela mudar depois do ciclo final. |
 | R4. Vazamento de dados sensíveis | O TS-01 não via rotas fora do OpenAPI. | Resolvido: o TS-01 percorre `app.routes` desde o PR #92 (#83). |
 | R8. Indisponibilidade de integrante | Fim de semestre, com provas e entregas de outras disciplinas. | Issues pequenas, com prazo; acompanhamento no quadro e redistribuição na reunião semanal. |
 
@@ -178,7 +178,7 @@ flowchart LR
 
 O projeto está encerrado quando, até 09/12/2026:
 
-1. todas as issues estão fechadas pelos critérios de aceite, e o quadro da Sprint 6 no GitHub Projects está concluído;
+1. todas as issues estão fechadas pelos critérios de aceite;
 2. a `main` tem o mesmo conteúdo da `developer`, com a CI verde, a tag `v1.0.0` e a release;
 3. os 24 casos do Quadro 26 estão aprovados na `main` final, e não há issue `bug` aberta;
 4. a Visão final (v3.1) e a Arquitetura final (v2.7) estão publicadas no site e em PDF, com o histórico de versões atualizado;
