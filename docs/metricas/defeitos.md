@@ -1,13 +1,16 @@
 # Registro de defeitos
 
-Defeitos encontrados pelo QA nas conferências das Sprints 4 e 5. Pela Visão (seção 6.1, item 4), cada defeito vira uma issue com a label `bug` e a severidade (crítica, alta, média ou baixa); depois do reparo, o caso é executado de novo e o número de ciclos é atualizado. Quando uma issue aberta já cobre o defeito, ela é usada em vez de abrir uma duplicada (precedente do DEF-04).
+Defeitos encontrados nas conferências do QA das Sprints 4 a 6 e na revisão posterior dos PRs da Sprint 5 (#85). Pela Visão (seção 6.1, item 4), cada defeito vira uma issue com a label `bug` e a severidade (crítica, alta, média ou baixa); depois do reparo, o caso é executado de novo e o número de ciclos é atualizado. Quando uma issue aberta já cobre o defeito, ela é usada em vez de abrir uma duplicada (precedente do DEF-04).
 
 **Situação em 25/11/2026, às 22h45 (fim da Sprint 5):** dos 10 defeitos registrados, **9 estão corrigidos** (DEF-01 a DEF-07, DEF-09 e DEF-10) e **1 segue aberto** (DEF-08, médio), que ainda não tem issue. Nenhuma issue `bug` está aberta.
 
 **Atualização em 29/11/2026 (Sprint 6):** o DEF-08 foi corrigido pelo PR #93 (issue #82), levado à `main` pelo PR #97 e confirmado no ciclo final do roteiro de sistema. **Os 10 defeitos registrados estão corrigidos**, nenhuma issue `bug` está aberta e o ciclo final não encontrou defeitos novos.
 
+**Situação final em 30/11/2026 (fim da Sprint 6):** a revisão posterior do PR #76 (#85) encontrou o [DEF-11](#def-11), médio, corrigido pelo PR #102 e confirmado na execução 2 do ciclo final, sobre a `main` `0b84248`. **Os 11 defeitos registrados estão corrigidos**, nenhum foi crítico e nenhuma issue `bug` está aberta.
+
 | ID | Severidade | Título | Casos afetados | Sprint | Issue | Situação |
 | :-- | :--: | :-- | :-- | :--: | :--: | :--: |
+| [DEF-11](#def-11) | Média | Rótulos dos níveis N0 e N2 divergem da Visão no resultado e no histórico | TSI-03 | 6 | #101 | Corrigido (PR #102) |
 | [DEF-08](#def-08) | Média | Ambiente de demonstração sobe sem o catálogo de materiais | TSI-01, TSI-03 | 5 | #82 | Corrigido (PR #93) |
 | [DEF-10](#def-10) | Média | Botão "Fazer o primeiro check-in" do histórico não faz nada | — (histórico vazio) | 5 | — (PR #78) | Corrigido (PR #78) |
 | [DEF-09](#def-09) | Baixa | `mkdocs.yml` com marcadores de conflito; site da documentação não publica | — | 5 | #52 | Corrigido (commit `eedab0a`) |
@@ -19,7 +22,7 @@ Defeitos encontrados pelo QA nas conferências das Sprints 4 e 5. Pela Visão (s
 | [DEF-04](#def-04) | Média | Cadastro e `GET /api/me` divergem do contrato da Arquitetura | TI-01, TS-04 | 4 | #22 | Corrigido (PRs #39, #41 e #42) |
 | [DEF-05](#def-05) | Média | Testes de API do TS-03 não usam o banco de teste | TS-03 | 4 | — | Corrigido (PR #39) |
 
-**Totais por severidade (abertos):** 0 críticas, 0 altas, 1 média, 0 baixas. **Total encontrado:** 0 críticas, 3 altas, 6 médias, 1 baixa. Nenhum defeito crítico: as jornadas do check-in (TSI-01), de risco (TSI-02) e da Ajuda Imediata sem login (TSI-04) foram aprovadas, nenhum teste de segurança falha e as regras em uso encaminham corretamente. O aviso "não é diagnóstico" (risco R2) já aparece na tela de resultado.
+**Totais por severidade (abertos):** 0 críticas, 0 altas, 0 médias, 0 baixas. **Total encontrado:** 0 críticas, 3 altas, 7 médias, 1 baixa. Nenhum defeito crítico: as jornadas do check-in (TSI-01), de risco (TSI-02) e da Ajuda Imediata sem login (TSI-04) foram aprovadas, nenhum teste de segurança falha e as regras em uso encaminham corretamente. O aviso "não é diagnóstico" (risco R2) já aparece na tela de resultado.
 
 ## Critério de severidade usado
 
@@ -29,6 +32,24 @@ Defeitos encontrados pelo QA nas conferências das Sprints 4 e 5. Pela Visão (s
 | Alta | Requisito Must sem o resultado esperado do roteiro, sem risco imediato ao usuário. |
 | Média | Divergência entre código e documento, ou lacuna de teste, que não impede o fluxo principal. |
 | Baixa | Problema de forma ou de documentação sem efeito no comportamento. |
+
+<a id="def-11"></a>
+## DEF-11: rótulos dos níveis N0 e N2 divergem da Visão no resultado e no histórico
+
+**Severidade:** média (divergência entre código e documento, sem impedir o fluxo principal). **Requisitos:** R09 e R12. **Caso:** TSI-03. **Issue:** #101 (`bug`, `severidade-media`). **Origem:** rótulos criados no PR #75 e extraídos para `frontend/src/constants/avaliacao.ts` no PR #76 (Sprint 5). **Encontrado em:** 30/11/2026, pelo PO, na revisão posterior do PR #76 (#85). **Corrigido** pelo PR #102 (`main` no commit `0b84248`).
+
+**Resultado esperado (Visão v3.0, seção 1.1; Vocabulário da avaliação, Quadro 10 e decisão D4):**
+
+| Nível | Antes da correção | Esperado |
+| :-- | :-- | :-- |
+| `autocuidado` (N0) | Orientação de autocuidado | Autocuidado |
+| `atencao` (N1) | Procurar a UBS | Procurar a UBS |
+| `prioritario` (N2) | Atenção prioritária | Procurar atendimento nos próximos dias |
+| `crise` (N3) | Ajuda imediata | Ajuda imediata |
+
+**Correção e verificação:** o PR #102 corrige `nivelLabels` e acrescenta um teste que confere os quatro rótulos na tela de resultado (99 de 99 no frontend, [execução 46459596510](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport/actions/runs/46459596510)). Na execução 2 do ciclo final, o TSI-03 foi repetido, e o script [`def11-rotulos.mjs`](evidencias/sprint-6/def11-rotulos.mjs) conferiu N0 e N2 na interface: o histórico e os dois resultados mostram os rótulos esperados e nenhum dos antigos ([histórico](evidencias/sprint-6/main-0b84248/def11-01-historico.png), [resultado N2](evidencias/sprint-6/main-0b84248/def11-02-resultado.png)).
+
+**Por que passou:** os testes de tela confirmavam o texto que estava no código, e não o do vocabulário, e o TSI-03 usa o perfil B (N1), cujo rótulo estava certo. Os rótulos N0 e N2 nunca foram exercitados pelo roteiro de sistema. A orientação completa do N2, vinda da API (Quadro 18), já estava correta.
 
 <a id="def-06"></a>
 ## DEF-06: materiais e motivo não aparecem depois do check-in

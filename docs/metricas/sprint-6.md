@@ -1,47 +1,31 @@
 # Sprint 6: Qualidade e entrega (26/11 a 09/12/2026)
 
-**Posição em 29/11/2026, às 18h** (horário de Brasília) (dia 4 de 14). Acompanha a issue #86. Base: [Visão v2.9](../visao-produto-projeto.md) e [Arquitetura v2.6](../arquitetura.md).
+**Registro final em 30/11/2026, às 15h30** (horário de Brasília). Acompanha a issue #86. Base: [Visão v3.0](../visao-produto-projeto.md), [Arquitetura v2.7](../arquitetura.md) e o [planejamento da Sprint 6](../sprints/sprint-6.md). Código conferido: `main` no commit `0b84248` (PR #102).
 
-!!! info "Entregas na `main` pelo PR #97"
-    Os PRs #92 a #95 foram mesclados na `developer` e levados à `main` pelo PR #97, em 29/11/2026, às 17h44. A `main` ficou no commit `14a8536`. A evidência dos casos automatizados é a [execução 46308234411](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport/actions/runs/46308234411) da CI na `main`, e o ciclo final do roteiro de sistema foi executado sobre esse mesmo commit, como pede o Quadro 25.
+!!! success "Sprint encerrada com todas as issues fechadas"
+    Em 30/11/2026, as dez issues do backlog (#82 a #91) e a issue de defeito aberta durante a sprint (#101) estão fechadas; #89, #90 e #91 foram contadas como concluídas pelo fechamento informado pela equipe nesta data. A `main` recebeu um PR depois do ciclo final de 29/11 (PR #102, rótulos dos níveis), e por isso **o roteiro de sistema foi repetido no novo commit `0b84248`**, como o próprio ciclo final previa: 5 de 5 aprovados. A evidência dos casos automatizados passa a ser a [execução 46459596510](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport/actions/runs/46459596510) da CI na `main`.
 
-!!! warning "Base documental citada na issue #86"
-    A issue #86 cita como base a Visão v3.0 e o "Planejamento da Sprint 6" (`docs/sprints/sprint-6.md`). Em 29/11, nenhum dos dois existe na branch `docs`: a Visão vigente é a v2.9 e só há o planejamento da Sprint 5. Este registro usa a v2.9. O planejamento da Sprint 6 é tarefa do PO (#91).
-
-## Métricas
+## Métricas (valores finais)
 
 | Métrica | Valor | Esperado | Observação |
 | :-- | :--: | :--: | :-- |
-| M1. Cobertura das tabelas de regras | **100%** (16 de 16) | 100% | `backend/app/rules/` não mudou desde a Sprint 5; os testes de regras também não. Ver [matriz](matriz-regras-testes.md) e a [rastreabilidade](evidencias-testes.md#2-rastreabilidade-respostas-regra-categoria) (22 de 22 casos na `main`). |
-| M2. Aprovação dos testes automatizados | **100%** (299 de 299 no backend; 95 de 95 no frontend) | 100% na `main` | [Execução 46308234411](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport/actions/runs/46308234411), `main` no commit `14a8536` (PR #97); jobs `backend`, `frontend` e `demo` aprovados. A execução local do QA no mesmo commit deu o mesmo resultado, com cobertura de 97% no backend e 92,7% no frontend ([evidências](evidencias-testes.md)). |
-| M3. Testes de segurança aprovados | **100%** (5 de 5) | 100% | TS-01 passa a percorrer `app.routes`, como define o Quadro 26 (PR #92, issue #83), e ganhou um teste de controle que prova que uma rota sem proteção faria o caso falhar. |
-| M4. Conclusão da sprint | **Parcial: 40%** (4 de 10) no dia 4 de 14 | ≥ 80% (referência) | Valor de acompanhamento, não o final: a sprint termina em 09/12. Concluídas: #82, #83, #84 e #86 (contada como concluída, pois é fechada pelo PR destes registros). Ver abaixo. |
-| M5. Defeitos abertos por severidade | **0** issues `bug` abertas; **0** defeitos novos; DEF-08 confirmado corrigido na `main` | 0 críticos na entrega final | Os 10 defeitos registrados estão corrigidos. Ver [Defeitos](defeitos.md). |
+| M1. Cobertura das tabelas de regras | **100%** (16 de 16) | 100% | `backend/app/rules/` e os testes de regras não mudaram desde a Sprint 5. Entre `14a8536` e `0b84248` só mudaram 3 arquivos do frontend, então a [rastreabilidade](evidencias-testes.md#2-rastreabilidade-respostas-regra-categoria) de 22 de 22 casos continua valendo. Ver [matriz](matriz-regras-testes.md). |
+| M2. Aprovação dos testes automatizados | **100%** (299 de 299 no backend; 99 de 99 no frontend) | 100% na `main` | [Execução 46459596510](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport/actions/runs/46459596510), `main` no commit `0b84248` (PR #102); jobs `backend`, `frontend` e `demo` aprovados. O frontend ganhou 4 testes (rótulo de cada nível no resultado). |
+| M3. Testes de segurança aprovados | **100%** (5 de 5) | 100% | TS-01 percorre `app.routes`, com teste de controle (PR #92, issue #83). |
+| M4. Conclusão da sprint | **100%** (10 de 10) pelo estado das issues | ≥ 80% | #82 a #91 fechadas; #89, #90 e #91 contadas como concluídas pelo fechamento informado pela equipe em 30/11. A #101 (defeito aberto na sprint) também foi fechada. A decisão do PO pelos critérios de aceite fica na [revisão da Sprint 6](../sprints/sprint-6.md#9-revisao-da-sprint-6). |
+| M5. Defeitos abertos por severidade | **0** abertos; **1** defeito novo (DEF-11, médio), corrigido | 0 críticos na entrega final | O DEF-11 foi encontrado pela revisão posterior dos PRs da Sprint 5 (#85) e corrigido pelo PR #102. Os 11 defeitos registrados estão corrigidos, e nenhum foi crítico. Ver [Defeitos](defeitos.md). |
 
 ## Critérios de aceite da issue #86
 
 | Critério | Situação |
 | :-- | :-- |
-| 24 de 24 casos aprovados, com evidência no commit final da `main` | **Atendido em `14a8536`:** os 19 automatizados na CI da `main` e os 5 de sistema no ciclo final, sobre o mesmo commit. Se a `main` receber novos PRs até a entrega, a CI do novo commit passa a ser a evidência dos automatizados, e o roteiro de sistema deve ser repetido. |
+| 24 de 24 casos aprovados, com evidência no commit final da `main` | **Atendido em `0b84248`:** os 19 automatizados na CI da `main` e os 5 de sistema na [execução 2 do ciclo final](#roteiro-de-sistema-ciclo-final), sobre o mesmo commit. |
 | M1 = 100%, M2 = 100% na `main`, M3 = 100% e M5 = 0 defeitos críticos | **Atendido.** |
-| Métricas das Sprints 3 a 6 consolidadas no painel | **Atendido:** [painel](index.md), com a Sprint 6 em posição parcial até 09/12. |
-
-## Tarefas da issue #86
-
-| Tarefa | Situação |
-| :-- | :-- |
-| Conferir cada PR da sprint contra o Quadro 26 | Feito: [Conferência dos PRs da Sprint 6](conferencia-prs-sprint-6.md) (#92 a #97). |
-| Registrar a CI da `main` como evidência dos automatizados | Feito: execução 46308234411 (`14a8536`). |
-| Ciclo final do roteiro de sistema na `main`, com o ambiente montado só pelo README | Feito: [ciclo final](#roteiro-de-sistema-ciclo-final), 5 de 5 aprovados. |
-| Atualizar a observação do TS-01 depois da #83 | Feito na proposta do [Quadro 26 da Sprint 6](quadro-26-sprint-6.md). |
-| Registrar defeitos e atualizar `defeitos.md` | Feito: DEF-08 corrigido (#82, PR #93), confirmado pelo ciclo final; nenhum defeito novo. |
-| M1 a M5 em `sprint-6.md` e `metricas.csv`; painel com as Sprints 3 a 6 | Feito, com M4 parcial. |
-| Job `mkdocs build --strict` em todo PR para a `docs` (ação do DEF-09) | Feito no workflow `ci.yml` da `docs`. Passa a valer quando o PR desta issue for mesclado. |
-| Propor o Quadro 26 final em nova versão da Visão | Feito: Visão v2.10, no mesmo PR na `docs`. |
+| Métricas das Sprints 3 a 6 consolidadas no painel | **Atendido:** [painel](index.md), com os valores finais da Sprint 6. |
 
 ## Roteiro de testes na Sprint 6
 
-Casos automatizados (Visão, Quadro 26). Evidência: [execução 46308234411](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport/actions/runs/46308234411) da CI na `main`.
+Casos automatizados (Visão, Quadro 26). Evidência: [execução 46459596510](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport/actions/runs/46459596510) da CI na `main` `0b84248`.
 
 | Grupo | Casos | Status | Mudança na sprint |
 | :-- | :-- | :--: | :-- |
@@ -52,73 +36,76 @@ Casos automatizados (Visão, Quadro 26). Evidência: [execução 46308234411](ht
 <a id="roteiro-de-sistema-ciclo-final"></a>
 ### Roteiro de sistema, ciclo final
 
-**Ambiente:** demonstração (Quadro 25) montada **só com os passos do README** da `main` `14a8536`: `cp .env.example .env` com `SECRET_KEY` preenchida, `docker compose up --build --detach --wait`, `python -m app.seed_materiais` (7 materiais) e `python -m app.seed_demo`. Para não reaproveitar o banco de desenvolvimento, o ambiente rodou em um projeto Compose separado, com banco novo e as portas `WEB_PORT=8081` e `DB_PORT=5433` (variáveis previstas no `.env`). Seguir só o README carregou o catálogo, o que **confirma a correção do DEF-08**.
+**Ambiente:** demonstração (Quadro 25) montada **só com os passos do README** da `main`: `cp .env.example .env` com `SECRET_KEY` preenchida, `docker compose up --build --detach --wait`, `python -m app.seed_materiais` (7 materiais) e `python -m app.seed_demo`. Para não reaproveitar o banco de desenvolvimento, cada execução rodou em um projeto Compose separado, com banco novo e as portas `WEB_PORT=8081` e `DB_PORT=5433` (variáveis previstas no `.env`). Seguir só o README carregou o catálogo, o que **confirma a correção do DEF-08**.
 
-**Navegador:** Google Chrome, conduzido pelo script [`roteiro-tsi.mjs`](evidencias/sprint-6/roteiro-tsi.mjs), reescrito para a interface atual (check-in em duas etapas com botões de opção, PR #95). O script repete os passos do Quadro 26, confere o resultado esperado na tela e na resposta da API e salva as capturas; o QA conferiu as capturas antes de registrar o status. Os usuários são criados pelo próprio roteiro, com e-mails fictícios.
+**Navegador:** Google Chrome, conduzido pelo script [`roteiro-tsi.mjs`](evidencias/sprint-6/roteiro-tsi.mjs), escrito para a interface atual (check-in em duas etapas com botões de opção, PR #95). O script repete os passos do Quadro 26, confere o resultado esperado na tela e na resposta da API e salva as capturas; o QA conferiu as capturas antes de registrar o status. Os usuários são criados pelo próprio roteiro, com e-mails fictícios.
 
-| Execução | Data | Commit | Resultado | Registro |
-| :--: | :-- | :-- | :-- | :-- |
-| 1 | 29/11/2026, 17h53 | `main` `14a8536` | **Todos aprovados.** | [`execucao.txt`](evidencias/sprint-6/execucao.txt) |
+| Execução | Data | Commit | Motivo | Resultado | Registro |
+| :--: | :-- | :-- | :-- | :-- | :-- |
+| 1 | 29/11/2026, 17h53 | `main` `14a8536` (PR #97) | Ciclo final previsto no Quadro 25 | **Todos aprovados.** | [`execucao.txt`](evidencias/sprint-6/execucao.txt) |
+| 2 | 30/11/2026, 15h13 | `main` `0b84248` (PR #102) | A `main` mudou depois da execução 1 | **Todos aprovados.** | [`main-0b84248/execucao.txt`](evidencias/sprint-6/main-0b84248/execucao.txt) |
 
-**Resultado da execução:**
+**Resultado da execução 2 (vale para a entrega):**
 
 | ID | Status | Resultado obtido | Evidência | Ciclos |
 | :-- | :--: | :-- | :-- | :--: |
-| TSI-01 | **Aprovado** | Cadastro, login e check-in (P1 = Ruim, demais favoráveis, P5 = Não). A API devolve 201, tag HUMOR e 1 material da regra R-D2. A tela mostra "Depressão – Saúde de A a Z" (Ministério da Saúde) e, em "Por que estou vendo isto?", o motivo da R-D2. "Abrir no site oficial" tem `target="_blank"` e `rel="noopener noreferrer"` e abriu em nova aba a página do gov.br. O histórico mostra o check-in do dia com o tema Humor. | [etapa 1](evidencias/sprint-6/tsi01-04-checkin-etapa1.png), [etapa 2](evidencias/sprint-6/tsi01-05-checkin-etapa2.png), [conteúdos do dia](evidencias/sprint-6/tsi01-06-apos-checkin.png), [motivo](evidencias/sprint-6/tsi01-07-motivo-aberto.png), [fonte oficial](evidencias/sprint-6/tsi01-08-fonte-oficial.png), [histórico](evidencias/sprint-6/tsi01-09-historico.png) | 6 |
-| TSI-02 | **Aprovado** | Com P5 = Sim, a API devolve nível CRISE, sem tags e sem recomendações, e a tela vai para a Ajuda Imediata (`/risco`) com CVV 188 e SAMU 192, sem nenhum material. Reabrir o check-in do dia leva de novo à Tela de Ajuda. | [P5 = Sim](evidencias/sprint-6/tsi02-05-checkin-etapa2.png), [Tela de Ajuda](evidencias/sprint-6/tsi02-06-apos-checkin.png), [reabertura](evidencias/sprint-6/tsi02-07-reabrir-checkin.png) | 6 |
-| TSI-03 | **Aprovado** | "Concluir avaliação" sem respostas é bloqueado, com a lista das perguntas que faltam; o botão "Preciso de ajuda agora" fica visível. Com o perfil B, a API devolve 10/5, moderada/leve, nível atenção e 2 recomendações (R-A3). A tela mostra "Este resultado não é um diagnóstico", a orientação "Procurar a UBS", os escores com a faixa marcada e os 2 materiais com motivo. O histórico lista a avaliação, e o resultado reaberto por ele é o mesmo. | [envio bloqueado](evidencias/sprint-6/tsi03-04-envio-bloqueado.png), [perfil B](evidencias/sprint-6/tsi03-05-perfil-b-preenchido.png), [resultado](evidencias/sprint-6/tsi03-06-resultado.png), [histórico](evidencias/sprint-6/tsi03-07-historico.png), [resultado pelo histórico](evidencias/sprint-6/tsi03-08-resultado-pelo-historico.png) | 6 |
-| TSI-04 | **Aprovado** | Sem sessão, o botão "Preciso de ajuda agora" aparece na tela de login e abre a Tela de Ajuda com CVV 188 e SAMU 192. | [login](evidencias/sprint-6/tsi04-01-login-sem-sessao.png), [Tela de Ajuda](evidencias/sprint-6/tsi04-02-tela-ajuda.png) | 6 |
-| TSI-05 | **Aprovado** | Usuário com um check-in exclui a conta pela página inicial: confirmação "Excluir sua conta?", `DELETE /api/me` → 204, o usuário sai da conta e vai para o login; entrar de novo com as mesmas credenciais mostra "E-mail ou senha incorretos." | [confirmação](evidencias/sprint-6/tsi05-07-confirmacao.png), [após excluir](evidencias/sprint-6/tsi05-08-apos-excluir.png), [login falha](evidencias/sprint-6/tsi05-09-login-falha.png) | 4 |
+| TSI-01 | **Aprovado** | Cadastro, login e check-in (P1 = Ruim, demais favoráveis, P5 = Não). A API devolve 201, tag HUMOR e 1 material da regra R-D2. A tela mostra "Depressão – Saúde de A a Z" (Ministério da Saúde) e, em "Por que estou vendo isto?", o motivo da R-D2. "Abrir no site oficial" tem `target="_blank"` e `rel="noopener noreferrer"` e abriu em nova aba a página do gov.br. O histórico mostra o check-in do dia com o tema Humor. | [etapa 1](evidencias/sprint-6/main-0b84248/tsi01-04-checkin-etapa1.png), [etapa 2](evidencias/sprint-6/main-0b84248/tsi01-05-checkin-etapa2.png), [conteúdos do dia](evidencias/sprint-6/main-0b84248/tsi01-06-apos-checkin.png), [motivo](evidencias/sprint-6/main-0b84248/tsi01-07-motivo-aberto.png), [fonte oficial](evidencias/sprint-6/main-0b84248/tsi01-08-fonte-oficial.png), [histórico](evidencias/sprint-6/main-0b84248/tsi01-09-historico.png) | 7 |
+| TSI-02 | **Aprovado** | Com P5 = Sim, a API devolve nível CRISE, sem tags e sem recomendações, e a tela vai para a Ajuda Imediata (`/risco`) com CVV 188 e SAMU 192, sem nenhum material. Reabrir o check-in do dia leva de novo à Tela de Ajuda. | [P5 = Sim](evidencias/sprint-6/main-0b84248/tsi02-05-checkin-etapa2.png), [Tela de Ajuda](evidencias/sprint-6/main-0b84248/tsi02-06-apos-checkin.png), [reabertura](evidencias/sprint-6/main-0b84248/tsi02-07-reabrir-checkin.png) | 7 |
+| TSI-03 | **Aprovado** | "Concluir avaliação" sem respostas é bloqueado, com a lista das perguntas que faltam; o botão "Preciso de ajuda agora" fica visível. Com o perfil B, a API devolve 10/5, moderada/leve, nível atenção e 2 recomendações (R-A3). A tela mostra "Este resultado não é um diagnóstico", a orientação "Procurar a UBS", os escores com a faixa marcada e os 2 materiais com motivo. O histórico lista a avaliação, e o resultado reaberto por ele é o mesmo. Repetido depois da correção do DEF-11, como pede a #101. | [envio bloqueado](evidencias/sprint-6/main-0b84248/tsi03-04-envio-bloqueado.png), [perfil B](evidencias/sprint-6/main-0b84248/tsi03-05-perfil-b-preenchido.png), [resultado](evidencias/sprint-6/main-0b84248/tsi03-06-resultado.png), [histórico](evidencias/sprint-6/main-0b84248/tsi03-07-historico.png), [resultado pelo histórico](evidencias/sprint-6/main-0b84248/tsi03-08-resultado-pelo-historico.png) | 7 |
+| TSI-04 | **Aprovado** | Sem sessão, o botão "Preciso de ajuda agora" aparece na tela de login e abre a Tela de Ajuda com CVV 188 e SAMU 192. | [login](evidencias/sprint-6/main-0b84248/tsi04-01-login-sem-sessao.png), [Tela de Ajuda](evidencias/sprint-6/main-0b84248/tsi04-02-tela-ajuda.png) | 7 |
+| TSI-05 | **Aprovado** | Usuário com um check-in exclui a conta pela página inicial: confirmação "Excluir sua conta?", `DELETE /api/me` → 204, o usuário sai da conta e vai para o login; entrar de novo com as mesmas credenciais mostra "E-mail ou senha incorretos." | [confirmação](evidencias/sprint-6/main-0b84248/tsi05-07-confirmacao.png), [após excluir](evidencias/sprint-6/main-0b84248/tsi05-08-apos-excluir.png), [login falha](evidencias/sprint-6/main-0b84248/tsi05-09-login-falha.png) | 5 |
 
-**Verificações adicionais (mesma execução):**
+**Verificações adicionais (execução 2):**
 
-- **R10 pela avaliação (perfil D do Quadro 19):** item 9 do PHQ-9 em "Vários dias" e o resto em "Nenhuma vez" → API com nível CRISE e sem recomendações; a tela vai para a Ajuda Imediata ([captura](evidencias/sprint-6/perfild-01-tela-ajuda.png)).
-- **TS-03 pela interface:** outro usuário que abre `/avaliacoes/{id}` da avaliação do perfil B vê "Avaliação não encontrada", sem nenhum dado dela ([captura](evidencias/sprint-6/perfild-02-avaliacao-de-outro-usuario.png)).
+- **R10 pela avaliação (perfil D do Quadro 19):** item 9 do PHQ-9 em "Vários dias" e o resto em "Nenhuma vez" → API com nível CRISE e sem recomendações; a tela vai para a Ajuda Imediata ([captura](evidencias/sprint-6/main-0b84248/perfild-01-tela-ajuda.png)).
+- **TS-03 pela interface:** outro usuário que abre `/avaliacoes/{id}` da avaliação do perfil B vê "Avaliação não encontrada", sem nenhum dado dela ([captura](evidencias/sprint-6/main-0b84248/perfild-02-avaliacao-de-outro-usuario.png)).
+- **DEF-11 (rótulos N0 e N2):** o perfil B do TSI-03 é N1 e não passa pelos rótulos corrigidos. O script [`def11-rotulos.mjs`](evidencias/sprint-6/def11-rotulos.mjs) registra uma avaliação N0 (todos os itens em 0) e uma N2 (PHQ-9 = 20, item 9 em 0) e confere o histórico e os dois resultados: "Autocuidado" e "Procurar atendimento nos próximos dias", sem os rótulos antigos. 8 de 8 verificações aprovadas ([histórico](evidencias/sprint-6/main-0b84248/def11-01-historico.png), [resultado N2](evidencias/sprint-6/main-0b84248/def11-02-resultado.png), [resultado N0](evidencias/sprint-6/main-0b84248/def11-03-resultado.png), [registro](evidencias/sprint-6/main-0b84248/def11-execucao.txt)).
 
-"Ciclos" segue a [metodologia](metodologia.md#ciclos-e-reparos): soma as 5 execuções do ciclo 1 (3 no TSI-05) com a execução do ciclo final. Nenhum reparo no produto foi necessário no ciclo final.
+"Ciclos" segue a [metodologia](metodologia.md#ciclos-e-reparos): soma as 5 execuções do ciclo 1 (3 no TSI-05) com as 2 execuções do ciclo final. Nenhum reparo no produto foi necessário no ciclo final; a correção do DEF-11 veio da revisão posterior (#85), não do roteiro.
 
-## Conclusão da sprint (M4, parcial)
+## Conclusão da sprint (M4)
 
-Issues abertas para a Sprint 6 (#82 a #91), na posição de 29/11:
+Issues do backlog da Sprint 6 (#82 a #91), em 30/11/2026:
 
-| Issue | Item | Estado | Contagem |
-| :-- | :-- | :--: | :--: |
-| #82 | DEF-08: catálogo no ambiente de demonstração | Fechada (PR #93) | Concluído |
-| #83 | TS-01 percorre `app.routes` | Fechada (PR #92) | Concluído |
-| #84 | Ajustes da conferência da Sprint 5 no frontend | Fechada (PR #94) | Concluído |
-| #85 | Revisão posterior dos 7 PRs da Sprint 5 sem aprovação | Aberta | Pendente |
-| #86 | Acompanhamento de QA da Sprint 6 | Fechada pelo PR destes registros | Concluído |
-| #87 | Arquitetura final conferida com a `main` (v2.7) | Aberta | Pendente |
-| #88 | README final da `main` | Aberta | Pendente |
-| #89 | PDFs ABNT finais da Visão e da Arquitetura | Aberta | Pendente |
-| #90 | Apresentação e demonstração final | Aberta | Pendente |
-| #91 | PO: revisão da Sprint 5, planejamento da Sprint 6 e encerramento | Aberta | Pendente |
-| | **Total** | | **4 de 10 (40%)** |
+| Issue | Item | Fechamento | Contagem |
+| :-- | :-- | :-- | :--: |
+| #82 | DEF-08: catálogo no ambiente de demonstração | Fechada em 29/11 (PR #93) | Concluído |
+| #83 | TS-01 percorre `app.routes` | Fechada em 29/11 (PR #92) | Concluído |
+| #84 | Ajustes da conferência da Sprint 5 no frontend | Fechada em 29/11 (PR #94) | Concluído |
+| #85 | Revisão posterior dos 7 PRs da Sprint 5 sem aprovação | Fechada em 30/11; encontrou o DEF-11 | Concluído |
+| #86 | Acompanhamento de QA da Sprint 6 | Fechada em 30/11 (PR #98; registro final neste PR) | Concluído |
+| #87 | Arquitetura final conferida com a `main` (v2.7) | Fechada em 30/11 (PR #99) | Concluído |
+| #88 | README final da `main` | Fechada em 30/11 (PR #104) | Concluído |
+| #89 | PDFs ABNT finais da Visão e da Arquitetura | Contada como fechada em 30/11 | Concluído |
+| #90 | Apresentação e demonstração final | Contada como fechada em 30/11 | Concluído |
+| #91 | PO: revisão da Sprint 5, planejamento da Sprint 6 e encerramento | Contada como fechada em 30/11 (PR #100) | Concluído |
+| | **Total** | | **10 de 10 (100%)** |
 
-O PR #95 (navegação interativa e check-in em duas etapas) não tem issue própria e não entra na contagem. As seis pendências são de documentação, processo e entrega, e nenhuma depende de código novo. O valor final da M4 deve ser registrado na revisão da sprint, em 09/12.
+Fora do backlog: a #101 (DEF-11), aberta e fechada na sprint (PR #102), e o PR #95 (navegação interativa), sem issue própria. Nenhum dos dois entra na contagem, como nas sprints anteriores.
 
-**Critérios de replanejamento (Visão, seção 2.6):** nenhum acionado até aqui. Não há item Must pendente de código, e o critério 3 olha a conclusão final.
+**Critérios de replanejamento (Visão, seção 2.6):** nenhum acionado. Todos os itens Must foram entregues e a conclusão ficou acima de 80%.
 
 ## Integração contínua na sprint
 
-Execuções do workflow `CI` de 26/11 a 29/11/2026.
+Execuções de 26/11 a 30/11/2026, em horário de Brasília. O workflow `CI` (`tests.yml`) testa o código; o workflow `ci` da branch `docs` verifica e publica o site.
 
-| Evento | Execuções | Aprovadas | Reprovadas | Canceladas |
-| :-- | :--: | :--: | :--: | :--: |
-| Pull request | 9 | 9 | 0 | 0 |
-| Push (`developer`) | 5 | 5 | 0 | 0 |
-| Push (`main`) | 1 | 1 | 0 | 0 |
-| Push (`docs`, publicação do site) | 1 | 1 | 0 | 0 |
+| Workflow | Evento | Execuções | Aprovadas | Reprovadas |
+| :-- | :-- | :--: | :--: | :--: |
+| `CI` | Pull request | 12 | 12 | 0 |
+| `CI` | Push (`developer`) | 7 | 7 | 0 |
+| `CI` | Push (`main`) | 2 | 2 | 0 |
+| `ci` (`docs`) | Pull request (`mkdocs build --strict`) | 4 | 4 | 0 |
+| `ci` (`docs`) | Push (publicação do site) | 4 | 4 | 0 |
 
-Nenhuma execução reprovada na sprint até aqui (na Sprint 5, 2 de 19 em PR). O único push na `main` foi o merge do PR #97 ([execução 46308234411](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport/actions/runs/46308234411)), com 299 testes no backend, 95 no frontend e o job `demo` conferindo o catálogo pela API.
+Nenhuma execução reprovada na sprint (na Sprint 5, 2 de 19 em PR). Os dois pushes na `main` são os merges dos PRs #97 ([46308234411](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport/actions/runs/46308234411)) e #102 ([46459596510](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport/actions/runs/46459596510)). O job `mkdocs build --strict` em PR para a `docs` (ação do DEF-09) passou a rodar a partir do PR #98.
 
 ## Conferência dos PRs
 
-A conferência de cada PR da sprint está em [Conferência dos PRs da Sprint 6](conferencia-prs-sprint-6.md). Resumo: os seis PRs (#92 a #97) tiveram aprovação antes do merge, contra 6 de 13 na Sprint 5. Uma observação de processo: dois commits foram enviados direto na `developer`, sem PR próprio, e só passaram por revisão no PR #97.
+A conferência de cada PR da sprint (#92 a #100 e #102 a #104) contra o Quadro 26 e os critérios de aceite das issues está em [Conferência dos PRs da Sprint 6](conferencia-prs-sprint-6.md).
 
-## Pendências até a entrega
+## Pendências para o encerramento
 
-1. Se a `main` receber novos PRs até 09/12, registrar a CI do commit final e repetir o roteiro de sistema com `roteiro-tsi.mjs`.
-2. PO (#91): planejamento da Sprint 6, Visão final (o PO pode numerar como v3.0) com o [Quadro 26 proposto](quadro-26-sprint-6.md) e percentuais das Sprints 5 e 6 no Quadro 8 (a Sprint 5 ainda aparece com 0%).
-3. Registrar o valor final da M4 da Sprint 6 na revisão de 09/12.
-4. #85: revisão posterior dos PRs da Sprint 5 mesclados sem aprovação.
+Itens dos [critérios de encerramento](../sprints/sprint-6.md#8-criterios-de-encerramento-do-projeto) que dependem deste registro:
+
+1. **Visão v3.1 (final):** percentual da Sprint 6 no Quadro 8 e o [Quadro 26 final](quadro-26-sprint-6.md) proposto pelo QA.
+2. Tag `v1.0.0` e release.

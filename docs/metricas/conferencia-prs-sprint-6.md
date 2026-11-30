@@ -1,6 +1,6 @@
 # Conferência dos PRs da Sprint 6
 
-Tarefa da issue #86: conferir cada PR da sprint contra o resultado esperado do Quadro 26 da Visão v2.9 e os critérios de aceite da issue. Posição em 29/11/2026, às 18h, com os PRs #92 a #95 mesclados na `developer` e levados à `main` pelo PR #97 (`main` no commit `14a8536`), e o #96 na `docs`. Evidência dos casos automatizados: [execução 46308234411](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport/actions/runs/46308234411) da CI na `main`.
+Tarefa da issue #86: conferir cada PR da sprint contra o resultado esperado do Quadro 26 da Visão e os critérios de aceite da issue. Registro final em 30/11/2026, com os 12 PRs da sprint mesclados (#92 a #100 e #102 a #104). A `main` está no commit `0b84248` (PR #102). Evidência dos casos automatizados: [execução 46459596510](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport/actions/runs/46459596510) da CI na `main`. A primeira parte desta página (PRs #92 a #97) foi escrita em 29/11 sobre o commit `14a8536`.
 
 ## Resumo
 
@@ -12,8 +12,13 @@ Tarefa da issue #86: conferir cada PR da sprint contra o resultado esperado do Q
 | — | #95 (mesclado) | TSI-01 a TSI-05 (interface); teste de `GET /api/checkins/hoje`; TS-03 | Sim (pytest e vitest) | Aprovado pelo QA antes do merge | Sem issue própria. |
 | — | #96 (mesclado, `docs`) | — | n/a | Aprovado pelo QA antes do merge | Nenhuma. Arquitetura v2.6. |
 | — | #97 (mesclado, `main`) | Todos os automatizados | Sim | Aprovado pelo QA antes do merge | Leva à `main` dois commits enviados direto na `developer` (ver abaixo). |
+| #86 | #98 (mesclado, `docs`) | Todos (evidências) | n/a (`mkdocs build --strict`) | Aprovado pelo PO antes do merge | Nenhuma. Métricas, ciclo final e Visão v2.10. |
+| #87 | #99 (mesclado, `docs`) | — | n/a | Aprovado pelo PO antes do merge | Nenhuma. Arquitetura v2.7. |
+| #91 | #100 (mesclado, `docs`) | — | n/a (`mkdocs build --strict`) | Mesclado pelo PO | Nenhuma. Visão v3.0 e planejamento da Sprint 6. |
+| #101 | #102 (mesclado, `main`) | TSI-03 (R09, R12) | Sim (vitest) | Mesclado pelo PO | Nenhuma. Levado à `developer` pelo PR #103. |
+| — | #103 (mesclado, `developer`) | — | Sim | Aprovado pelo QA antes do merge | Nenhuma. Leva à `developer` o PR #102. |
+| #88 | #104 (mesclado, `developer`) | — | Sim | Aprovado pelo QA antes do merge | Nenhuma. |
 
-**Os seis PRs da sprint tiveram aprovação registrada antes do merge**, contra 6 de 13 PRs de código na Sprint 5. A ação da retrospectiva (#85) surtiu efeito.
 
 ## #83, PR #92: TS-01 percorre `app.routes`
 
@@ -62,3 +67,21 @@ Registra o 204 de `GET /api/checkins/hoje` na Arquitetura (Quadro 6 e Figura 3).
 Leva à `main` os PRs #92 a #95 e mais dois commits da `developer`: `f80b41c` (testes dos estados do cartão "Check-in de hoje" na página inicial) e `96208da` (remoção de seletores duplicados do `styles.css`).
 
 **Observação de processo:** esses dois commits foram enviados direto na `developer`, sem PR próprio, depois do merge do #95. Eles só passaram por revisão dentro do #97, que foi aprovado. O conteúdo é pequeno (um arquivo de teste e CSS) e a CI passou, mas a Definição de Pronto pede PR revisado para cada mudança.
+
+## #86, #87 e #91: PRs #98, #99 e #100 na `docs`
+
+O #98 publica os registros de QA da Sprint 6 (métricas, ciclo final, evidências e Visão v2.10) e acrescenta o job `mkdocs build --strict` em PR para a `docs`, ação do DEF-09. O #99 publica a Arquitetura v2.7, conferida com a `main`. O #100 publica a Visão v3.0, a revisão da Sprint 5 e o planejamento da Sprint 6; foi o primeiro PR de outro autor verificado pelo novo job, que passou nas duas execuções. Nenhum dos três muda casos do roteiro.
+
+## #101, PR #102: rótulos dos níveis N0 e N2 (DEF-11)
+
+Defeito encontrado na revisão posterior do PR #76 (#85). O resultado (R09) e o histórico (R12) mostravam "Orientação de autocuidado" para N0 e "Atenção prioritária" para N2, e a Visão v3.0 (seção 1.1) e o Vocabulário da avaliação (Quadro 10, D4) definem "Autocuidado" e "Procurar atendimento nos próximos dias". Ver [DEF-11](defeitos.md#def-11).
+
+| Critério da issue | Verificação | Resultado |
+| :-- | :-- | :--: |
+| O resultado e o histórico mostram os quatro rótulos do Quadro 10, com teste | `nivelLabels` corrigido; novo teste em `ResultadoAvaliacaoPage.test.tsx` confere os quatro rótulos, e `HistoryPage.test.tsx` espera o novo rótulo de N2. Na interface, o [`def11-rotulos.mjs`](evidencias/sprint-6/def11-rotulos.mjs) confirmou N0 e N2 no histórico e no resultado | Atendido |
+| ESLint e testes do frontend verdes na CI | Job `frontend` aprovado na execução 46459596510 (99 de 99) | Atendido |
+| TSI-03 repetido depois da correção | Execução 2 do ciclo final, sobre `0b84248`: aprovado | Atendido |
+
+## #88, PRs #103 e #104: README final
+
+O #104 traz o README final e foi mesclado na `developer`, com aprovação do QA; o #103 sincroniza a `developer` com a `main` depois do #102. Os passos de montagem do ambiente de demonstração são os mesmos do README usado na execução 2 do ciclo final.

@@ -1,6 +1,6 @@
 # Matriz regra × teste (M1)
 
-Posição em **29/11/2026** (Sprint 6), `main` no commit `14a8536` (PR #97). Desde a Sprint 5 (`22bf6a4`), nem `backend/app/rules/` nem os testes de regras mudaram, e a [rastreabilidade](evidencias-testes.md#2-rastreabilidade-respostas-regra-categoria) confirma 22 de 22 casos na `main`. O oráculo são os Quadros 16, 18 e 20 da Visão v2.7. Cada linha das tabelas de regras deve ter ao menos um teste que verifique o comportamento do Quadro (Visão, seção 6.1).
+Posição em **30/11/2026** (fim da Sprint 6), `main` no commit `0b84248` (PR #102). Desde a Sprint 5 (`22bf6a4`), nem `backend/app/rules/` nem os testes de regras mudaram (o PR #102 só mexe no frontend), e a [rastreabilidade](evidencias-testes.md#2-rastreabilidade-respostas-regra-categoria) confirma 22 de 22 casos na `main`. O oráculo são os Quadros 16, 18 e 20 da Visão v2.7. Cada linha das tabelas de regras deve ter ao menos um teste que verifique o comportamento do Quadro (Visão, seção 6.1).
 
 **Resultado: 16 de 16 linhas cobertas, M1 = 100%** (valor esperado: 100%). Na Sprint 4 eram 12 de 16 (75%); as quatro linhas que faltavam (R-S1, R-S2, R-S5 e R-S6) passaram a aderir ao Quadro 20 com o PR #66 (issues #46 e #47). Pela leitura literal da fórmula, o valor é o mesmo.
 
