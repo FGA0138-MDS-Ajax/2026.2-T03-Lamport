@@ -1,0 +1,2364 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentação do Sintoniza, aplicação web de apoio à saúde mental (MDS 2026 – Turma 03).">
+      
+      
+      
+      
+        <link rel="prev" href="../sprint-5/">
+      
+      
+        <link rel="next" href="../../metricas/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Planejamento da Sprint 6 - Sintoniza – Grupo Lamport</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sprint-6-qualidade-entrega-e-encerramento" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="Sintoniza – Grupo Lamport" class="md-header__button md-logo" aria-label="Sintoniza – Grupo Lamport" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Sintoniza – Grupo Lamport
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Planejamento da Sprint 6
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Sintoniza – Grupo Lamport" class="md-nav__button md-logo" aria-label="Sintoniza – Grupo Lamport" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Sintoniza – Grupo Lamport
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visao-produto-projeto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão do Produto e do Projeto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arquitetura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documento de Arquitetura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vocabulario-checkin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vocabulário do check-in
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vocabulario-avaliacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vocabulário da avaliação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../prototipo-checkin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protótipo do check-in
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../historico-versoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Histórico de versões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprints
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sprints
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sprint-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planejamento da Sprint 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planejamento da Sprint 6
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planejamento da Sprint 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-revisao-da-sprint-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1 Revisão da Sprint 5
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-retrospectiva-da-sprint-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2 Retrospectiva da Sprint 5
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-estado-do-produto-por-requisito" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3 Estado do produto por requisito
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-pendencias-que-entram-na-sprint-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4 Pendências que entram na Sprint 6
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-backlog-da-sprint-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5 Backlog da Sprint 6
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5 Backlog da Sprint 6">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloco-a-correcoes-codigo-na-developer-ate-0212" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloco A – Correções (código na developer até 02/12)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloco-b-qualidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloco B – Qualidade
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloco-c-documentacao-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloco C – Documentação final
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloco-d-entrega-e-encerramento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloco D – Entrega e encerramento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calendario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calendário
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ordem-de-execucao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ordem de execução
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-metas-da-sprint-entrega-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 Metas da sprint (entrega final)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-riscos-acompanhados-na-sprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7 Riscos acompanhados na sprint
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-criterios-de-encerramento-do-projeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8 Critérios de encerramento do projeto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-revisao-da-sprint-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9 Revisão da Sprint 6
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Métricas e qualidade
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Métricas e qualidade
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metricas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Painel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metricas/metodologia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metodologia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metricas/sprint-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metricas/sprint-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metricas/sprint-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metricas/sprint-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metricas/sprint-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metricas/replanejamentos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de replanejamentos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metricas/evidencias-testes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidências de testes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metricas/matriz-regras-testes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz regra × teste
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metricas/conferencia-prs-sprint-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conferência dos PRs da Sprint 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metricas/conferencia-prs-sprint-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conferência dos PRs da Sprint 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metricas/conferencia-prs-sprint-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conferência dos PRs da Sprint 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metricas/defeitos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Defeitos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metricas/quadro-26-sprint-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quadro 26 da Sprint 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metricas/quadro-26-sprint-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quadro 26 da Sprint 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metricas/quadro-26-sprint-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quadro 26 da Sprint 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atas de Reunião
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Atas de Reunião
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-revisao-da-sprint-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1 Revisão da Sprint 5
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-retrospectiva-da-sprint-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2 Retrospectiva da Sprint 5
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-estado-do-produto-por-requisito" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3 Estado do produto por requisito
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-pendencias-que-entram-na-sprint-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4 Pendências que entram na Sprint 6
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-backlog-da-sprint-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5 Backlog da Sprint 6
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5 Backlog da Sprint 6">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloco-a-correcoes-codigo-na-developer-ate-0212" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloco A – Correções (código na developer até 02/12)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloco-b-qualidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloco B – Qualidade
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloco-c-documentacao-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloco C – Documentação final
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloco-d-entrega-e-encerramento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloco D – Entrega e encerramento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calendario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calendário
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ordem-de-execucao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ordem de execução
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-metas-da-sprint-entrega-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 Metas da sprint (entrega final)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-riscos-acompanhados-na-sprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7 Riscos acompanhados na sprint
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-criterios-de-encerramento-do-projeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8 Critérios de encerramento do projeto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-revisao-da-sprint-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9 Revisão da Sprint 6
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="sprint-6-qualidade-entrega-e-encerramento">Sprint 6: Qualidade, entrega e encerramento<a class="headerlink" href="#sprint-6-qualidade-entrega-e-encerramento" title="Permanent link">&para;</a></h1>
+<p><strong>26/11 a 09/12/2026</strong> · Base: <a href="../../visao-produto-projeto/">Visão v3.0</a> e <a href="../../arquitetura/">Arquitetura v2.7</a> · Código analisado: <code>main</code> no commit <code>14a8536</code> (PR #97) · Posição em 30/11/2026 (dia 5 de 14).</p>
+<p>Esta página registra a revisão da Sprint 5 pelo PO, a proposta de retrospectiva, o estado do produto, o backlog da Sprint 6, a última do projeto, e o andamento da sprint. O projeto termina em 09/12/2026 (Visão, Quadro 8). A sprint não recebe requisito novo: corrige o defeito e as divergências que restam, repete o roteiro de sistema na <code>main</code>, atualiza os documentos, faz a demonstração e encerra o projeto. Cada issue cita a seção ou o quadro dos documentos de que vem; o que não está neles entra como decisão do PO antes de virar código.</p>
+<h2 id="1-revisao-da-sprint-5">1 Revisão da Sprint 5<a class="headerlink" href="#1-revisao-da-sprint-5" title="Permanent link">&para;</a></h2>
+<p>A conferência do QA está em <a href="../../metricas/sprint-5/">Métricas da Sprint 5</a> e na <a href="../../metricas/conferencia-prs-sprint-5/">Conferência dos PRs da Sprint 5</a>. Pelos critérios de aceite, o PO aceitou em 28/11/2026 15 dos 16 itens comprometidos; o Quadro 8 registra 90% (15 de 16 = 93,8%, arredondado para baixo).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Situação</th>
+<th style="text-align: left;">Issues</th>
+<th style="text-align: left;">Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Aceitos</td>
+<td style="text-align: left;">#51, #52, #54, #57, #58, #60, #62</td>
+<td style="text-align: left;">Critérios de aceite atendidos, com revisão aprovada no PR (#68, #69, #73, #75 e #77). O #65 (#52) é de documentação e foi conferido pelo QA; o defeito do merge (DEF-09) foi corrigido.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Aceitos com revisão posterior</strong></td>
+<td style="text-align: left;">#45, #46, #47, #53, #55, #56, #59, #61</td>
+<td style="text-align: left;">Critérios de aceite atendidos pela conferência do QA, mas os PRs #66, #67, #70, #71, #72, #74 e #76 foram mergeados sem revisão aprovada, o que a Definição de Pronto (Visão, seção 3) exige. Cada um recebe revisão registrada até 04/12/2026 (#85). Um defeito encontrado nessa revisão vira issue <code>bug</code> e é corrigido nesta sprint.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Não concluído</td>
+<td style="text-align: left;">#63</td>
+<td style="text-align: left;">O quadro da Sprint 5 no GitHub Projects não foi montado (critério de aceite). As demais tarefas foram feitas: retrospectiva da Sprint 4, conferência do catálogo (Visão v2.8) e decisões DP-1 a DP-3. Por decisão do PO em 30/11/2026, o quadro não será montado (seção 2).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Critérios de replanejamento (Visão, seção 2.6):</strong> nenhum foi acionado. Todos os requisitos Must previstos para a Sprint 5 foram entregues (R04, R06, R08, R09, R10 e R12), e as Sprints 4 (85,7%) e 5 (93,8%) ficaram acima de 80%.</p>
+<p><strong>Observações do QA que não mudam os documentos.</strong> Os três comportamentos abaixo atendem à Visão e à Arquitetura como estão escritas e ficam como estão. Mudar qualquer um exigiria nova versão da Visão, o que não cabe na sprint de entrega.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Observação</th>
+<th style="text-align: left;">Por que fica como está</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">No nível N2 sai sempre 1 material (um por tag, e o N2 só tem AJUDA_PROFISSIONAL), embora o catálogo tenha 4 materiais ativos com essa tag.</td>
+<td style="text-align: left;">O R-S4 e o Quadro 18 dizem "até 2"; 1 material atende.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Depois de excluir a conta, o usuário vai para a tela de login.</td>
+<td style="text-align: left;">O TSI-05 (R04) pede que, depois da confirmação, o usuário saia da conta e o login falhe; o caso foi aprovado.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tokens revogados antes da migração 0007 ficam com <code>user_id</code> nulo e não são apagados com a conta.</td>
+<td style="text-align: left;">Guardam só um identificador aleatório e a validade, sem dado pessoal, e expiram com o token.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-retrospectiva-da-sprint-5">2 Retrospectiva da Sprint 5<a class="headerlink" href="#2-retrospectiva-da-sprint-5" title="Permanent link">&para;</a></h2>
+<p><strong>Proposta para a equipe confirmar</strong> (#91), a partir dos dados da conferência do QA.</p>
+<p><strong>Acompanhamento das ações da Sprint 4</strong> (situação final da Sprint 5):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Ação</th>
+<th style="text-align: center;">Situação</th>
+<th style="text-align: left;">Evidência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1. Fechar a issue só pelo PR que atende os critérios, com o PO marcando a lista de aceite</td>
+<td style="text-align: center;">Não seguida</td>
+<td style="text-align: left;">As issues foram fechadas à mão, sem os critérios marcados. Os PRs vão para a <code>developer</code>, e o <code>Closes #n</code> só fecha a issue no merge na branch padrão (<code>main</code>).</td>
+</tr>
+<tr>
+<td style="text-align: center;">2. Registrar "Depende de" e só integrar depois da dependência</td>
+<td style="text-align: center;">Seguida</td>
+<td style="text-align: left;">Todas as issues registram a dependência, e a ordem dos merges a respeitou. O código chegou à <code>main</code> pelo PR #80.</td>
+</tr>
+<tr>
+<td style="text-align: center;">3. Cada teste do roteiro cita o ID do caso e confere todos os resultados esperados</td>
+<td style="text-align: center;">Seguida</td>
+<td style="text-align: left;">Os testes citam o ID (<code>test_tu06_*</code>, <code>test_ti03_*</code>, <code>test_ti05_*</code>, <code>test_ti06_*</code>, <code>test_ti07_*</code>, <code>test_ts03_*</code>), e o QA conferiu os resultados esperados caso a caso.</td>
+</tr>
+<tr>
+<td style="text-align: center;">4. Rodar <code>pytest</code> e <code>npm test</code> antes do push</td>
+<td style="text-align: center;">Seguida</td>
+<td style="text-align: left;">2 de 19 execuções da CI em PR falharam (11%), contra 26% na Sprint 4.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Problemas da Sprint 5 e ações propostas para a Sprint 6:</strong></p>
+<ol>
+<li><strong>A revisão obrigatória não aconteceu em 7 dos 13 PRs de código</strong>, e o #65 (<code>docs</code>) e o #80 (<code>developer</code> → <code>main</code>) também entraram sem revisão. O README da <code>main</code> diz que <code>main</code> e <code>developer</code> são protegidas, mas a proteção não está ativa. <strong>Ação:</strong> ativar a proteção da <code>main</code> e da <code>developer</code> (PR com 1 aprovação e os jobs <code>backend</code>, <code>frontend</code> e <code>demo</code> obrigatórios) e da <code>docs</code> (alteração só por PR). Responsável: PO, que é administrador do repositório (#91).</li>
+<li><strong>Os critérios de aceite continuaram sem marcar</strong> (ação 1 da Sprint 4). <strong>Ação:</strong> o autor marca na issue os critérios que o PR atende e cita a issue no PR ("Atende #n"); o revisor só aprova depois de conferir a lista; o PO fecha a issue citando o PR.</li>
+<li><strong>11 das 15 entregas foram mergeadas no último dia</strong>, e a conferência e o roteiro de sistema ficaram para as últimas horas. <strong>Ação:</strong> data-limite para código na <code>developer</code> em 04/12/2026 (dia 9 de 14); de 05 a 09/12, só ciclo final, documentos e demonstração.</li>
+<li><strong>Um merge na <code>docs</code> deixou marcadores de conflito, e a correção foi um push direto</strong> (DEF-09). <strong>Ação:</strong> job com <code>mkdocs build --strict</code> em todo PR para a <code>docs</code> (#86) e push direto bloqueado pela proteção da ação 1.</li>
+</ol>
+<p><strong>Situação das ações em 30/11/2026:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Ação</th>
+<th style="text-align: center;">Situação</th>
+<th style="text-align: left;">Evidência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1. Proteção das branches</td>
+<td style="text-align: center;">Não será feita (decisão do PO em 30/11/2026)</td>
+<td style="text-align: left;">Os 8 PRs da sprint (#92 a #99) tiveram revisão aprovada antes do merge sem a proteção, e a <code>main</code> mantém o ruleset <code>proteger-main</code> (PR obrigatório). A revisão aprovada continua exigida pela Definição de Pronto e é conferida na revisão final (seção 9). Pela mesma decisão, o quadro no GitHub Projects não será montado: o andamento fica nesta página e a M4 é medida pelas issues, como o QA já faz.</td>
+</tr>
+<tr>
+<td style="text-align: center;">2. Critérios marcados na issue</td>
+<td style="text-align: center;">Não seguida</td>
+<td style="text-align: left;">#82, #83, #84 e #86 foram fechadas com 0 critérios marcados. Os critérios precisam ser marcados antes da revisão final (seção 9).</td>
+</tr>
+<tr>
+<td style="text-align: center;">3. Código até 04/12</td>
+<td style="text-align: center;">Seguida até aqui</td>
+<td style="text-align: left;">As correções do Bloco A chegaram à <code>main</code> em 29/11 (PR #97), no dia 4 de 14.</td>
+</tr>
+<tr>
+<td style="text-align: center;">4. <code>mkdocs build --strict</code> em PR para a <code>docs</code></td>
+<td style="text-align: center;">Feita</td>
+<td style="text-align: left;">Job incluído pelo PR #98 (#86).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-estado-do-produto-por-requisito">3 Estado do produto por requisito<a class="headerlink" href="#3-estado-do-produto-por-requisito" title="Permanent link">&para;</a></h2>
+<p>Posição na <code>main</code> (<code>14a8536</code>), conforme o ciclo final do roteiro de sistema e a CI (<a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport/actions/runs/46308234411">execução 46308234411</a>), registrados em <a href="../../metricas/sprint-6/">Métricas da Sprint 6</a>. Os 24 casos do Quadro 26 estão aprovados (Visão v2.10).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Req.</th>
+<th style="text-align: left;">Nome</th>
+<th style="text-align: center;">Situação</th>
+<th style="text-align: left;">Testes do roteiro</th>
+<th style="text-align: left;">Pendência na Sprint 6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">R01</td>
+<td style="text-align: left;">Cadastrar usuário</td>
+<td style="text-align: center;">Pronto</td>
+<td style="text-align: left;">TI-01, TS-05</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">R02</td>
+<td style="text-align: left;">Autenticar usuário</td>
+<td style="text-align: center;">Pronto</td>
+<td style="text-align: left;">TI-02, TS-02</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">R03</td>
+<td style="text-align: left;">Termos de uso</td>
+<td style="text-align: center;">Pronto</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">R04</td>
+<td style="text-align: left;">Excluir conta e dados</td>
+<td style="text-align: center;">Pronto</td>
+<td style="text-align: left;">TI-07, TSI-05</td>
+<td style="text-align: left;">Revisão posterior do PR #74 (#85)</td>
+</tr>
+<tr>
+<td style="text-align: center;">R05</td>
+<td style="text-align: left;">Responder check-in</td>
+<td style="text-align: center;">Pronto</td>
+<td style="text-align: left;">TI-04</td>
+<td style="text-align: left;">— (rota corrigida no PR #94)</td>
+</tr>
+<tr>
+<td style="text-align: center;">R06</td>
+<td style="text-align: left;">Receber conteúdos do dia</td>
+<td style="text-align: center;">Pronto</td>
+<td style="text-align: left;">TU-05, TU-06, TI-03, TSI-01</td>
+<td style="text-align: left;">Revisão posterior do PR #71 (#85; #66 e #67 já revisados)</td>
+</tr>
+<tr>
+<td style="text-align: center;">R08</td>
+<td style="text-align: left;">Responder avaliação</td>
+<td style="text-align: center;">Pronto</td>
+<td style="text-align: left;">TU-01, TI-06, TSI-03</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">R09</td>
+<td style="text-align: left;">Ver resultado e orientação</td>
+<td style="text-align: center;">Pronto</td>
+<td style="text-align: left;">TU-02 a TU-04, TI-06, TSI-03</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">R10</td>
+<td style="text-align: left;">Ajuda Imediata por risco</td>
+<td style="text-align: center;">Pronto</td>
+<td style="text-align: left;">TU-04, TU-05, TI-05, TSI-02</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">R11</td>
+<td style="text-align: left;">Botão "Preciso de ajuda agora"</td>
+<td style="text-align: center;">Pronto</td>
+<td style="text-align: left;">TSI-04</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">R12</td>
+<td style="text-align: left;">Consultar histórico</td>
+<td style="text-align: center;">Pronto</td>
+<td style="text-align: left;">TS-03, TSI-01</td>
+<td style="text-align: left;">Revisão posterior dos PRs #72 e #76 (#85; #70 já revisado). Teste de clique incluído no PR #94</td>
+</tr>
+<tr>
+<td style="text-align: center;">R13</td>
+<td style="text-align: left;">Catálogo curado</td>
+<td style="text-align: center;">Pronto</td>
+<td style="text-align: left;">TU-07</td>
+<td style="text-align: left;">— (DEF-08 corrigido no PR #93 e confirmado no ciclo final)</td>
+</tr>
+<tr>
+<td style="text-align: center;">R14</td>
+<td style="text-align: left;">Proteção de dados</td>
+<td style="text-align: center;">Pronto</td>
+<td style="text-align: left;">TS-01 a TS-05</td>
+<td style="text-align: left;">— (TS-01 percorre <code>app.routes</code> desde o PR #92)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-pendencias-que-entram-na-sprint-6">4 Pendências que entram na Sprint 6<a class="headerlink" href="#4-pendencias-que-entram-na-sprint-6" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Origem</th>
+<th style="text-align: left;">Pendência</th>
+<th style="text-align: center;">Issue</th>
+<th style="text-align: left;">Situação em 30/11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Defeito aberto</td>
+<td style="text-align: left;">DEF-08: o README e o job <code>demo</code> não carregam o catálogo</td>
+<td style="text-align: center;">#82</td>
+<td style="text-align: left;">Corrigido (PR #93)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Documento × código</td>
+<td style="text-align: left;">TS-01 percorre o contrato OpenAPI, e não <code>app.routes</code> (Quadro 26, desde a v2.5)</td>
+<td style="text-align: center;">#83</td>
+<td style="text-align: left;">Corrigido (PR #92)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Conferência dos PRs</td>
+<td style="text-align: left;">Rota <code>/DailyCheckin</code>, botão do histórico sem teste de clique (DEF-10) e mocks sem uso</td>
+<td style="text-align: center;">#84</td>
+<td style="text-align: left;">Corrigido (PR #94)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Definição de Pronto</td>
+<td style="text-align: left;">7 PRs da Sprint 5 sem revisão aprovada</td>
+<td style="text-align: center;">#85</td>
+<td style="text-align: left;">3 de 7 revisados (#66, #67 e #70)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Quadro 8</td>
+<td style="text-align: left;">Ciclo final do roteiro de sistema e métricas finais</td>
+<td style="text-align: center;">#86</td>
+<td style="text-align: left;">Ciclo final em 29/11 (PR #98); métricas finais em 09/12</td>
+</tr>
+<tr>
+<td style="text-align: left;">Quadro 8</td>
+<td style="text-align: left;">Arquitetura final (inclui <code>revoked_tokens</code> e <code>login_attempts</code>, fora da Figura 6)</td>
+<td style="text-align: center;">#87</td>
+<td style="text-align: left;">Arquitetura v2.7 mergeada (PR #99)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Quadro 8</td>
+<td style="text-align: left;">README final da <code>main</code></td>
+<td style="text-align: center;">#88</td>
+<td style="text-align: left;">A fazer</td>
+</tr>
+<tr>
+<td style="text-align: left;">Quadro 8</td>
+<td style="text-align: left;">PDFs finais da Visão e da Arquitetura</td>
+<td style="text-align: center;">#89</td>
+<td style="text-align: left;">A fazer</td>
+</tr>
+<tr>
+<td style="text-align: left;">Quadro 8</td>
+<td style="text-align: left;">Demonstração</td>
+<td style="text-align: center;">#90</td>
+<td style="text-align: left;">A fazer</td>
+</tr>
+<tr>
+<td style="text-align: left;">Revisão da Sprint 5</td>
+<td style="text-align: left;">Revisão final e encerramento</td>
+<td style="text-align: center;">#91</td>
+<td style="text-align: left;">Em andamento</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fora do backlog:</strong> o PR #95 reformulou a navegação e as telas do frontend sem issue, seguindo os vocabulários do check-in e da avaliação, e trocou o 404 de <code>GET /api/checkins/hoje</code> por 204. O PO registrou a decisão sobre o 204 na Arquitetura v2.6 (PR #96) antes do merge na <code>main</code>, e o ciclo final do roteiro de sistema foi feito sobre a interface nova.</p>
+<h2 id="5-backlog-da-sprint-6">5 Backlog da Sprint 6<a class="headerlink" href="#5-backlog-da-sprint-6" title="Permanent link">&para;</a></h2>
+<p>Responsáveis sugeridos conforme os papéis do Quadro 7 da Visão. As issues foram criadas em 28/11/2026.</p>
+<h3 id="bloco-a-correcoes-codigo-na-developer-ate-0212">Bloco A – Correções (código na <code>developer</code> até 02/12)<a class="headerlink" href="#bloco-a-correcoes-codigo-na-developer-ate-0212" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">ID</th>
+<th style="text-align: left;">Issue</th>
+<th style="text-align: center;">Resp.</th>
+<th style="text-align: center;">Depende de</th>
+<th style="text-align: left;">Requisitos e testes</th>
+<th style="text-align: left;">Base nos documentos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">#82</td>
+<td style="text-align: left;">[Bug] Ambiente de demonstração sobe sem o catálogo (DEF-08)</td>
+<td style="text-align: center;">Hugo</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;">R13; TSI-01, TSI-03</td>
+<td style="text-align: left;">Visão, R13 e Quadro 25; <a href="../../metricas/defeitos/#def-08">DEF-08</a></td>
+</tr>
+<tr>
+<td style="text-align: center;">#83</td>
+<td style="text-align: left;">[Backend] TS-01 percorre <code>app.routes</code></td>
+<td style="text-align: center;">Carlos Eduardo</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;">R14; TS-01</td>
+<td style="text-align: left;">Visão, Quadro 26 (TS-01)</td>
+</tr>
+<tr>
+<td style="text-align: center;">#84</td>
+<td style="text-align: left;">[Frontend] Rota do check-in, teste de clique e mocks sem uso</td>
+<td style="text-align: center;">Júlio</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;">R05, R12</td>
+<td style="text-align: left;"><a href="../../metricas/conferencia-prs-sprint-5/">Conferência dos PRs da Sprint 5</a></td>
+</tr>
+<tr>
+<td style="text-align: center;">#85</td>
+<td style="text-align: left;">[Processo] Revisão posterior dos 7 PRs da Sprint 5</td>
+<td style="text-align: center;">Revisores da issue</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;">Definição de Pronto</td>
+<td style="text-align: left;">Visão, seção 3; seção 1 desta página</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bloco-b-qualidade">Bloco B – Qualidade<a class="headerlink" href="#bloco-b-qualidade" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">ID</th>
+<th style="text-align: left;">Issue</th>
+<th style="text-align: center;">Resp.</th>
+<th style="text-align: center;">Depende de</th>
+<th style="text-align: left;">Requisitos e testes</th>
+<th style="text-align: left;">Base nos documentos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">#86</td>
+<td style="text-align: left;">[QA] Acompanhamento da Sprint 6, ciclo final do roteiro e métricas finais</td>
+<td style="text-align: center;">Hugo</td>
+<td style="text-align: center;">#82, #83, #84 na <code>main</code></td>
+<td style="text-align: left;">Todos; 24 casos do Quadro 26; M1 a M5</td>
+<td style="text-align: left;">Visão, seções 5 e 6; Quadros 23 a 26</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bloco-c-documentacao-final">Bloco C – Documentação final<a class="headerlink" href="#bloco-c-documentacao-final" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">ID</th>
+<th style="text-align: left;">Issue</th>
+<th style="text-align: center;">Resp.</th>
+<th style="text-align: center;">Depende de</th>
+<th style="text-align: left;">Requisitos e testes</th>
+<th style="text-align: left;">Base nos documentos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">#87</td>
+<td style="text-align: left;">[Docs] Arquitetura final conferida com a <code>main</code> (v2.7)</td>
+<td style="text-align: center;">Luiz Felipe</td>
+<td style="text-align: center;">código na <code>main</code></td>
+<td style="text-align: left;">Todos (Arquitetura, seção 2.8)</td>
+<td style="text-align: left;">Arquitetura, Quadros 4 a 6, Figuras 5 e 6, seção 2.6</td>
+</tr>
+<tr>
+<td style="text-align: center;">#88</td>
+<td style="text-align: left;">[Docs] README final da <code>main</code></td>
+<td style="text-align: center;">Vinícius</td>
+<td style="text-align: center;">#82</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Visão, seção 1 e Quadros 7 e 14; Arquitetura, Quadros 4 e 6</td>
+</tr>
+<tr>
+<td style="text-align: center;">#89</td>
+<td style="text-align: left;">[Docs] PDFs ABNT finais</td>
+<td style="text-align: center;">Vinícius</td>
+<td style="text-align: center;">#87, #91</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Página inicial; PDFs do PR #64</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bloco-d-entrega-e-encerramento">Bloco D – Entrega e encerramento<a class="headerlink" href="#bloco-d-entrega-e-encerramento" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">ID</th>
+<th style="text-align: left;">Issue</th>
+<th style="text-align: center;">Resp.</th>
+<th style="text-align: center;">Depende de</th>
+<th style="text-align: left;">Requisitos e testes</th>
+<th style="text-align: left;">Base nos documentos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">#90</td>
+<td style="text-align: left;">[Entrega] Apresentação e demonstração final</td>
+<td style="text-align: center;">Vinícius e equipe</td>
+<td style="text-align: center;">#86</td>
+<td style="text-align: left;">Jornadas TSI-01 a TSI-05</td>
+<td style="text-align: left;">Visão, Quadros 8, 9 e 25</td>
+</tr>
+<tr>
+<td style="text-align: center;">#91</td>
+<td style="text-align: left;">[PO] Revisão da Sprint 5, planejamento e encerramento</td>
+<td style="text-align: center;">Martin</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;">Aceitação</td>
+<td style="text-align: left;">Visão, seções 2.3, 2.6 e 3; esta página</td>
+</tr>
+</tbody>
+</table>
+<h3 id="calendario">Calendário<a class="headerlink" href="#calendario" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Data</th>
+<th style="text-align: left;">Marco</th>
+<th style="text-align: center;">Issues</th>
+<th style="text-align: left;">Situação em 30/11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">até 01/12</td>
+<td style="text-align: left;">Planejamento mergeado (Visão v3.0); retrospectiva da Sprint 5 registrada</td>
+<td style="text-align: center;">#91</td>
+<td style="text-align: left;">Em andamento</td>
+</tr>
+<tr>
+<td style="text-align: center;">02/12</td>
+<td style="text-align: left;">Correções mergeadas na <code>developer</code></td>
+<td style="text-align: center;">#82, #83, #84</td>
+<td style="text-align: left;">Feito em 29/11, já na <code>main</code> (PR #97)</td>
+</tr>
+<tr>
+<td style="text-align: center;">04/12</td>
+<td style="text-align: left;">Fim do código: revisões posteriores, README e PR <code>developer</code> → <code>main</code></td>
+<td style="text-align: center;">#85, #88, #91</td>
+<td style="text-align: left;">Revisões em 3 de 7</td>
+</tr>
+<tr>
+<td style="text-align: center;">05 a 07/12</td>
+<td style="text-align: left;">Ciclo final do roteiro de sistema na <code>main</code>; Arquitetura final</td>
+<td style="text-align: center;">#86, #87</td>
+<td style="text-align: left;">Antecipados: ciclo final em 29/11 (PR #98) e Arquitetura v2.7 em 30/11 (PR #99). Se a <code>main</code> mudar, o QA repete o roteiro com o <code>roteiro-tsi.mjs</code> e registra a nova CI</td>
+</tr>
+<tr>
+<td style="text-align: center;">08/12</td>
+<td style="text-align: left;">Métricas finais e Quadro 26 final; ensaio da demonstração</td>
+<td style="text-align: center;">#86, #90</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">09/12</td>
+<td style="text-align: left;">Revisão final, retrospectiva final, Visão v3.1 (final), PDFs, release <code>v1.0.0</code> e encerramento</td>
+<td style="text-align: center;">#89, #91</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ordem-de-execucao">Ordem de execução<a class="headerlink" href="#ordem-de-execucao" title="Permanent link">&para;</a></h3>
+<p>Em verde, o que já está feito em 30/11/2026.</p>
+<pre class="mermaid"><code>flowchart LR
+    PO["#91&lt;br/&gt;Planejamento&lt;br/&gt;(Visão v3.0)"] --&gt; A4["#85&lt;br/&gt;Revisão posterior"]
+    A1["#82&lt;br/&gt;Catálogo no ambiente (DEF-08)"] --&gt; C2["#88&lt;br/&gt;README final"]
+    A1 &amp; A2["#83&lt;br/&gt;TS-01 por app.routes"] &amp; A3["#84&lt;br/&gt;Ajustes do frontend"] --&gt; M0["29/11&lt;br/&gt;developer → main (PR #97)"]
+    M0 --&gt; B1["#86&lt;br/&gt;Ciclo final (PR #98)"]
+    M0 --&gt; C1["#87&lt;br/&gt;Arquitetura v2.7 (PR #99)"]
+    A4 &amp; C2 --&gt; M["04/12&lt;br/&gt;developer → main"]
+    M -- "se a main mudar" --&gt; B2["#86&lt;br/&gt;Roteiro repetido e métricas finais"]
+    B1 --&gt; D1["#90&lt;br/&gt;Demonstração"]
+    B2 &amp; C1 --&gt; F["#91&lt;br/&gt;Revisão final, Visão v3.1&lt;br/&gt;e release v1.0.0"]
+    C1 &amp; F --&gt; C3["#89&lt;br/&gt;PDFs finais"]
+    classDef feito fill:#d4edda,stroke:#2e7d32,color:#1b5e20
+    class A1,A2,A3,M0,B1,C1 feito</code></pre>
+<h2 id="6-metas-da-sprint-entrega-final">6 Metas da sprint (entrega final)<a class="headerlink" href="#6-metas-da-sprint-entrega-final" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Métrica</th>
+<th style="text-align: center;">Meta da Sprint 6</th>
+<th style="text-align: center;">Posição em 29/11 (<a href="../../metricas/sprint-6/">Métricas da Sprint 6</a>)</th>
+<th style="text-align: center;">Sprint 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">M1. Cobertura das tabelas de regras</td>
+<td style="text-align: center;">100% (16 de 16)</td>
+<td style="text-align: center;">100%</td>
+<td style="text-align: center;">100%</td>
+</tr>
+<tr>
+<td style="text-align: left;">M2. Aprovação dos testes automatizados</td>
+<td style="text-align: center;">100% na <code>main</code> final</td>
+<td style="text-align: center;">100% (299 no backend e 95 no frontend)</td>
+<td style="text-align: center;">100% (298 no backend e 85 no frontend)</td>
+</tr>
+<tr>
+<td style="text-align: left;">M3. Testes de segurança aprovados</td>
+<td style="text-align: center;">100% (5 de 5), com o TS-01 por <code>app.routes</code></td>
+<td style="text-align: center;">100%, com o TS-01 por <code>app.routes</code></td>
+<td style="text-align: center;">100%</td>
+</tr>
+<tr>
+<td style="text-align: left;">M4. Conclusão da sprint</td>
+<td style="text-align: center;">≥ 80% pelos critérios de aceite</td>
+<td style="text-align: center;">Parcial: 40% pelo estado das issues (4 de 10)</td>
+<td style="text-align: center;">93,8%</td>
+</tr>
+<tr>
+<td style="text-align: left;">M5. Defeitos abertos</td>
+<td style="text-align: center;">0 críticos (Quadro 23: entrega final); nenhuma issue <code>bug</code> aberta em 09/12</td>
+<td style="text-align: center;">0 abertos; 0 novos</td>
+<td style="text-align: center;">0 críticos; 1 aberto (DEF-08)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-riscos-acompanhados-na-sprint">7 Riscos acompanhados na sprint<a class="headerlink" href="#7-riscos-acompanhados-na-sprint" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Risco (Visão, Quadro 10)</th>
+<th style="text-align: left;">Por que importa nesta sprint</th>
+<th style="text-align: left;">Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">R6. Atraso em itens Must</td>
+<td style="text-align: left;">É a última sprint: não há sprint seguinte para receber pendências.</td>
+<td style="text-align: left;">Fim do código em 04/12; #82 e #86 primeiro, porque a demonstração depende delas (ambas feitas em 29/11). O que não estiver pronto até 04/12 sai da entrega e fica registrado na revisão final.</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3. Erro nas regras</td>
+<td style="text-align: left;">Qualquer mudança de código perto da entrega pode alterar o encaminhamento.</td>
+<td style="text-align: left;">A sprint não muda regras; todo PR passa pela CI e por revisão aprovada (Definição de Pronto); roteiro repetido na <code>main</code> se ela mudar depois do ciclo final.</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4. Vazamento de dados sensíveis</td>
+<td style="text-align: left;">O TS-01 não via rotas fora do OpenAPI.</td>
+<td style="text-align: left;">Resolvido: o TS-01 percorre <code>app.routes</code> desde o PR #92 (#83).</td>
+</tr>
+<tr>
+<td style="text-align: left;">R8. Indisponibilidade de integrante</td>
+<td style="text-align: left;">Fim de semestre, com provas e entregas de outras disciplinas.</td>
+<td style="text-align: left;">Issues pequenas, com prazo; acompanhamento no quadro e redistribuição na reunião semanal.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-criterios-de-encerramento-do-projeto">8 Critérios de encerramento do projeto<a class="headerlink" href="#8-criterios-de-encerramento-do-projeto" title="Permanent link">&para;</a></h2>
+<p>O projeto está encerrado quando, até 09/12/2026:</p>
+<ol>
+<li>todas as issues estão fechadas pelos critérios de aceite;</li>
+<li>a <code>main</code> tem o mesmo conteúdo da <code>developer</code>, com a CI verde, a tag <code>v1.0.0</code> e a release;</li>
+<li>os 24 casos do Quadro 26 estão aprovados na <code>main</code> final, e não há issue <code>bug</code> aberta;</li>
+<li>a Visão final (v3.1) e a Arquitetura final (v2.7) estão publicadas no site e em PDF, com o histórico de versões atualizado;</li>
+<li>a revisão final da Sprint 6 e a retrospectiva final do projeto (lições aprendidas) estão registradas;</li>
+<li>a demonstração foi feita;</li>
+<li>as branches já mergeadas foram apagadas e os documentos foram entregues no Aprender3.</li>
+</ol>
+<h2 id="9-revisao-da-sprint-6">9 Revisão da Sprint 6<a class="headerlink" href="#9-revisao-da-sprint-6" title="Permanent link">&para;</a></h2>
+<p><strong>Aguarda o fim da sprint.</strong> O PO aceita ou rejeita cada issue pelos critérios de aceite na revisão final de 09/12. O percentual da Sprint 6 no Quadro 8 entra na Visão v3.1, a versão final. Posição em 30/11/2026:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Issue</th>
+<th style="text-align: center;">PR</th>
+<th style="text-align: left;">Revisão aprovada no PR</th>
+<th style="text-align: center;">Critérios marcados na issue</th>
+<th style="text-align: center;">Decisão do PO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">#82</td>
+<td style="text-align: center;">#93</td>
+<td style="text-align: left;">Sim (Martin)</td>
+<td style="text-align: center;">0 de 3</td>
+<td style="text-align: center;">Aguarda</td>
+</tr>
+<tr>
+<td style="text-align: center;">#83</td>
+<td style="text-align: center;">#92</td>
+<td style="text-align: left;">Sim (Hugo)</td>
+<td style="text-align: center;">0 de 3</td>
+<td style="text-align: center;">Aguarda</td>
+</tr>
+<tr>
+<td style="text-align: center;">#84</td>
+<td style="text-align: center;">#94</td>
+<td style="text-align: left;">Sim (Martin)</td>
+<td style="text-align: center;">0 de 3</td>
+<td style="text-align: center;">Aguarda</td>
+</tr>
+<tr>
+<td style="text-align: center;">#85</td>
+<td style="text-align: center;">— (revisões nos PRs da Sprint 5)</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: center;">0 de 2</td>
+<td style="text-align: center;">Aguarda</td>
+</tr>
+<tr>
+<td style="text-align: center;">#86</td>
+<td style="text-align: center;">#98</td>
+<td style="text-align: left;">Sim (Martin)</td>
+<td style="text-align: center;">0 de 3</td>
+<td style="text-align: center;">Aguarda</td>
+</tr>
+<tr>
+<td style="text-align: center;">#87</td>
+<td style="text-align: center;">#99</td>
+<td style="text-align: left;">Sim (Martin)</td>
+<td style="text-align: center;">0 de 3</td>
+<td style="text-align: center;">Aguarda</td>
+</tr>
+<tr>
+<td style="text-align: center;">#88</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: center;">0 de 3</td>
+<td style="text-align: center;">Aguarda</td>
+</tr>
+<tr>
+<td style="text-align: center;">#89</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: center;">0 de 2</td>
+<td style="text-align: center;">Aguarda</td>
+</tr>
+<tr>
+<td style="text-align: center;">#90</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: center;">0 de 2</td>
+<td style="text-align: center;">Aguarda</td>
+</tr>
+<tr>
+<td style="text-align: center;">#91</td>
+<td style="text-align: center;">este registro</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: center;">0 de 3</td>
+<td style="text-align: center;">Aguarda</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "toc.follow", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

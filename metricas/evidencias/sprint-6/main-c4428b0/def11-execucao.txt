@@ -1,0 +1,9 @@
+2026-11-30T18:28:34.803Z BASE=http://localhost:8081
+OK   N0: API 201 com nível autocuidado
+OK   N2: API 201 com nível prioritario
+OK   N0: histórico mostra "Autocuidado"
+OK   N2: histórico mostra "Procurar atendimento nos próximos dias"
+OK   histórico não mostra os rótulos antigos
+OK   resultado /avaliacoes/b84439c4-7ac6-4930-91ba-8b9675bbe6eb mostra o rótulo "Procurar atendimento nos próximos dias"
+OK   resultado /avaliacoes/c32387cb-60de-4220-8c5b-7330ee826136 mostra o rótulo "Autocuidado"
+OK   2 avaliações abertas pelo histórico

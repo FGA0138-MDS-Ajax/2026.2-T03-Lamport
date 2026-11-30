@@ -1,0 +1,1941 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentação do Sintoniza, aplicação web de apoio à saúde mental (MDS 2026 – Turma 03).">
+      
+      
+      
+      
+        <link rel="prev" href="../replanejamentos/">
+      
+      
+        <link rel="next" href="../matriz-regras-testes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Evidências de testes - Sintoniza – Grupo Lamport</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#evidencias-de-testes-e-rastreabilidade-das-classificacoes" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="Sintoniza – Grupo Lamport" class="md-header__button md-logo" aria-label="Sintoniza – Grupo Lamport" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Sintoniza – Grupo Lamport
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Evidências de testes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Sintoniza – Grupo Lamport" class="md-nav__button md-logo" aria-label="Sintoniza – Grupo Lamport" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Sintoniza – Grupo Lamport
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visao-produto-projeto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão do Produto e do Projeto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arquitetura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documento de Arquitetura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vocabulario-checkin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vocabulário do check-in
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vocabulario-avaliacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vocabulário da avaliação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../prototipo-checkin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protótipo do check-in
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../historico-versoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Histórico de versões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprints
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sprints
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sprints/sprint-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planejamento da Sprint 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sprints/sprint-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planejamento da Sprint 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Métricas e qualidade
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Métricas e qualidade
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Painel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metodologia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metodologia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sprint-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sprint-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sprint-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sprint-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sprint-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../replanejamentos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de replanejamentos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidências de testes
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidências de testes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-resultado-da-execucao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Resultado da execução
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-rastreabilidade-respostas-regra-categoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Rastreabilidade: respostas → regra → categoria
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Rastreabilidade: respostas → regra → categoria">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-in-diario-quadros-15-e-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check-in diário (Quadros 15 e 16)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avaliacao-quinzenal-quadros-17-18-e-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avaliação quinzenal (Quadros 17, 18 e 19)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-fluxo-de-encaminhamento-para-situacao-critica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Fluxo de encaminhamento para situação crítica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-como-reproduzir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Como reproduzir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-limitacoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Limitações
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../matriz-regras-testes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz regra × teste
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conferencia-prs-sprint-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conferência dos PRs da Sprint 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conferencia-prs-sprint-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conferência dos PRs da Sprint 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conferencia-prs-sprint-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conferência dos PRs da Sprint 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../defeitos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Defeitos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quadro-26-sprint-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quadro 26 da Sprint 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quadro-26-sprint-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quadro 26 da Sprint 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quadro-26-sprint-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quadro 26 da Sprint 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atas de Reunião
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Atas de Reunião
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-resultado-da-execucao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Resultado da execução
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-rastreabilidade-respostas-regra-categoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Rastreabilidade: respostas → regra → categoria
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Rastreabilidade: respostas → regra → categoria">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-in-diario-quadros-15-e-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check-in diário (Quadros 15 e 16)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avaliacao-quinzenal-quadros-17-18-e-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avaliação quinzenal (Quadros 17, 18 e 19)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-fluxo-de-encaminhamento-para-situacao-critica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Fluxo de encaminhamento para situação crítica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-como-reproduzir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Como reproduzir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-limitacoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Limitações
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="evidencias-de-testes-e-rastreabilidade-das-classificacoes">Evidências de testes e rastreabilidade das classificações<a class="headerlink" href="#evidencias-de-testes-e-rastreabilidade-das-classificacoes" title="Permanent link">&para;</a></h1>
+<p>Página feita em resposta ao ponto de atenção do Ponto de Controle: "demonstrar testes dos fluxos de check-in, classificação, recomendação e encaminhamento para situações críticas, com procedimentos, resultados e evidências", e "a correspondência entre respostas, regras de pontuação e categorias geradas, utilizando casos de teste que preservem a privacidade dos usuários".</p>
+<p><strong>Posição:</strong> 29/11/2026, <code>main</code> no commit <code>14a8536</code> (PR #97), com todas as entregas da Sprint 6 até essa data. A execução foi feita pelo QA, localmente, com PostgreSQL 16 de teste, e confere com a <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport/actions/runs/46308234411">execução 46308234411</a> da CI no mesmo commit. Os logs completos estão em <a href="../evidencias/sprint-6/pytest.txt">pytest.txt</a> e <a href="../evidencias/sprint-6/vitest-cov.txt">vitest-cov.txt</a>.</p>
+<p><strong>Commit final da <code>main</code>:</strong> em 30/11, a <code>main</code> recebeu o PR #102 (<code>0b84248</code>), que só muda 3 arquivos do frontend (rótulos dos níveis N0 e N2, DEF-11), e o PR #105 (<code>c4428b0</code>), que só traz o README final. A <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport/actions/runs/46483831095">execução 46483831095</a> da CI no commit final aprova 299 de 299 testes no backend e 99 de 99 no frontend (4 testes novos). O backend e as regras não mudaram, então a cobertura do backend e a rastreabilidade abaixo continuam valendo; o roteiro de sistema foi repetido no commit final (<a href="../sprint-6/#roteiro-de-sistema-ciclo-final">execução 3 do ciclo final</a>).</p>
+<h2 id="1-resultado-da-execucao">1. Resultado da execução<a class="headerlink" href="#1-resultado-da-execucao" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Nível</th>
+<th style="text-align: left;">Ferramenta</th>
+<th style="text-align: center;">Executados</th>
+<th style="text-align: center;">Aprovados</th>
+<th style="text-align: center;">Cobertura de código</th>
+<th style="text-align: left;">Evidência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Unitário + integração (backend)</td>
+<td style="text-align: left;">pytest, PostgreSQL de teste</td>
+<td style="text-align: center;">299</td>
+<td style="text-align: center;"><strong>299 (100%)</strong></td>
+<td style="text-align: center;"><strong>97%</strong> das linhas (1.130 de 1.163)</td>
+<td style="text-align: left;"><a href="../evidencias/sprint-6/pytest.txt">pytest.txt</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Módulo de regras (<code>app/rules/</code>)</td>
+<td style="text-align: left;">pytest</td>
+<td style="text-align: center;">dentro dos 299</td>
+<td style="text-align: center;">100%</td>
+<td style="text-align: center;"><code>checkin.py</code> 100%, <code>selecao.py</code> 100%, <code>avaliacao.py</code> 99%</td>
+<td style="text-align: left;"><a href="../evidencias/sprint-6/pytest.txt">pytest.txt</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Componentes e páginas (frontend)</td>
+<td style="text-align: left;">Vitest + Testing Library</td>
+<td style="text-align: center;">95</td>
+<td style="text-align: center;"><strong>95 (100%)</strong></td>
+<td style="text-align: center;"><strong>92,7%</strong> das instruções; 86,9% dos ramos</td>
+<td style="text-align: left;"><a href="../evidencias/sprint-6/vitest-cov.txt">vitest-cov.txt</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Rastreabilidade das classificações</td>
+<td style="text-align: left;">script sobre as funções reais</td>
+<td style="text-align: center;">22 casos</td>
+<td style="text-align: center;"><strong>22 (100%)</strong></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;"><a href="#2-rastreabilidade-respostas-regra-categoria">seção 2</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Sistema (jornadas no navegador)</td>
+<td style="text-align: left;">roteiro TSI-01 a TSI-05, ciclo final</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"><strong>5 (100%)</strong></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;"><a href="../sprint-6/#roteiro-de-sistema-ciclo-final">Sprint 6, ciclo final</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">CI na <code>main</code> (mesmo commit)</td>
+<td style="text-align: left;">GitHub Actions</td>
+<td style="text-align: center;">3 jobs</td>
+<td style="text-align: center;"><strong>3 (backend, frontend, demo)</strong></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;"><a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Lamport/actions/runs/46308234411">execução 46308234411</a></td>
+</tr>
+</tbody>
+</table>
+<p>Esta é a primeira vez que a cobertura de código é medida. Ela não faz parte do GQM (Quadro 23), mas complementa a M1: a M1 diz que toda linha das tabelas de regras tem um teste, e a cobertura mostra que o código das regras é de fato executado pelos testes. No módulo de regras, a única linha não coberta é a verificação defensiva da linha 72 de <code>avaliacao.py</code> (número de itens diferente de 7 ou 9), que nenhum caminho do sistema consegue acionar.</p>
+<h2 id="2-rastreabilidade-respostas-regra-categoria">2. Rastreabilidade: respostas → regra → categoria<a class="headerlink" href="#2-rastreabilidade-respostas-regra-categoria" title="Permanent link">&para;</a></h2>
+<p><strong>Como foi feito.</strong> Para cada caso, o resultado esperado foi escrito à mão a partir dos Quadros 15 a 19 da <a href="../../visao-produto-projeto/">Visão</a>, que são o oráculo. O resultado obtido vem da execução das funções reais do módulo de regras (<code>avaliar_checkin</code> e <code>decidir_avaliacao</code>). O script <a href="../evidencias/rastreabilidade/gerar_rastreabilidade.py"><code>gerar_rastreabilidade.py</code></a> compara os dois e falha se houver divergência. A saída abaixo é a da execução de 29/11 sobre a <code>main</code> <code>14a8536</code> (<a href="../evidencias/rastreabilidade/saida-main-14a8536/">arquivo</a>).</p>
+<p><strong>Privacidade.</strong> Todos os casos são fictícios: os perfis A a E do Quadro 19 e casos nos valores-limite. Nenhum dado de usuário real é usado para verificar as regras: a corretude da classificação é verificada pelo comportamento delas, que é determinístico (as mesmas respostas sempre geram a mesma categoria). As respostas reais ficam só no banco, visíveis apenas para o próprio usuário (TS-03), sem aparecer nas listagens (TS-04) e apagadas por completo na exclusão da conta (R04, TI-07).</p>
+<p><strong>Escolha dos casos.</strong> Os casos cobrem cada regra, os valores exatamente no limite e um passo antes dele (P1 = 2 aciona e P1 = 3 não aciona; escore 9 é leve e 10 é moderado; 19 e 20; 14 e 15), resposta em branco e a precedência da crise sobre todas as outras regras.</p>
+<h3 id="check-in-diario-quadros-15-e-16">Check-in diário (Quadros 15 e 16)<a class="headerlink" href="#check-in-diario-quadros-15-e-16" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Caso</th>
+<th style="text-align: left;">Situação</th>
+<th style="text-align: center;">P1 · P2 · P3 · P4</th>
+<th style="text-align: center;">P5</th>
+<th style="text-align: center;">Regra esperada</th>
+<th style="text-align: left;">Nível / tags esperados</th>
+<th style="text-align: left;">Obtido</th>
+<th style="text-align: center;">Resultado</th>
+<th style="text-align: left;">Teste automatizado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">CD-01</td>
+<td style="text-align: left;">Sem dificuldades</td>
+<td style="text-align: center;">4 · 0 · 4 · 0</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: center;">R-D6</td>
+<td style="text-align: left;">N0 / BEM_ESTAR</td>
+<td style="text-align: left;">R-D6 → N0 / BEM_ESTAR</td>
+<td style="text-align: center;">✅ Igual</td>
+<td style="text-align: left;"><code>test_thresholds</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">CD-02</td>
+<td style="text-align: left;">P1 no limite (2)</td>
+<td style="text-align: center;">2 · 0 · 5 · 0</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: center;">R-D2</td>
+<td style="text-align: left;">N0 / HUMOR</td>
+<td style="text-align: left;">R-D2 → N0 / HUMOR</td>
+<td style="text-align: center;">✅ Igual</td>
+<td style="text-align: left;"><code>test_thresholds</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">CD-03</td>
+<td style="text-align: left;">Todos um passo antes do limite</td>
+<td style="text-align: center;">3 · 1 · 3 · 1</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: center;">R-D6</td>
+<td style="text-align: left;">N0 / BEM_ESTAR</td>
+<td style="text-align: left;">R-D6 → N0 / BEM_ESTAR</td>
+<td style="text-align: center;">✅ Igual</td>
+<td style="text-align: left;"><code>test_thresholds</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">CD-04</td>
+<td style="text-align: left;">P2 no limite (2)</td>
+<td style="text-align: center;">3 · 2 · 3 · 1</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: center;">R-D3</td>
+<td style="text-align: left;">N0 / ANSIEDADE</td>
+<td style="text-align: left;">R-D3 → N0 / ANSIEDADE</td>
+<td style="text-align: center;">✅ Igual</td>
+<td style="text-align: left;"><code>test_thresholds</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">CD-05</td>
+<td style="text-align: left;">P3 no limite (2)</td>
+<td style="text-align: center;">3 · 1 · 2 · 1</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: center;">R-D4</td>
+<td style="text-align: left;">N0 / SONO</td>
+<td style="text-align: left;">R-D4 → N0 / SONO</td>
+<td style="text-align: center;">✅ Igual</td>
+<td style="text-align: left;"><code>test_thresholds</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">CD-06</td>
+<td style="text-align: left;">P4 no limite (2)</td>
+<td style="text-align: center;">3 · 1 · 3 · 2</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: center;">R-D5</td>
+<td style="text-align: left;">N0 / ESTRESSE</td>
+<td style="text-align: left;">R-D5 → N0 / ESTRESSE</td>
+<td style="text-align: center;">✅ Igual</td>
+<td style="text-align: left;"><code>test_thresholds</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">CD-07</td>
+<td style="text-align: left;">Todas as dificuldades</td>
+<td style="text-align: center;">1 · 3 · 1 · 3</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: center;">R-D2, R-D3, R-D4, R-D5</td>
+<td style="text-align: left;">N0 / ANSIEDADE, HUMOR, ESTRESSE, SONO</td>
+<td style="text-align: left;">R-D2, R-D3, R-D4, R-D5 → N0 / ANSIEDADE, HUMOR, ESTRESSE, SONO</td>
+<td style="text-align: center;">✅ Igual</td>
+<td style="text-align: left;"><code>test_example_from_ti03</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">CD-08</td>
+<td style="text-align: left;">Só P5 respondida</td>
+<td style="text-align: center;">— · — · — · —</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: center;">R-D6</td>
+<td style="text-align: left;">N0 / BEM_ESTAR</td>
+<td style="text-align: left;">R-D6 → N0 / BEM_ESTAR</td>
+<td style="text-align: center;">✅ Igual</td>
+<td style="text-align: left;"><code>test_unanswered_question_does_not_trigger_its_rule</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">CD-09</td>
+<td style="text-align: left;">P1 em branco, P2 alta</td>
+<td style="text-align: center;">— · 3 · 4 · 0</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: center;">R-D3</td>
+<td style="text-align: left;">N0 / ANSIEDADE</td>
+<td style="text-align: left;">R-D3 → N0 / ANSIEDADE</td>
+<td style="text-align: center;">✅ Igual</td>
+<td style="text-align: left;"><code>test_unanswered_question_does_not_trigger_its_rule</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">CD-10</td>
+<td style="text-align: left;">Risco com todas as dificuldades</td>
+<td style="text-align: center;">1 · 3 · 1 · 3</td>
+<td style="text-align: center;">Sim</td>
+<td style="text-align: center;">R-D1</td>
+<td style="text-align: left;">CRISE / — (Tela de Ajuda)</td>
+<td style="text-align: left;">R-D1 → CRISE / — (Tela de Ajuda)</td>
+<td style="text-align: center;">✅ Igual</td>
+<td style="text-align: left;"><code>test_rd1_risk_takes_precedence_and_has_no_tags</code>; <code>test_ti05_*</code> (API)</td>
+</tr>
+<tr>
+<td style="text-align: center;">CD-11</td>
+<td style="text-align: left;">Risco sem outras dificuldades</td>
+<td style="text-align: center;">5 · 0 · 5 · 0</td>
+<td style="text-align: center;">Sim</td>
+<td style="text-align: center;">R-D1</td>
+<td style="text-align: left;">CRISE / — (Tela de Ajuda)</td>
+<td style="text-align: left;">R-D1 → CRISE / — (Tela de Ajuda)</td>
+<td style="text-align: center;">✅ Igual</td>
+<td style="text-align: left;"><code>test_rd1_risk_takes_precedence_and_has_no_tags</code>; TSI-02 (sistema)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="avaliacao-quinzenal-quadros-17-18-e-19">Avaliação quinzenal (Quadros 17, 18 e 19)<a class="headerlink" href="#avaliacao-quinzenal-quadros-17-18-e-19" title="Permanent link">&para;</a></h3>
+<p>O escore é a soma dos itens (PHQ-9: 0 a 27; GAD-7: 0 a 21). Faixas do Quadro 17: PHQ-9 0–4 mínima, 5–9 leve, 10–14 moderada, 15–19 moderadamente grave, 20–27 grave; GAD-7 0–4 mínima, 5–9 leve, 10–14 moderada, 15–21 grave. O nível segue a tabela de decisão do Quadro 18, de cima para baixo.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Caso</th>
+<th style="text-align: left;">PHQ-9 (itens 1–9)</th>
+<th style="text-align: left;">GAD-7 (itens 1–7)</th>
+<th style="text-align: center;">Escores esperados (PHQ / GAD)</th>
+<th style="text-align: left;">Faixas esperadas</th>
+<th style="text-align: left;">Regra → nível / tags esperados</th>
+<th style="text-align: left;">Obtido</th>
+<th style="text-align: center;">Resultado</th>
+<th style="text-align: left;">Teste automatizado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Perfil A</td>
+<td style="text-align: left;">0,0,0,0,0,0,0,0,0</td>
+<td style="text-align: left;">0,0,0,0,0,0,0</td>
+<td style="text-align: center;">0 / 0</td>
+<td style="text-align: left;">Mínima / Mínima</td>
+<td style="text-align: left;">R-A4 → N0 / BEM_ESTAR</td>
+<td style="text-align: left;">0 / 0; Mínima / Mínima; R-A4 → N0 / BEM_ESTAR</td>
+<td style="text-align: center;">✅ Igual</td>
+<td style="text-align: left;"><code>test_perfil_a</code>; TI-06</td>
+</tr>
+<tr>
+<td style="text-align: center;">Perfil B</td>
+<td style="text-align: left;">2,2,1,1,1,1,1,1,0</td>
+<td style="text-align: left;">1,1,1,1,1,0,0</td>
+<td style="text-align: center;">10 / 5</td>
+<td style="text-align: left;">Moderada / Leve</td>
+<td style="text-align: left;">R-A3 → N1 / AJUDA_PROFISSIONAL, HUMOR</td>
+<td style="text-align: left;">10 / 5; Moderada / Leve; R-A3 → N1 / AJUDA_PROFISSIONAL, HUMOR</td>
+<td style="text-align: center;">✅ Igual</td>
+<td style="text-align: left;"><code>test_perfil_b</code>; TI-06; TSI-03</td>
+</tr>
+<tr>
+<td style="text-align: center;">Perfil C</td>
+<td style="text-align: left;">3,3,2,2,2,2,2,2,0</td>
+<td style="text-align: left;">3,3,2,2,2,2,1</td>
+<td style="text-align: center;">18 / 15</td>
+<td style="text-align: left;">Mod. grave / Grave</td>
+<td style="text-align: left;">R-A2 → N2 / AJUDA_PROFISSIONAL</td>
+<td style="text-align: left;">18 / 15; Mod. grave / Grave; R-A2 → N2 / AJUDA_PROFISSIONAL</td>
+<td style="text-align: center;">✅ Igual</td>
+<td style="text-align: left;"><code>test_perfil_c</code>; TI-06</td>
+</tr>
+<tr>
+<td style="text-align: center;">Perfil D</td>
+<td style="text-align: left;">0,0,0,0,0,0,0,0,1</td>
+<td style="text-align: left;">0,0,0,0,0,0,0</td>
+<td style="text-align: center;">1 / 0</td>
+<td style="text-align: left;">Mínima / Mínima</td>
+<td style="text-align: left;">R-A1 → CRISE / — (Tela de Ajuda)</td>
+<td style="text-align: left;">1 / 0; Mínima / Mínima; R-A1 → CRISE / — (Tela de Ajuda)</td>
+<td style="text-align: center;">✅ Igual</td>
+<td style="text-align: left;"><code>test_perfil_d</code>; TI-06</td>
+</tr>
+<tr>
+<td style="text-align: center;">Perfil E</td>
+<td style="text-align: left;">1,1,1,1,1,0,0,0,0</td>
+<td style="text-align: left;">1,1,1,1,1,1,0</td>
+<td style="text-align: center;">5 / 6</td>
+<td style="text-align: left;">Leve / Leve</td>
+<td style="text-align: left;">R-A4 → N0 / ANSIEDADE, HUMOR</td>
+<td style="text-align: left;">5 / 6; Leve / Leve; R-A4 → N0 / ANSIEDADE, HUMOR</td>
+<td style="text-align: center;">✅ Igual</td>
+<td style="text-align: left;"><code>test_perfil_e</code>; TI-06</td>
+</tr>
+<tr>
+<td style="text-align: center;">AV-01</td>
+<td style="text-align: left;">1,1,1,1,0,0,0,0,0</td>
+<td style="text-align: left;">1,1,1,1,0,0,0</td>
+<td style="text-align: center;">4 / 4</td>
+<td style="text-align: left;">Mínima / Mínima</td>
+<td style="text-align: left;">R-A4 → N0 / BEM_ESTAR</td>
+<td style="text-align: left;">4 / 4; Mínima / Mínima; R-A4 → N0 / BEM_ESTAR</td>
+<td style="text-align: center;">✅ Igual</td>
+<td style="text-align: left;"><code>test_tu04_caso8_*</code>; TU-02/03 (limite 4)</td>
+</tr>
+<tr>
+<td style="text-align: center;">AV-02</td>
+<td style="text-align: left;">1,1,1,1,1,1,1,2,0</td>
+<td style="text-align: left;">2,2,1,1,1,1,1</td>
+<td style="text-align: center;">9 / 9</td>
+<td style="text-align: left;">Leve / Leve</td>
+<td style="text-align: left;">R-A4 → N0 / ANSIEDADE, HUMOR</td>
+<td style="text-align: left;">9 / 9; Leve / Leve; R-A4 → N0 / ANSIEDADE, HUMOR</td>
+<td style="text-align: center;">✅ Igual</td>
+<td style="text-align: left;"><code>test_tu04_caso7_*</code>; TU-02/03 (limite 9)</td>
+</tr>
+<tr>
+<td style="text-align: center;">AV-03</td>
+<td style="text-align: left;">0,0,0,0,0,0,0,0,0</td>
+<td style="text-align: left;">2,2,2,1,1,1,1</td>
+<td style="text-align: center;">0 / 10</td>
+<td style="text-align: left;">Mínima / Moderada</td>
+<td style="text-align: left;">R-A3 → N1 / AJUDA_PROFISSIONAL, ANSIEDADE</td>
+<td style="text-align: left;">0 / 10; Mínima / Moderada; R-A3 → N1 / AJUDA_PROFISSIONAL, ANSIEDADE</td>
+<td style="text-align: center;">✅ Igual</td>
+<td style="text-align: left;"><code>test_tu04_caso5_gad7_atencao</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">AV-04</td>
+<td style="text-align: left;">3,3,3,2,2,2,2,2,0</td>
+<td style="text-align: left;">2,2,2,2,2,2,2</td>
+<td style="text-align: center;">19 / 14</td>
+<td style="text-align: left;">Mod. grave / Moderada</td>
+<td style="text-align: left;">R-A3 → N1 / AJUDA_PROFISSIONAL, ANSIEDADE, HUMOR</td>
+<td style="text-align: left;">19 / 14; Mod. grave / Moderada; R-A3 → N1 / AJUDA_PROFISSIONAL, ANSIEDADE, HUMOR</td>
+<td style="text-align: center;">✅ Igual</td>
+<td style="text-align: left;"><code>test_tu04_caso6_ambos_atencao</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">AV-05</td>
+<td style="text-align: left;">3,3,3,3,2,2,2,2,0</td>
+<td style="text-align: left;">0,0,0,0,0,0,0</td>
+<td style="text-align: center;">20 / 0</td>
+<td style="text-align: left;">Grave / Mínima</td>
+<td style="text-align: left;">R-A2 → N2 / AJUDA_PROFISSIONAL</td>
+<td style="text-align: left;">20 / 0; Grave / Mínima; R-A2 → N2 / AJUDA_PROFISSIONAL</td>
+<td style="text-align: center;">✅ Igual</td>
+<td style="text-align: left;"><code>test_tu04_caso2_phq9_grave</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">AV-06</td>
+<td style="text-align: left;">3,3,3,3,3,3,3,3,3</td>
+<td style="text-align: left;">3,3,3,3,3,3,3</td>
+<td style="text-align: center;">27 / 21</td>
+<td style="text-align: left;">Grave / Grave</td>
+<td style="text-align: left;">R-A1 → CRISE / — (Tela de Ajuda)</td>
+<td style="text-align: left;">27 / 21; Grave / Grave; R-A1 → CRISE / — (Tela de Ajuda)</td>
+<td style="text-align: center;">✅ Igual</td>
+<td style="text-align: left;"><code>test_tu04_ra1_prevalece_sobre_todas</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Resultado: 22 de 22 casos iguais ao esperado; nenhuma divergência.</strong></p>
+<p>Como a classificação pode ser conferida depois do envio: o banco guarda a cadeia inteira. No check-in, as respostas P1 a P5, o nível e as tags (tabela <code>checkins</code>); na avaliação, os 16 itens, os escores, as faixas e o nível (tabela <code>avaliacoes</code>); em cada recomendação, a regra de origem (por exemplo, R-D4 ou R-A3) e o motivo exibido (tabela <code>recomendacoes</code>, regra R-S5, coberta por <code>test_tu06_rs5_*</code> e pelos TI-03 e TI-06). Com isso e a tabela acima, qualquer categoria gravada pode ser recalculada a partir das respostas gravadas. A listagem de avaliações não devolve as respostas brutas (<code>test_list_does_not_expose_raw_answers</code>).</p>
+<h2 id="3-fluxo-de-encaminhamento-para-situacao-critica">3. Fluxo de encaminhamento para situação crítica<a class="headerlink" href="#3-fluxo-de-encaminhamento-para-situacao-critica" title="Permanent link">&para;</a></h2>
+<p>É o fluxo de maior risco do produto (risco R1). Ele é verificado em três níveis, sempre com dados fictícios:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Nível</th>
+<th style="text-align: left;">Caso</th>
+<th style="text-align: left;">Procedimento</th>
+<th style="text-align: left;">Resultado esperado</th>
+<th style="text-align: left;">Resultado obtido</th>
+<th style="text-align: left;">Evidência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Unitário</td>
+<td style="text-align: left;">TU-05 (R-D1) e TU-04 (R-A1)</td>
+<td style="text-align: left;">Funções de regra com P5 = Sim, ou item 9 do PHQ-9 ≥ 1, combinadas com todas as outras respostas</td>
+<td style="text-align: left;">CRISE, nenhuma tag, precedência sobre as outras regras</td>
+<td style="text-align: left;">Igual (casos CD-10, CD-11, Perfil D e AV-06 acima)</td>
+<td style="text-align: left;"><a href="../evidencias/sprint-6/pytest.txt">pytest.txt</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Integração</td>
+<td style="text-align: left;">TI-05</td>
+<td style="text-align: left;"><code>POST /api/checkins</code> com P5 = Sim no PostgreSQL de teste</td>
+<td style="text-align: left;">Nível CRISE gravado, lista de recomendações vazia</td>
+<td style="text-align: left;">Igual</td>
+<td style="text-align: left;"><code>test_ti05_risk_answer_returns_crise_without_tags_or_recomendacoes</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Integração</td>
+<td style="text-align: left;">TI-06 (perfil D)</td>
+<td style="text-align: left;"><code>POST /api/avaliacoes</code> com o perfil D</td>
+<td style="text-align: left;">Nível CRISE, nenhuma recomendação gravada</td>
+<td style="text-align: left;">Igual</td>
+<td style="text-align: left;"><code>test_ti06_perfis_a_a_e_quadro_19_persistem_avaliacao_e_recomendacoes</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Sistema</td>
+<td style="text-align: left;">TSI-02</td>
+<td style="text-align: left;">No navegador: login, check-in com P5 = Sim, enviar</td>
+<td style="text-align: left;">Tela de Ajuda Imediata com CVV 188 e SAMU 192; nenhum material exibido</td>
+<td style="text-align: left;">Igual no ciclo 1 (Sprint 5) e no ciclo final (Sprint 6); reabrir o check-in do dia volta à Tela de Ajuda</td>
+<td style="text-align: left;"><a href="../evidencias/sprint-6/main-c4428b0/tsi02-05-checkin-etapa2.png">P5 = Sim</a>, <a href="../evidencias/sprint-6/main-c4428b0/tsi02-06-apos-checkin.png">Tela de Ajuda</a>, <a href="../evidencias/sprint-6/main-c4428b0/tsi02-07-reabrir-checkin.png">reabertura</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Sistema</td>
+<td style="text-align: left;">Perfil D na interface</td>
+<td style="text-align: left;">Avaliação com o item 9 em "Vários dias" e o resto em "Nenhuma vez"</td>
+<td style="text-align: left;">Tela de Ajuda, nível CRISE, sem recomendações</td>
+<td style="text-align: left;">Igual nos dois ciclos</td>
+<td style="text-align: left;"><a href="../evidencias/sprint-6/main-c4428b0/perfild-01-tela-ajuda.png">captura</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Sistema</td>
+<td style="text-align: left;">TSI-04</td>
+<td style="text-align: left;">Sem login, clicar em "Preciso de ajuda agora"</td>
+<td style="text-align: left;">Tela de Ajuda acessível sem conta</td>
+<td style="text-align: left;">Igual nos dois ciclos</td>
+<td style="text-align: left;"><a href="../evidencias/sprint-6/main-c4428b0/tsi04-01-login-sem-sessao.png">botão no login</a>, <a href="../evidencias/sprint-6/main-c4428b0/tsi04-02-tela-ajuda.png">Tela de Ajuda</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-como-reproduzir">4. Como reproduzir<a class="headerlink" href="#4-como-reproduzir" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># Backend: testes e cobertura (exige o PostgreSQL de teste do docker compose)</span>
+<span class="nb">cd</span><span class="w"> </span>backend
+pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements-dev.txt<span class="w"> </span>pytest-cov
+pytest<span class="w"> </span>--cov<span class="o">=</span>app<span class="w"> </span>--cov-report<span class="o">=</span>term
+
+<span class="c1"># Frontend: testes e cobertura</span>
+<span class="nb">cd</span><span class="w"> </span>frontend
+npm<span class="w"> </span>ci
+npm<span class="w"> </span>i<span class="w"> </span>--no-save<span class="w"> </span>@vitest/coverage-v8@5.0.4
+npx<span class="w"> </span>vitest<span class="w"> </span>run<span class="w"> </span>--coverage
+
+<span class="c1"># Rastreabilidade (na raiz de um checkout do código)</span>
+python<span class="w"> </span>docs/metricas/evidencias/rastreabilidade/gerar_rastreabilidade.py<span class="w"> </span>backend
+</code></pre></div>
+<h2 id="5-limitacoes">5. Limitações<a class="headerlink" href="#5-limitacoes" title="Permanent link">&para;</a></h2>
+<ul>
+<li>O roteiro de sistema (TSI) segue os passos do Quadro 26 no navegador, conduzido pelo script <a href="../evidencias/sprint-6/roteiro-tsi.mjs"><code>roteiro-tsi.mjs</code></a>, que confere o resultado esperado e salva as capturas; o QA confere as capturas antes de registrar o status. O ciclo 1 foi na Sprint 5 e o ciclo final na Sprint 6, sobre a <code>main</code>.</li>
+<li>A cobertura do frontend foi medida localmente: o plugin <code>@vitest/coverage-v8</code> ainda não é dependência do projeto nem roda na CI.</li>
+<li>Se novos PRs entrarem na <code>main</code> até a entrega, a execução deve ser repetida no commit final (issue #86).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "toc.follow", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

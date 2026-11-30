@@ -1,0 +1,47 @@
+2026-11-30T18:28:28.351Z BASE=http://localhost:8081
+
+TSI-04: OK   botão "Preciso de ajuda agora" visível na tela de login sem sessão
+TSI-04: OK   Tela de Ajuda aberta (/risco) com CVV 188 e SAMU 192
+tsi01: após cadastro e login a URL é http://localhost:8081/
+tsi01: POST /api/checkins → 201 {"nivel":"autocuidado","tags":["humor"],"recomendacoes":[{"titulo":"Depressão – Saúde de A a Z","fonte":"Ministério da Saúde","resumo":"Apresenta o que é a depressão, os sinais mais comuns e as formas de tratamento e prevenção. O diagnóstico é feito por um médico, e o atendimento pode acontecer na rede pública de saúde.","url":"https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/depressao","regra":"R-D2","motivo":"Você indicou humor ruim ou muito ruim hoje."}]}
+tsi01: após o envio a URL é http://localhost:8081/dailycheckin
+TSI-01: OK   API: 201, tags = [humor], 1 recomendação da regra R-D2
+TSI-01: OK   tela mostra o material recomendado
+TSI-01: OK   motivo da R-D2 exibido: "Você indicou humor ruim ou muito ruim hoje."
+TSI-01: OK   link da fonte oficial (https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/depressao) abre em nova aba com rel="noopener noreferrer"
+TSI-01: nova aba aberta em https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/depressao
+TSI-01: OK   histórico mostra o check-in do dia com o tema Humor
+tsi02: após cadastro e login a URL é http://localhost:8081/
+tsi02: POST /api/checkins → 201 {"nivel":"crise","tags":[],"recomendacoes":[]}
+tsi02: após o envio a URL é http://localhost:8081/risco
+TSI-02: OK   API: 201, nível crise, sem tags e sem recomendações
+TSI-02: OK   Tela de Ajuda (/risco) com CVV 188 e SAMU 192
+TSI-02: OK   nenhum material recomendado na tela
+TSI-02: OK   reabrir o check-in do dia leva de novo à Tela de Ajuda
+tsi03: após cadastro e login a URL é http://localhost:8081/
+TSI-03: OK   botão "Preciso de ajuda agora" visível na tela da avaliação
+TSI-03: OK   envio sem respostas é bloqueado com a lista do que falta
+TSI-03: POST /api/avaliacoes → 201 {"escore_phq9":10,"escore_gad7":5,"faixa_phq9":"moderada","faixa_gad7":"leve","nivel":"atencao","orientacao":"Recomendamos conversar com um profissional de saúde. No SUS, a porta de entrada é a Unidade Básica de Saúde (UBS).","recomendacoes":[{"titulo":"Saúde Mental – Saúde de A a Z","fonte":"Ministério da Saúde","resumo":"Explica o que é saúde mental e como o corpo, as emoções, as relações e as condições de vida influenciam o bem-estar. Mostra também onde buscar cuidado na rede pública de saúde.","url":"https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-mental","regra":"R-A3","motivo":"Suas respostas indicam que conversar com um profissional de saúde pode ajudar."},{"titulo":"Depressão – Saúde de A a Z","fonte":"Ministério da Saúde","resumo":"Apresenta o que é a depressão, os sinais mais comuns e as formas de tratamento e prevenção. O diagnóstico é feito por um médico, e o atendimento pode acontecer na rede pública de saúde.","url":"https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/depressao","regra":"R-A3","motivo":"Seu resultado no PHQ-9 ficou na faixa moderada ou acima."}]}
+TSI-03: OK   API: escores 10/5, faixas moderada/leve, nível atenção, 2 recomendações
+TSI-03: OK   resultado mostra 10 e 5, Moderada e Leve
+TSI-03: OK   orientação de procurar a UBS
+TSI-03: OK   aviso de que não é diagnóstico
+TSI-03: OK   2 materiais exibidos
+TSI-03: avaliação listada no histórico com id f87cc85f-2c04-4d58-b68e-16addefbda8c
+TSI-03: OK   resultado reaberto pelo histórico com os mesmos escores e faixas
+perfild: após cadastro e login a URL é http://localhost:8081/
+Perfil D: OK   API: nível crise sem recomendações; tela de Ajuda com CVV 188 e SAMU 192
+Perfil D: OK   avaliação de outro usuário não é exibida
+tsi05: após cadastro e login a URL é http://localhost:8081/
+tsi05: POST /api/checkins → 201 {"nivel":"autocuidado","tags":["bem_estar"],"recomendacoes":[{"titulo":"Saúde Mental – Saúde de A a Z","fonte":"Ministério da Saúde","resumo":"Explica o que é saúde mental e como o corpo, as emoções, as relações e as condições de vida influenciam o bem-estar. Mostra também onde buscar cuidado na rede pública de saúde.","url":"https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-mental","regra":"R-D6","motivo":"Você não indicou dificuldades marcantes hoje."}]}
+tsi05: após o envio a URL é http://localhost:8081/dailycheckin
+TSI-05: DELETE /api/me → 204
+TSI-05: OK   após confirmar, o usuário sai da conta (URL /login)
+TSI-05: OK   login com as mesmas credenciais falha
+
+TSI-04: APROVADO
+TSI-01: APROVADO
+TSI-02: APROVADO
+TSI-03: APROVADO
+Perfil D: APROVADO
+TSI-05: APROVADO
